@@ -1,4 +1,5 @@
 /data/raw/
+/benchmark/runs/
 __pycache__/
 .venv/
 .env

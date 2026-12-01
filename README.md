@@ -10,6 +10,8 @@
 git clone https://github.com/Zwitterionic/AI4Chem.git
 cd AI4Chem
 python3 data/download.py
+python3 -m benchmark prepare
+python3 -m benchmark baseline
 ```
 
 脚本会把固定版本的 CSV 下载到 `data/raw/all_HTE_with_condition.csv` 并校验文件。AIChemEco 数据包含 47,015 条实测产率记录，覆盖 632 种底物配对和 95 种反应条件。[ORD 数据页](https://open-reaction-database.org/datasets/ord_dataset-47eaacc46c3a4487bbdf99adb1a15e41) · [原论文](https://doi.org/10.1039/D5SC03364K)
@@ -27,9 +29,9 @@ python3 data/download.py
 
 ## 首版评测
 
-- **产率预测**根据两种底物及反应条件预测产率，用预测值与实测值的平均绝对误差（MAE）评分，单位为百分点。
-- **条件推荐**让各方法在同一组已有实测结果的候选条件中选前三个，比较其中的最佳实测产率距离候选最优值有多少。
-- 使用同一个模型做直接预测和调用 Skill 的对照，并加入训练集条件中位数作为基线。主测试留出羧酸和胺均未出现在训练集的样本，Skill 在评测时只检索训练集。
+`amide-v1` 已提供固定划分、无标签测试输入、提交模板和自动评分。主测试包含 **39 种训练时未见的底物配对、3,033 个底物对与条件组合**。羧酸和胺均按结构留出，Skill 在评测时只检索训练集。
+
+总分为 **100 分**，其中产率预测占 60 分，条件推荐占 40 分。训练集条件中位数是 50 分基线。组员可以把模型的预测填入提交模板，用同一个评分器比较直接预测和调用 Skill 后的表现。[评分规则与运行命令](benchmark/README.md)
 
 ## 怎么协作
 
