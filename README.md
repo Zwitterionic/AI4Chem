@@ -1,1 +1,38 @@
 # AI4Chem
+
+「人工智能体在化学研究中的应用」小组项目。第一阶段研究羧酸与胺的酰胺偶联。给定底物和反应条件，我们评估模型检索历史实验后能否更准确地预测目标酰胺的产率，以及能否优先推荐值得尝试的条件。
+
+## 快速开始
+
+在 GitHub 上可以直接阅读各目录的说明。本地复现需要 Git 和 Python 3。
+
+```bash
+git clone https://github.com/Zwitterionic/AI4Chem.git
+cd AI4Chem
+python3 data/download.py
+```
+
+脚本会把固定版本的 CSV 下载到 `data/raw/all_HTE_with_condition.csv` 并校验文件。AIChemEco 数据包含 47,015 条实测产率记录，覆盖 632 种底物配对和 95 种反应条件。[ORD 数据页](https://open-reaction-database.org/datasets/ord_dataset-47eaacc46c3a4487bbdf99adb1a15e41) · [原论文](https://doi.org/10.1039/D5SC03364K)
+
+## 目录与分工
+
+| 目录 | 放什么 |
+| --- | --- |
+| [data/](data/README.md) | 数据来源、下载脚本、字段说明和后续清洗脚本 |
+| [skills/](skills/README.md) | Skill 的指令、相似实验检索和模型接口 |
+| [benchmark/](benchmark/README.md) | 数据划分、基线、评测脚本和按实验版本保存的结果 |
+| [test_data/](test_data/README.md) | 测试样本清单、划分版本和用于验证接口的小样例 |
+| [figures/](figures/README.md) | 绘图脚本和报告使用的图表 |
+| [reports/](reports/README.md) | 报告提纲、草稿和参考文献 |
+
+## 首版评测
+
+- **产率预测**根据两种底物及反应条件预测产率，用预测值与实测值的平均绝对误差（MAE）评分，单位为百分点。
+- **条件推荐**让各方法在同一组已有实测结果的候选条件中选前三个，比较其中的最佳实测产率距离候选最优值有多少。
+- 使用同一个模型做直接预测和调用 Skill 的对照，并加入训练集条件中位数作为基线。主测试留出羧酸和胺均未出现在训练集的样本，Skill 在评测时只检索训练集。
+
+## 怎么协作
+
+1. 在组里或 GitHub Issues 同步负责的工作，按上面的目录提交。数据处理和测试划分确定后，Skill 与 benchmark 可以并行开发。
+2. 在个人分支完成改动后发起 Pull Request。组员也可以 fork 仓库后发起 Pull Request。
+3. 提交评测结果或图表时，附上数据版本、划分版本、模型和运行命令，方便组员复跑。原始 CSV 由脚本下载到本地，仓库保存下载和处理代码。
