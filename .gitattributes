@@ -1,0 +1,2 @@
+# The published submissions are verified against SHA-256 digests of their original bytes.
+reports/astra-amide-v2/*.csv -text whitespace=cr-at-eol

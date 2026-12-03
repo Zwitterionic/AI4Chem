@@ -1,0 +1,316 @@
+{
+  "dataset_version": "amide-v1",
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "tools": [],
+  "freeze_sha256": "9336d67b6dbc538de3e9ea6a2bc3b7a442a1d8642fc4c53ea8ac40ea6420dc3e",
+  "test_primary_method": "hybrid",
+  "test_declared_methods": [
+    "direct",
+    "original",
+    "profile",
+    "hybrid"
+  ],
+  "profile_training_pairs": 159,
+  "profile_training_cases": 11269,
+  "blend_training_pairs": 57,
+  "blend_training_cases": 4280,
+  "profile_members": [
+    "astra_site_amine_0.6_logit",
+    "astra_properties_amine_2.5_arcsine"
+  ],
+  "profile_weights": [
+    0.75,
+    0.75
+  ],
+  "candidates_evaluated_on_training": 75,
+  "training_scores_within_diagonal_folds": {
+    "selected_training": {
+      "score": 54.75508705534912,
+      "mae_pp": 16.025903000419053,
+      "regret_pp": 8.736396763157893
+    },
+    "original_training": {
+      "score": 50.99512466444895,
+      "mae_pp": 16.90662529845511,
+      "regret_pp": 9.818286449122807
+    },
+    "profile_training": {
+      "score": 54.422649477040544,
+      "mae_pp": 16.187930663061962,
+      "regret_pp": 8.765654833333333
+    },
+    "crossfit_training": {
+      "score": 53.94102455052706,
+      "mae_pp": 16.071520397240434,
+      "regret_pp": 9.085085535087721
+    }
+  },
+  "reports": {
+    "validation": {
+      "official_scores": {
+        "direct": {
+          "benchmark_version": "amide-v1",
+          "dataset_sha256": "5085e1ae50ee26173bd170a4b10a99c4e3101a46b706d115e425aff17c091b41",
+          "split": "validation",
+          "method": "gpt-6.2-astra-direct",
+          "score": 46.5631,
+          "substrate_pairs": 17,
+          "yield_prediction": {
+            "points": 22.3668,
+            "max_points": 60,
+            "mae_pp": 29.872329,
+            "baseline_mae_pp": 23.813272
+          },
+          "condition_ranking": {
+            "points": 24.1963,
+            "max_points": 40,
+            "top3_regret_pp": 8.651327,
+            "baseline_top3_regret_pp": 10.948506
+          },
+          "coverage": {
+            "cases": 1278,
+            "valid": 1278,
+            "missing": 0,
+            "invalid": 0,
+            "percent": 100.0
+          },
+          "submission_sha256": "6eaac4bc2565ca77d8152764e1a3f29cf30411105490be6e996ed67d19b76028"
+        },
+        "original": {
+          "benchmark_version": "amide-v1",
+          "dataset_sha256": "5085e1ae50ee26173bd170a4b10a99c4e3101a46b706d115e425aff17c091b41",
+          "split": "validation",
+          "method": "gpt-6.2-astra-original",
+          "score": 55.5243,
+          "substrate_pairs": 17,
+          "yield_prediction": {
+            "points": 34.2093,
+            "max_points": 60,
+            "mae_pp": 20.471993,
+            "baseline_mae_pp": 23.813272
+          },
+          "condition_ranking": {
+            "points": 21.315,
+            "max_points": 40,
+            "top3_regret_pp": 10.228647,
+            "baseline_top3_regret_pp": 10.948506
+          },
+          "coverage": {
+            "cases": 1278,
+            "valid": 1278,
+            "missing": 0,
+            "invalid": 0,
+            "percent": 100.0
+          },
+          "submission_sha256": "46dffbf118dc60557cc4d12bd35b3f9210951adc33808b95777c2fa90e469348"
+        },
+        "profile": {
+          "benchmark_version": "amide-v1",
+          "dataset_sha256": "5085e1ae50ee26173bd170a4b10a99c4e3101a46b706d115e425aff17c091b41",
+          "split": "validation",
+          "method": "gpt-6.2-astra-profile",
+          "score": 60.488,
+          "substrate_pairs": 17,
+          "yield_prediction": {
+            "points": 37.126,
+            "max_points": 60,
+            "mae_pp": 18.156808,
+            "baseline_mae_pp": 23.813272
+          },
+          "condition_ranking": {
+            "points": 23.362,
+            "max_points": 40,
+            "top3_regret_pp": 9.108073,
+            "baseline_top3_regret_pp": 10.948506
+          },
+          "coverage": {
+            "cases": 1278,
+            "valid": 1278,
+            "missing": 0,
+            "invalid": 0,
+            "percent": 100.0
+          },
+          "submission_sha256": "97e92b8ea6878a10a409ca3e5218400fe7929e0fe5e2de70ccc43e704bed3b97"
+        },
+        "hybrid": {
+          "benchmark_version": "amide-v1",
+          "dataset_sha256": "5085e1ae50ee26173bd170a4b10a99c4e3101a46b706d115e425aff17c091b41",
+          "split": "validation",
+          "method": "gpt-6.2-astra-hybrid",
+          "score": 61.2827,
+          "substrate_pairs": 17,
+          "yield_prediction": {
+            "points": 36.9256,
+            "max_points": 60,
+            "mae_pp": 18.315915,
+            "baseline_mae_pp": 23.813272
+          },
+          "condition_ranking": {
+            "points": 24.3571,
+            "max_points": 40,
+            "top3_regret_pp": 8.563326,
+            "baseline_top3_regret_pp": 10.948506
+          },
+          "coverage": {
+            "cases": 1278,
+            "valid": 1278,
+            "missing": 0,
+            "invalid": 0,
+            "percent": 100.0
+          },
+          "submission_sha256": "2d426560457fd96cf418f132ade18888b97b38c88a8fbdd645543eea55bbbfaf"
+        }
+      },
+      "paired_comparison": {
+        "procedure": "Paired crossed bootstrap, resampling amines and acids independently within the split; product of their multiplicities weights each observed pair, baseline recalculated in each resample.",
+        "draws": 10000,
+        "nonempty": 9997,
+        "seed": 42,
+        "delta_score_percentile_95": [
+          -1.149,
+          16.414
+        ],
+        "pairs_with_lower_mae": 13,
+        "pairs_with_lower_top3_regret": 6,
+        "pairs_with_equal_top3_regret": 6
+      }
+    },
+    "test": {
+      "official_scores": {
+        "direct": {
+          "benchmark_version": "amide-v1",
+          "dataset_sha256": "5085e1ae50ee26173bd170a4b10a99c4e3101a46b706d115e425aff17c091b41",
+          "split": "test",
+          "method": "gpt-6.2-astra-direct",
+          "score": 51.5963,
+          "substrate_pairs": 39,
+          "yield_prediction": {
+            "points": 29.6706,
+            "max_points": 60,
+            "mae_pp": 27.17803,
+            "baseline_mae_pp": 26.882891
+          },
+          "condition_ranking": {
+            "points": 21.9257,
+            "max_points": 40,
+            "top3_regret_pp": 15.260417,
+            "baseline_top3_regret_pp": 16.886304
+          },
+          "coverage": {
+            "cases": 3033,
+            "valid": 3033,
+            "missing": 0,
+            "invalid": 0,
+            "percent": 100.0
+          },
+          "submission_sha256": "b7b3a755e457ac4814e086ad1d97f471141afe957a40381c1393d8f488a96cc6"
+        },
+        "original": {
+          "benchmark_version": "amide-v1",
+          "dataset_sha256": "5085e1ae50ee26173bd170a4b10a99c4e3101a46b706d115e425aff17c091b41",
+          "split": "test",
+          "method": "gpt-6.2-astra-original",
+          "score": 63.2134,
+          "substrate_pairs": 39,
+          "yield_prediction": {
+            "points": 40.1738,
+            "max_points": 60,
+            "mae_pp": 17.766168,
+            "baseline_mae_pp": 26.882891
+          },
+          "condition_ranking": {
+            "points": 23.0396,
+            "max_points": 40,
+            "top3_regret_pp": 14.319918,
+            "baseline_top3_regret_pp": 16.886304
+          },
+          "coverage": {
+            "cases": 3033,
+            "valid": 3033,
+            "missing": 0,
+            "invalid": 0,
+            "percent": 100.0
+          },
+          "submission_sha256": "6f9dde553f840f3c878015bf6b94dee02c97573fd38b07d11566885cda1e18a0"
+        },
+        "profile": {
+          "benchmark_version": "amide-v1",
+          "dataset_sha256": "5085e1ae50ee26173bd170a4b10a99c4e3101a46b706d115e425aff17c091b41",
+          "split": "test",
+          "method": "gpt-6.2-astra-profile",
+          "score": 63.5885,
+          "substrate_pairs": 39,
+          "yield_prediction": {
+            "points": 41.395,
+            "max_points": 60,
+            "mae_pp": 16.671849,
+            "baseline_mae_pp": 26.882891
+          },
+          "condition_ranking": {
+            "points": 22.1935,
+            "max_points": 40,
+            "top3_regret_pp": 15.034305,
+            "baseline_top3_regret_pp": 16.886304
+          },
+          "coverage": {
+            "cases": 3033,
+            "valid": 3033,
+            "missing": 0,
+            "invalid": 0,
+            "percent": 100.0
+          },
+          "submission_sha256": "050e172b182f38e97f040c694f978819654cc7f9343f9f5fc985d63448c2ae94"
+        },
+        "hybrid": {
+          "benchmark_version": "amide-v1",
+          "dataset_sha256": "5085e1ae50ee26173bd170a4b10a99c4e3101a46b706d115e425aff17c091b41",
+          "split": "test",
+          "method": "gpt-6.2-astra-hybrid",
+          "score": 63.3772,
+          "substrate_pairs": 39,
+          "yield_prediction": {
+            "points": 41.3752,
+            "max_points": 60,
+            "mae_pp": 16.689619,
+            "baseline_mae_pp": 26.882891
+          },
+          "condition_ranking": {
+            "points": 22.002,
+            "max_points": 40,
+            "top3_regret_pp": 15.196004,
+            "baseline_top3_regret_pp": 16.886304
+          },
+          "coverage": {
+            "cases": 3033,
+            "valid": 3033,
+            "missing": 0,
+            "invalid": 0,
+            "percent": 100.0
+          },
+          "submission_sha256": "3a6c780028a11cbdc9f13767ef8359b53c6997a20b67f151ff08471d9d3a1fba"
+        }
+      },
+      "paired_comparison": {
+        "procedure": "Paired crossed bootstrap, resampling amines and acids independently within the split; product of their multiplicities weights each observed pair, baseline recalculated in each resample.",
+        "draws": 10000,
+        "nonempty": 10000,
+        "seed": 42,
+        "delta_score_percentile_95": [
+          -4.365,
+          8.819
+        ],
+        "pairs_with_lower_mae": 22,
+        "pairs_with_lower_top3_regret": 6,
+        "pairs_with_equal_top3_regret": 20
+      }
+    }
+  },
+  "archive_sha256": {
+    "test-astra.json.gz": "535a8cc698630e25e242e8b7d29e3e9415b68df150b628882bc0ad0591fe3e5a",
+    "test.csv": "3a6c780028a11cbdc9f13767ef8359b53c6997a20b67f151ff08471d9d3a1fba",
+    "validation-astra.json.gz": "2ecd4f718fac2224315f0f1be2a1679ac2c78a5baf120d61ffa34a110c40efb9",
+    "validation.csv": "2d426560457fd96cf418f132ade18888b97b38c88a8fbdd645543eea55bbbfaf",
+    "controls.zip": "b2652a73dbdbf20283ee6d02c4a4074d0cff79cc3f0f289fb84dc2b437b82685"
+  }
+}

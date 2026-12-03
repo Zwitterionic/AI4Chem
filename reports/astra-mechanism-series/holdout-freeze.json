@@ -1,0 +1,18 @@
+{
+  "state": "Frozen after validation and before supplementary labels or new holdout scoring",
+  "incumbent_round": 0,
+  "stop_round": 3,
+  "supplementary_exploratory_round": 2,
+  "candidate_model": "arcsine_0.8",
+  "candidate_weight": 0.25,
+  "candidate_anchor": 0,
+  "note": "The retained model equals the start. In addition to the registered primary comparison, evaluate the highest-scoring nonpromoted validation challenger on the supplementary cross-pair set once for scientific comparison. This addendum was specified after validation and before opening the supplementary outcomes. Do not use it to change the retained version. No extra candidate is evaluated on the official test.",
+  "sha256": {
+    "reports/astra-mechanism-series/protocol.json": "fac471d39185398e04a4ec2bddacaa647faa95b60a505ba62faad0d5ca6595b6",
+    "benchmark/runs/amide-v1/astra-mechanism-series/trajectory.json": "ce071b7bafe504a6ca4712d14f34320da50f133751004507c5e8770398f8cac9",
+    "skills/amide_coupling/mechanism.py": "5159103f6c0a85ea2d334d901ee7f854cba097f7dc83251c96839ea01d1a0f7e",
+    "skills/amide_coupling/site_electronics.py": "b7de887861caae08cd842669fc922722c6dbd90ad0a40ba396681366e6266170",
+    "skills/amide_coupling/mechanism_priors.py": "c5089e76aad75214c329447f92c506daa197e3b8e855966ab994818fdffd5031",
+    "benchmark/mechanism_series.py": "ddcd7998154d3cd3058f8d0c1b932b16d982d1481957677bc13e7a649562428a"
+  }
+}

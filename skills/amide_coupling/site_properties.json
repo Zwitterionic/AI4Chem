@@ -1,0 +1,18 @@
+{
+  "amine": {
+    "nucleophilicity": "Intrinsic nucleophilic strength of the available acylatable nitrogen in its neutral form. Aliphatic free amines are high, anilines intermediate, strongly deactivated heteroarylamines or sulfonamides low.",
+    "steric_shielding": "Local steric obstruction to approach of an acyl donor at that nitrogen. Account for alpha branching and ortho substitution.",
+    "delocalization": "How strongly the attacking lone pair is delocalized or withdrawn by its substituents.",
+    "basicity": "Relative basicity of the acylatable site, distinguishing it from any other protonation site.",
+    "selectivity_risk": "Competition from other nucleophilic or ionizable sites on this molecule.",
+    "activation_dependence": "Likely sensitivity of amide formation to use of a stronger activating reagent."
+  },
+  "acid": {
+    "steric_shielding": "Steric obstruction of nucleophilic approach to the activated carboxyl carbon, including alpha branching, ortho substitution and fused ring crowding.",
+    "acyl_electrophilicity": "Intrinsic electron deficiency at the activated acyl carbon relative to common aliphatic and benzoic acid derivatives.",
+    "acidity": "Relative acidity of the free carboxylic acid. Consider electron withdrawal, heteroaryl nitrogens and conjugation.",
+    "activation_dependence": "How strongly successful conversion is likely to depend on the choice of acid activating reagent.",
+    "selectivity_risk": "Risk from intramolecular nucleophiles, competing functional groups, or unstable activated intermediates.",
+    "heteroatom_binding": "Tendency for nearby heteroatoms to bind, hydrogen bond or change local speciation around the acyl group."
+  }
+}

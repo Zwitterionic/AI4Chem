@@ -1,5 +1,11 @@
 # 报告制作
 
+小组阶段总报告汇总了 Skill 的实现、四代 Sol 的三模式测试、八模型对照和保留的 Astra 版本。[酰胺偶联 Skill 与模型测试阶段总结](amide-progress/README.md)
+
+GPT-6.2 Astra 新版酰胺偶联 Skill 的验证集与独立测试集结果、消融对照和逐条预测已归档。[Astra 酰胺偶联 Skill 评测](astra-amide-v2/README.md)
+
+后续三轮比较了配方活化机理、反应位点电子结构和底物对的机理适配程度，并用 52 对此前排除的交叉配对核验。[机理迭代与平台判定](astra-mechanism-series/README.md)
+
 将报告提纲、协作草稿和参考文献放在本目录。首版报告可以按以下内容组织。
 
 1. 研究问题与选题依据。
