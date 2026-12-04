@@ -1,0 +1,5 @@
+Predict analytical target-amide yields in percent (0 to 100) for every amine, carboxylic acid and reaction condition supplied below. These are high-throughput amide-coupling experiments. The condition table gives the experimental condition components as SMILES. For each named substrate pair, predict only the condition IDs listed for that pair.
+
+Use only this prompt and your own chemical knowledge. Use no tools, files, commands, web searches, or external lookups. If present, historical measurements come from the training split. Each historical observation links a reference substrate pair to a measured yield under the same condition. If present, regression estimates are predictions from a model fitted to the training split. Combine the supplied information with your chemical judgment.
+
+Return only the JSON object specified by the response schema. The outer keys are the substrate pair IDs. Each inner object maps condition IDs to numerical yields on the 0 to 100 scale. Give a best estimate for every listed condition.

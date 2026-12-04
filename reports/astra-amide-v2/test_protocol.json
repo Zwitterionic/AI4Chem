@@ -1,0 +1,41 @@
+{
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "tools": [],
+  "selected_method": "hybrid",
+  "members": [
+    "astra_site_amine_0.6_logit",
+    "astra_properties_amine_2.5_arcsine"
+  ],
+  "level_and_condition_weights": [
+    0.75,
+    0.75
+  ],
+  "original_extra_trees_calibration": 0.25,
+  "declared_test_reports": [
+    "direct",
+    "original",
+    "profile",
+    "hybrid"
+  ],
+  "primary_endpoint": "Original amide-v1 official total score, hybrid on 39 independent test pairs",
+  "selection": "Selected numerical models on 159 training pairs; blend weights on remaining 57 OOF pairs; stopped after fixed validation score reached 60.",
+  "file_sha256": {
+    "benchmark/runs/amide-v1/astra-skill-v2/policy.json": "e2c3a63596f7a6e5e02d17c0aae9cb59c7abb47ea7335deb53c0a7c58685830e",
+    "benchmark/runs/amide-v1/astra-skill-v2/numeric/selection.json": "05205e75168249be54ad3bc07d3c04c2333fe84d990a3dafbbde5e71e0e53e34",
+    "benchmark/runs/amide-v1/astra-skill-v2/numeric.py": "113a083692e9d2605d0f498683663c80ed8b68ffa19c935a0b494d22740ca50a",
+    "benchmark/runs/amide-v1/astra-skill-v2/inference.py": "f221823acb714c16385dfee75c9e605709a1540eed06870b9d64e1fe86f1594a",
+    "benchmark/runs/amide-v1/astra-skill-v2/base.py": "07b7e62b0bf0b2ff14c6923fca8cc9f0c197e3c9cde6c58dc8ec783214940e12",
+    "benchmark/runs/amide-v1/astra-skill-v2/molecule_priors.py": "f55bd6b46d8129405f23fc24e495c124cb9f9cc22e691756d885d93f654b2e4b",
+    "benchmark/runs/amide-v1/astra-skill-v2/policy.py": "0583713a8a5a01f6f14b119ca3f4ee529a7a7e7d19c05834107d7f866f60172d",
+    "skills/amide_coupling/condition_profiles.py": "352a4b5913225f4d3bbc0db3587d625b4ae54714cdd38506895623a782c5ebde",
+    "skills/amide_coupling/blend.py": "6e30cfdc56afbc3dd29a92863a1b7654b2c3ebcb7258a376e7cbfc8e6490fef1",
+    "benchmark/scoring.py": "77e0f7ac50f637d0b0553cdd90ce4098d78bb0d4da41f117b7983a3c22874945",
+    "test_data/amide-v1.json": "e6f0d00b1a767be2e258c19ffb57e763bd2de5c14a04c5be48bfaf6d8debf492",
+    "benchmark/runs/amide-v1/sol-validation/run_matrix.py": "381f114639fabec6acdb803dc397a25e3cdcb885e0db402af647ec7726d4ba64",
+    "benchmark/runs/amide-v1/ranking-calibration-v1/experiment_inputs.py": "a43ecb537ec42533ccfb274500dc3e2c8356fca3e16cffdc808a6b2c4d1cdc2b",
+    "benchmark/runs/amide-v1/ranking-calibration-v1/calibrate_yield.py": "a328adf7f880cbf6a926e7294559f4df54f6f36475cff0a4e932d955484c049b",
+    "benchmark/runs/amide-v1/train.csv": "5ea48466f5701dcb175dc469c61be3d64d5a688ce8e998f8234f5f3efb122723",
+    "benchmark/runs/amide-v1/astra-skill-v2/site_properties_train.json": "930126f238a34bce6fb90be63c869eb84904d272614e25f2ffc3565c7e71c5c1"
+  }
+}
