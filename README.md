@@ -6,6 +6,8 @@
 
 已完成 8 个模型的验证集对照。当前保留的 GPT-6.2 Astra Skill 结合反应位点性质和相似实验，在 39 对独立测试底物上得 **63.38/100**，同模型直接推理为 **51.60**。阶段总结列出了各模型成绩、三轮机理优化和逐条预测的复算方法。[小组阶段总结](reports/amide-progress/README.md) · [运行 Skill](skills/amide_coupling/SKILL.md)
 
+组员可认领 DeepSeek Flash、Pro 或其他模型，用同一批反应比较直接推理、检索和校准，并可加测反应位点融合。操作指南提供了无标签提示包、运行命令和结果提交格式。[跨模型复测指南](benchmark/external-models/README.md)
+
 ## 快速开始
 
 在 GitHub 上可以直接阅读各目录的说明。本地复现需要 Git 和 Python 3。

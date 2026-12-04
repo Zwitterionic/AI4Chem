@@ -127,7 +127,7 @@ def replay(split, train, inputs):
     return record['sites'], record['retrieval']
 
 
-def combine(query, profiles, retrieval, regression):
+def calibrate_retrieval(query, retrieval, regression):
     result = {}
     for rows in query.values():
         ids = [row['case_id'] for row in rows]
@@ -136,9 +136,30 @@ def combine(query, profiles, retrieval, regression):
         target = (1 - weight) * raw + weight * np.array([regression[c] for c in ids])
         iso = IsotonicRegression(y_min=0, y_max=100).fit_transform(raw, target)
         calibrated = (1 - POLICY['tie_weight']) * iso + POLICY['tie_weight'] * raw
-        values = combine_yields(calibrated, [profiles[c] for c in ids], *POLICY['profile_weights'])
-        result.update(zip(ids, values))
+        result.update(zip(ids, calibrated))
     return result
+
+
+def fuse_profile(query, profiles, calibrated):
+    result = {}
+    for rows in query.values():
+        ids = [row['case_id'] for row in rows]
+        result.update(zip(ids, combine_yields([calibrated[c] for c in ids], [profiles[c] for c in ids],
+                                             *POLICY['profile_weights'])))
+    return result
+
+
+def combine(query, profiles, retrieval, regression):
+    return fuse_profile(query, profiles, calibrate_retrieval(query, retrieval, regression))
+
+
+def profile_predictions(training, query, sites):
+    groups = training | query
+    with threadpool_limits(limits=1, user_api='blas'):
+        fit = ProfileFit(groups, list(training), list(query), Molecules(groups, sites))
+        members = POLICY['profile_members']
+        forecasts = fit.predict(members)
+        return dict(zip(fit.case_ids, np.mean([forecasts[k] for k in members], axis=0)))
 
 
 def main():
@@ -168,12 +189,7 @@ def main():
         astra.save_json(args.evidence, audit)
     if retrieved.keys() != {r['case_id'] for r in query_rows}:
         raise ValueError('Astra retrieval coverage mismatch')
-    groups = training | query
-    with threadpool_limits(limits=1, user_api='blas'):
-        fit = ProfileFit(groups, list(training), list(query), Molecules(groups, sites))
-        members = POLICY['profile_members']
-        forecasts = fit.predict(members)
-        profile = dict(zip(fit.case_ids, np.mean([forecasts[k] for k in members], axis=0)))
+    profile = profile_predictions(training, query, sites)
     predictions = combine(query, profile, retrieved, history.regression(train_rows, query_rows))
     if not all(np.isfinite(v) and 0 <= v <= 100 for v in predictions.values()):
         raise ValueError('Invalid predicted yield')
