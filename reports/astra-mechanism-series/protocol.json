@@ -1,0 +1,28 @@
+{
+  "series": "astra-mechanism-series-1",
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "model_tools": [],
+  "benchmark": "amide-v1",
+  "start": "astra-amide-v2",
+  "development_split": "validation",
+  "starting_score": 61.2827,
+  "promotion_gain_points": 0.50,
+  "patience_rounds": 3,
+  "rule": "Score one nonzero-weight challenger per round. Promote when its official validation score exceeds or equals the incumbent plus 0.50 points. Stop on three consecutive rounds without promotion; report both raw and retained scores.",
+  "training": "Choose branch hyperparameters on 159 off-diagonal training pairs; use 57 diagonal out-of-fold training pairs to select a single fusion weight from 0.25, 0.5, 0.75 and 1. Include leave-one-calibration-fold-out diagnostics. Fitting pairs exclude every held amine and acid in each fold.",
+  "rounds": [
+    "Astra recipe-level activation pathways, leaving groups and effective base; smooth condition profiles over related recipes",
+    "Add extended-Hueckel site charges and local frontier-orbital participation to substrate transfer",
+    "Add Astra pair-specific acyl-transfer, activation-family compatibility and competing-pathway estimates from substrate SMILES alone",
+    "Transfer paired within-substrate condition yield differences from mechanistically similar training references",
+    "Add conformer-ensemble reactive-site accessibility and intramolecular heteroatom proximity",
+    "Fit nonlinear interactions between substrate descriptors, pathway compatibility and reagent properties",
+    "Partition expected yield into probabilities of crossing ordered experimental yield thresholds, conditional on mechanism",
+    "Fit a condition-family-dependent blend of pair- and substrate-role-specific transfer"
+  ],
+  "secondary": "On each split report mean absolute yield error, Top-3 regret, pairs with any recommended measured yield >=70%, pairs with any available measured yield >=70%, and pairs with Top-3 regret <=5 pp. Thresholds do not select models.",
+  "verification": "After stopping, freeze the retained formula and condition on no test outcomes. Compare start and retained version once on the previously reported official test. In addition, use every previously excluded pair whose two molecules are assigned to different official holdout groups (validation and test), with no training molecule. Score both submissions together using the same per-pair scoring and the original training reference. This supplementary set is from the same experiment and shares chemical identities with past holdouts.",
+  "uncertainty": "Paired crossed bootstrap by amine and acid on verification sets; resample both methods and reference together. No statistical equivalence or prospective wet-lab success claim.",
+  "if_unreached": "If the specified directions are exhausted without the plateau stopping rule, report that bound, not a plateau."
+}
