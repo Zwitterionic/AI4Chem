@@ -9,9 +9,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
-from benchmark.closed_loop import ranked_choice, replay, rollout, run_validation, training_slopes
-from benchmark.dataset import Case, Dataset
+from benchmark.closed_loop import FROZEN_PRIOR, ranked_choice, replay, rollout, run_validation, training_slopes
+from benchmark.dataset import ROOT, Case, Dataset, load_dataset
 from benchmark.scoring import evaluate
+from data.download import DESTINATION
 
 
 def case(pair, condition, value):
@@ -110,6 +111,31 @@ class ClosedLoopTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 run_validation(dataset, prior, out)
             self.assertEqual(out.read_bytes(), original)
+
+    @unittest.skipUnless(DESTINATION.is_file(), "先运行 python3 data/download.py 可复核归档验证集")
+    def test_real_validation_reproduces_all_choices_and_official_top_three(self):
+        published = ROOT / "reports/amide-closed-loop/validation.zip"
+        with TemporaryDirectory() as directory:
+            output = Path(directory) / "validation.zip"
+            result = run_validation(load_dataset(DESTINATION), FROZEN_PRIOR, output)
+            self.assertAlmostEqual(result["official_static_top3_regret_pp"], 8.563326, places=6)
+            self.assertEqual(result["validation_pairs"], 17)
+            with ZipFile(output) as rerun, ZipFile(published) as archived:
+                self.assertEqual(rerun.read("trajectories.csv"), archived.read("trajectories.csv"))
+                for archive in (rerun, archived):
+                    meta = json.loads(archive.read("run.json"))
+                    self.assertEqual(meta["trajectory_steps"], 8670)
+                    self.assertEqual(meta["validation_cases"], 1278)
+                def curve(archive):
+                    return list(csv.DictReader(io.StringIO(archive.read("curve.csv").decode())))
+                actual, expected = curve(rerun), curve(archived)
+                self.assertEqual(len(actual), 15)
+                self.assertEqual(len(expected), 15)
+                for a, b in zip(actual, expected):
+                    self.assertEqual((a["strategy"], a["budget"]), (b["strategy"], b["budget"]))
+                    self.assertEqual(int(a["eligible_pairs"]), 17)
+                    for metric in ("mean_best_yield_pct", "mean_regret_pp"):
+                        self.assertAlmostEqual(float(a[metric]), float(b[metric]), places=8)
 
 
 if __name__ == "__main__":
