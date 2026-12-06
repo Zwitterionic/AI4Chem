@@ -6,6 +6,8 @@
 
 要比较实验员只有 1、3 或 5 次机会时能找到的最高产率，下载数据后运行 `python3 -m benchmark closed-loop`。回放在同一验证集上比较随机选择、按冻结排名依次试和根据实测反馈重排，保存每一步的选择以及实际揭晓的产率。[闭环结果、轨迹和复现方法](../reports/amide-closed-loop/README.md)
 
+安装 NumPy 后，`python3 -m benchmark closed-loop-study` 可复算三组底物上高斯过程与期望改进的对照。给一对新底物推荐下一组条件时，用 `python3 -m benchmark closed-loop-next --candidates candidates.csv` 起步，已有实测值时加 `--observations observations.csv`。默认按冻结排名推荐。[文献比较、数据格式及完整命令](../reports/amide-closed-loop/literature/README.md)
+
 ## 跑通评测
 
 在仓库根目录执行下列命令。最后一条会生成并评分训练集条件中位数基线。

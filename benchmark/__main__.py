@@ -11,7 +11,8 @@ from tempfile import TemporaryDirectory
 
 from data.download import DESTINATION
 
-from .closed_loop import FROZEN_PRIOR, run_validation
+from .closed_loop import FROZEN_PRIOR, MAX_BUDGET, run_validation
+from .closed_loop_next import DEFAULT_BUDGET, next_condition
 from .dataset import EVALUATION_SPLITS, INPUT_FIELDS, ROOT, Dataset, load_dataset
 from .scoring import (
     CASE_SCORE_FIELDS,
@@ -135,6 +136,12 @@ def main() -> None:
     loop_parser.add_argument("--output", type=Path, help="写入轨迹、按底物结果和策略曲线的 ZIP")
     study = commands.add_parser("closed-loop-study", help="复算按训练残差校准的高斯过程和期望改进对照")
     study.add_argument("--output", type=Path, help="训练选择与三组回放结果的 ZIP 路径")
+    step = commands.add_parser("closed-loop-next", help="只用一对底物的候选和已揭晓结果推荐下一组条件")
+    step.add_argument("--candidates", type=Path, required=True, help="condition_id,predicted_yield_pct")
+    step.add_argument("--observations", type=Path, help="condition_id,yield_pct，依次记录已做的实验")
+    step.add_argument("--strategy", choices=("fixed", "gp_mean", "gp_ei"), default="fixed")
+    step.add_argument("--budget", type=int, choices=range(1, MAX_BUDGET + 1), default=DEFAULT_BUDGET,
+                      help=f"该底物对最多尝试的条件数，默认 {DEFAULT_BUDGET} 次")
 
     for command_parser in (baseline_parser, score_parser):
         command_parser.add_argument("--split", choices=EVALUATION_SPLITS, default="test")
@@ -143,6 +150,10 @@ def main() -> None:
 
     args = parser.parse_args()
     try:
+        if args.command == "closed-loop-next":
+            result = next_condition(args.candidates, args.observations, args.strategy, args.budget)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return
         dataset = load_dataset(args.data)
         runs = ROOT / "benchmark" / "runs" / dataset.version
         if args.command == "prepare":

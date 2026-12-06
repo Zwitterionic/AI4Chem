@@ -33,6 +33,12 @@ class Calibration(NamedTuple):
     best_at_three_pct: float
 
 
+class Residual(NamedTuple):
+    pair_id: str
+    condition_id: str
+    observed_minus_prior_pp: float
+
+
 class HitRate(NamedTuple):
     strategy: str
     budget: int
@@ -95,7 +101,8 @@ def calibrate(training: list[Case], protocol):
             calibration.append(Calibration(pair, len(allowed), shrinkage, "|".join(history), found[-1]))
         scores[shrinkage] = fmean(found)
     selected = max(scores, key=lambda s: (scores[s], s))
-    return ConditionGP(errors, selected, noise), selected, scores, calibration
+    bank = [Residual(p, c, row[c]) for p, row in sorted(errors.items()) for c in sorted(row)]
+    return ConditionGP(errors, selected, noise), selected, scores, calibration, bank
 
 
 def cohorts(dataset: Dataset, protocol):
@@ -176,8 +183,13 @@ def run_study(dataset: Dataset, output: Path | None) -> dict:
     protocol = json.loads(PROTOCOL.read_text(encoding="utf-8"))
     if dataset.digest != protocol["data_sha256"] or sha256(MANIFEST) != protocol["split_manifest_sha256"]:
         raise ValueError("Study requires the registered dataset and split manifest.")
-    model, selected, cv, calibration = calibrate(dataset.splits["train"], protocol)
-    files = {"protocol.json": PROTOCOL.read_bytes(), "calibration.csv": csv_bytes(Calibration, calibration)}
+    model, selected, cv, calibration, bank = calibrate(dataset.splits["train"], protocol)
+    files = {"protocol.json": PROTOCOL.read_bytes(), "calibration.csv": csv_bytes(Calibration, calibration),
+             "training-residuals.csv": csv_bytes(Residual, bank)}
+    model_card = {"shrinkage": selected, "noise_variance_pp2": protocol["noise_variance_pp2"],
+                  "bank_sha256": hashlib.sha256(files["training-residuals.csv"]).hexdigest(),
+                  "source_oof_sha256": protocol["train_oof_gzip_sha256"]}
+    files["model.json"] = (json.dumps(model_card, indent=2) + "\n").encode()
     info = {"protocol_sha256": sha256(PROTOCOL), "selected_shrinkage": selected, "training_cv_best_pct": cv,
             "training_oof_pairs": 57, "training_oof_cases": 4280, "cohorts": {}}
     primary = {}

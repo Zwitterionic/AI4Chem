@@ -1,6 +1,5 @@
 import math
 import unittest
-from collections import defaultdict
 from importlib.util import find_spec
 
 from benchmark.dataset import Case

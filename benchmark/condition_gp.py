@@ -77,11 +77,14 @@ class ConditionGP:
         return [Forecast(c, float(m), float(sd), expected_improvement(float(m), float(sd), best))
                 for c, m, sd in zip(remaining, mean, np.sqrt(np.maximum(0, variance)))]
 
+    def best_forecast(self, prior: Scores, observed: Scores, field: str) -> Forecast:
+        # forecasts() is sorted by condition ID, including exact acquisition ties.
+        return max(self.forecasts(prior, observed), key=lambda row: getattr(row, field))
+
     def _choose(self, prior: Scores, observed: Scores, field: str) -> str:
         if not observed:
             return ranked_choice(prior, observed)
-        # forecasts() is sorted by condition ID, including exact acquisition ties.
-        return max(self.forecasts(prior, observed), key=lambda row: getattr(row, field)).condition
+        return self.best_forecast(prior, observed, field).condition
 
     def ei_choice(self, prior: Scores, observed: Scores) -> str:
         return self._choose(prior, observed, "ei")
