@@ -11,6 +11,7 @@ from tempfile import TemporaryDirectory
 
 from data.download import DESTINATION
 
+from .closed_loop import FROZEN_PRIOR, run_validation
 from .dataset import EVALUATION_SPLITS, INPUT_FIELDS, ROOT, Dataset, load_dataset
 from .scoring import (
     CASE_SCORE_FIELDS,
@@ -129,6 +130,9 @@ def main() -> None:
     score_parser = commands.add_parser("score", help="评分一份预测 CSV")
     score_parser.add_argument("submission", type=Path, help="含 case_id 和 predicted_yield_pct 的 CSV")
     score_parser.add_argument("--name", help="报告中的方法名，默认取 CSV 文件名")
+    loop_parser = commands.add_parser("closed-loop", help="在验证集回放 1 至 5 次条件选择")
+    loop_parser.add_argument("--predictions", type=Path, default=FROZEN_PRIOR, help="初始排名的完整验证集预测 CSV")
+    loop_parser.add_argument("--output", type=Path, help="写入轨迹、按底物结果和策略曲线的 ZIP")
 
     for command_parser in (baseline_parser, score_parser):
         command_parser.add_argument("--split", choices=EVALUATION_SPLITS, default="test")
@@ -141,6 +145,8 @@ def main() -> None:
         runs = ROOT / "benchmark" / "runs" / dataset.version
         if args.command == "prepare":
             result = prepare(dataset, args.output_dir or runs)
+        elif args.command == "closed-loop":
+            result = run_validation(dataset, args.predictions, args.output)
         else:
             result = report_scores(dataset, args, runs)
     except (OSError, ValueError, csv.Error) as error:
