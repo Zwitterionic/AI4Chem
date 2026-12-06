@@ -1,0 +1,59 @@
+[
+  {
+    "pair_id": "p34d77c7e",
+    "candidates": 4,
+    "initial_mae": 16.0,
+    "fixed": [
+      "x3bf4cb2e",
+      "x5eb85c83",
+      "x3d1bbc6f"
+    ],
+    "fixed_best": 80.0,
+    "adaptive": [
+      "x3bf4cb2e",
+      "x5eb85c83",
+      "x3d1bbc6f"
+    ],
+    "adaptive_best": 80.0,
+    "oracle": 80.0,
+    "random_best": 76.75
+  },
+  {
+    "pair_id": "p661b68aa",
+    "candidates": 6,
+    "initial_mae": 37.166666666666664,
+    "fixed": [
+      "xe276122f",
+      "xc60df6d7",
+      "x031a8e2b"
+    ],
+    "fixed_best": 39.0,
+    "adaptive": [
+      "xe276122f",
+      "xc60df6d7",
+      "x9e1ece8d"
+    ],
+    "adaptive_best": 39.0,
+    "oracle": 78.0,
+    "random_best": 64.45
+  },
+  {
+    "pair_id": "p7a0997d9",
+    "candidates": 6,
+    "initial_mae": 20.0,
+    "fixed": [
+      "x4eb827c3",
+      "x5e178642",
+      "xba39666d"
+    ],
+    "fixed_best": 66.0,
+    "adaptive": [
+      "x4eb827c3",
+      "x5e178642",
+      "xba39666d"
+    ],
+    "adaptive_best": 66.0,
+    "oracle": 66.0,
+    "random_best": 61.75
+  }
+]

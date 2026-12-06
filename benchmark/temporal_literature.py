@@ -11,6 +11,7 @@ from collections import defaultdict
 from functools import lru_cache
 from pathlib import Path
 from statistics import fmean, median
+from tempfile import TemporaryDirectory
 from urllib.request import urlopen
 
 from data.download import DESTINATION, sha256
@@ -32,7 +33,10 @@ def workbook_rows(path):
             content = response.read()
         if hashlib.sha256(content).hexdigest() != PROTOCOL["xlsx_sha256"]:
             raise ValueError("External supplement download differs from the registered workbook.")
-        path.write_bytes(content)
+        with TemporaryDirectory(dir=path.parent) as tmp:
+            downloaded = Path(tmp) / "workbook.xlsx"
+            downloaded.write_bytes(content)
+            downloaded.replace(path)
     if sha256(path) != PROTOCOL["xlsx_sha256"]:
         raise ValueError("Unexpected workbook. Use the registered Figshare file.")
     book = load_workbook(path, read_only=True, data_only=True)
@@ -181,10 +185,66 @@ def forecasts(path, cases):
     return values
 
 
+def verify_predictions(work):
+    from skills.amide_coupling import astra, predict
+
+    lock = json.loads((REPORT / "prediction-lock.json").read_bytes())
+    train, inputs = predict.DATA / "train.csv", work / "inputs.csv"
+    archive = REPORT / "astra-responses.json.gz"
+    if (sha256(train), sha256(inputs), sha256(archive)) != (
+            lock["train_sha256"], lock["inputs_sha256"], lock["archived_responses_sha256"]):
+        raise ValueError("Training data, blind inputs or archived responses have changed.")
+    records = json.loads(gzip.decompress(archive.read_bytes()))
+    by_request = {r["request_sha256"]: r for r in records}
+    consumed = set()
+
+    def values(job):
+        prompt, fields = job
+        payload = {"model": astra.MODEL, "input": prompt, "reasoning": {"effort": "medium"}, **astra.response_settings(fields)}
+        digest = hashlib.sha256(astra.compact(payload).encode()).hexdigest()
+        record = by_request[digest]
+        if record["model"].lower() != astra.MODEL:
+            raise ValueError("Unexpected archived model.")
+        result = record["values"]
+        astra.checked_values(result, fields)
+        consumed.add(digest)
+        return result
+
+    train_rows, training = predict.load(train)
+    query_rows, query = predict.load(inputs)
+    history = predict.HistoricalData(training, query)
+    sites = {role: {} for role in astra.PROPERTIES}
+    for groups in (training, query):
+        jobs, identities = astra.property_jobs(groups)
+        for job in jobs:
+            for code, features in values(job).items():
+                role, smiles = identities[code]
+                sites[role][smiles] = features
+    contexts, _ = history.neighbors()
+    retrieved = {}
+    for job in astra.retrieval_jobs(query, contexts):
+        retrieved.update(values(job))
+    retrieval = {row["case_id"]: retrieved[p][row["condition_id"]] for p, rows in query.items() for row in rows}
+    profiles = predict.profile_predictions(training, query, sites)
+    calculated = predict.combine(query, profiles, retrieval, history.regression(train_rows, query_rows))
+    reference = forecasts(REPORT / "astra-predictions.csv.gz", set(calculated))
+    error = max(abs(v - reference[c]) for c, v in calculated.items())
+    if error > 1e-8 or consumed != set(by_request):
+        raise ValueError("Archived responses do not reproduce the released predictions.")
+    return {"requests": len(consumed), "forecasts": len(calculated), "max_abs_error": error}
+
+
 def score(workbook, work, prediction_path):
     import numpy as np
     from .closed_loop_study import cluster_weights
 
+    lock = json.loads((REPORT / "prediction-lock.json").read_bytes())
+    for name, field in (("inputs", "inputs_sha256"), ("wells", "wells_sha256"), ("ingredient-baseline", "baseline_sha256")):
+        if sha256(work / f"{name}.csv") != lock[field]:
+            raise ValueError(f"Prepared {name} differs from the registered external panel.")
+    if prediction_path and prediction_path.resolve() == (REPORT / "astra-predictions.csv.gz").resolve():
+        if hashlib.sha256(gzip.decompress(prediction_path.read_bytes())).hexdigest() != lock["predictions_csv_sha256"]:
+            raise ValueError("Frozen forecasts differ from the prediction lock.")
     source = workbook_rows(workbook)
     manifest = read_rows(work / "wells.csv")
     inputs = read_rows(work / "inputs.csv")
@@ -214,25 +274,24 @@ def score(workbook, work, prediction_path):
         if not measurements:
             continue
         ranks = percentiles(measurements)
-        for k in (1, 3, 5):
-            if len(ranks) < k:
-                continue
-            random_value = random_best(ranks.values(), k)
-            for method, scores in strategies.items():
-                ordered = sorted(rows, key=lambda r: (-scores[r["case_id"]], r["condition_id"]))
-                selected = [r for r in ordered if r["case_id"] in measurements][:k]
+        for method, scores in strategies.items():
+            ordered = sorted(rows, key=lambda r: (-scores[r["case_id"]], r["condition_id"]))
+            measurable = [r for r in ordered if r["case_id"] in measurements]
+            for step, r in enumerate(measurable[:5], 1):
+                case = r["case_id"]
+                steps.append({"pair_id": pair, "screen": r["screen"], "strategy": method, "step": step,
+                              "well": r["well"], "case_id": case, "ratio": measurements[case], "percentile": ranks[case]})
+            for k in (1, 3, 5):
+                if len(ranks) < k:
+                    continue
+                random_value = random_best(ranks.values(), k)
+                selected = measurable[:k]
                 unknown = sum(r["case_id"] not in measurements for r in ordered[:k])
                 best = max(ranks[r["case_id"]] for r in selected)
                 pairs.append({"pair_id": pair, "screen": rows[0]["screen"], "both_new": pair in novel,
                               "strategy": method, "budget": k, "measurable": len(ranks), "roster": len(rows),
                               "best_percentile": best, "expected_random": random_value,
                               "difference": best - random_value, "missing_unrestricted_choices": unknown})
-                if k == 5:
-                    for step, r in enumerate(selected, 1):
-                        c = r["case_id"]
-                        steps.append({"pair_id": pair, "screen": r["screen"], "strategy": method, "step": step,
-                                      "well": r["well"], "case_id": c, "ratio": measurements[c], "percentile": ranks[c]})
-
     summaries = []
     for subset in ("all", "both_new"):
         for k in (1, 3, 5):
@@ -265,7 +324,7 @@ def score(workbook, work, prediction_path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("prepare", "score"))
+    parser.add_argument("command", choices=("prepare", "score", "verify-predictions"))
     parser.add_argument("--work", type=Path, default=WORK)
     parser.add_argument("--workbook", type=Path, help="Pinned SI workbook, downloaded if absent")
     group = parser.add_mutually_exclusive_group()
@@ -275,6 +334,8 @@ def main():
     workbook = args.workbook or args.work / "stevens-si.xlsx"
     if args.command == "prepare":
         result = prepare(workbook, args.work)
+    elif args.command == "verify-predictions":
+        result = verify_predictions(args.work)
     else:
         prediction = None if args.baseline_only else args.predictions or REPORT / "astra-predictions.csv.gz"
         result = score(workbook, args.work, prediction)

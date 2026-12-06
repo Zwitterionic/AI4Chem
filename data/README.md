@@ -2,6 +2,8 @@
 
 本项目使用 AIChemEco 的酰胺偶联高通量实验数据。在项目根目录运行 `python3 data/download.py`，脚本会从作者仓库的固定提交下载原始 CSV，并以 SHA-256 校验。[作者的 CSV](https://raw.githubusercontent.com/aichemeco/amide_coupling/fa29d551e732c22186a158b536d0579cf40cc03a/data/all_HTE_with_condition.csv) · [原论文](https://doi.org/10.1039/D5SC03364K)
 
+当前 CSV 的同一文件对象可追溯到 2025 年 4 月 11 日，ORD 于 2025 年 7 月 30 日合入这批记录。实验日期字段为空。本项目从 ORD 合入日之后筛选独立发表的实验，用于时间外回放。[版本时间线、外部文献和验证结果](../reports/amide-closed-loop/temporal/README.md)
+
 | 原始字段 | 用途 |
 | --- | --- |
 | `idx` | 追溯源实验记录 |
