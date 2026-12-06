@@ -52,12 +52,15 @@ def median_predictions(
 
 
 def read_predictions(path: Path, cases: list[Case]) -> tuple[dict[str, float], set[str], str]:
+    return parse_predictions(path.read_bytes(), cases)
+
+
+def parse_predictions(content: bytes, cases: list[Case]) -> tuple[dict[str, float], set[str], str]:
     expected_ids = {case.case_id for case in cases}
     seen: set[str] = set()
     invalid: set[str] = set()
     predictions: dict[str, float] = {}
 
-    content = path.read_bytes()
     with io.StringIO(content.decode("utf-8-sig"), newline="") as source:
         reader = csv.DictReader(source, strict=True)
         fields = reader.fieldnames or []

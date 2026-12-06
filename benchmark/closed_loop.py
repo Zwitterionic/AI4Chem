@@ -10,7 +10,7 @@ import random
 from collections import defaultdict
 from collections.abc import Callable, Iterator, Mapping, Sequence
 from functools import partial
-from itertools import combinations
+from itertools import chain, combinations
 from math import fsum, isclose, isfinite
 from pathlib import Path
 from statistics import fmean
@@ -123,7 +123,11 @@ def pair_rollouts(pair: str, prior: Scores, reveal: Callable[[str], float], slop
 
 
 def replay(training: Sequence[Case], cases: Sequence[Case], predictions: Scores,
-           seeds: Sequence[int] = RANDOM_SEEDS) -> tuple[list[Trial], list[PairBudget], list[Budget]]:
+           seeds: Sequence[int] = RANDOM_SEEDS, *, extra_pickers: Mapping[str, Picker] | None = None
+           ) -> tuple[list[Trial], list[PairBudget], list[Budget]]:
+    extra_pickers = extra_pickers or {}
+    if set(extra_pickers).intersection(STRATEGIES):
+        raise ValueError("Extra strategies must have distinct names.")
     slopes = training_slopes(training)
     groups = defaultdict(dict)
     for case in cases:
@@ -132,7 +136,10 @@ def replay(training: Sequence[Case], cases: Sequence[Case], predictions: Scores,
     for pair, members in sorted(groups.items()):
         prior = {c: predictions[case.case_id] for c, case in members.items()}
         measured = {c: case.yield_pct for c, case in members.items()}
-        for strategy, seed, history in pair_rollouts(pair, prior, measured.__getitem__, slopes, seeds):
+        baseline = pair_rollouts(pair, prior, measured.__getitem__, slopes, seeds)
+        extra = ((name, None, rollout(prior, pick, measured.__getitem__, MAX_BUDGET))
+                 for name, pick in extra_pickers.items())
+        for strategy, seed, history in chain(baseline, extra):
             best = 0.0
             for step, (condition, value) in enumerate(history.items(), 1):
                 best = max(best, value)
@@ -150,7 +157,7 @@ def replay(training: Sequence[Case], cases: Sequence[Case], predictions: Scores,
         pairs.append(PairBudget(strategy, pair, budget, len(values), best, optima[pair] - best))
 
     curve = []
-    for strategy in STRATEGIES:
+    for strategy in (*STRATEGIES, *extra_pickers):
         for budget in range(1, MAX_BUDGET + 1):
             eligible = [r for r in pairs if r.strategy == strategy and r.budget == budget]
             curve.append(Budget(strategy, budget, len(eligible),
@@ -165,6 +172,16 @@ def csv_bytes(record_type, rows) -> bytes:
     writer.writerow(record_type._fields)
     writer.writerows(rows)
     return buffer.getvalue().encode("utf-8")
+
+
+def write_bundle(output: Path, files: dict[str, bytes]) -> None:
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=output.parent) as temp:
+        archive = Path(temp) / "result.zip"
+        with ZipFile(archive, "w") as bundle:
+            for name, data in files.items():
+                bundle.writestr(ZipInfo(name, (1980, 1, 1, 0, 0, 0)), data, compress_type=ZIP_DEFLATED)
+        archive.replace(output)
 
 
 def run_validation(dataset: Dataset, prior_path: Path, output: Path | None) -> dict:
@@ -202,13 +219,7 @@ def run_validation(dataset: Dataset, prior_path: Path, output: Path | None) -> d
     if output is None:
         name = "validation.zip" if prior_digest == FROZEN_SHA256 else f"validation-{prior_digest[:12]}.zip"
         output = ROOT / "benchmark" / "runs" / dataset.version / "closed-loop" / name
-    output.parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(dir=output.parent) as temp:
-        archive = Path(temp) / "result.zip"
-        with ZipFile(archive, "w") as bundle:
-            for name, data in files.items():
-                bundle.writestr(ZipInfo(name, (1980, 1, 1, 0, 0, 0)), data, compress_type=ZIP_DEFLATED)
-        archive.replace(output)
+    write_bundle(output, files)
     return {"archive": str(output), "validation_pairs": metadata["validation_pairs"],
             "official_static_top3_regret_pp": reference,
             "results": [r._asdict() for r in curve if r.budget in metadata["reported_budgets"]]}
