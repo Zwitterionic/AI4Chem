@@ -153,6 +153,16 @@ def combine(query, profiles, retrieval, regression):
     return fuse_profile(query, profiles, calibrate_retrieval(query, retrieval, regression))
 
 
+def add_role_precedents(history, sites, profiles, calibrated, frozen, *, evidence=False):
+    from .role_retrieval import role_profiles
+
+    revised, audit = role_profiles(history, sites, profiles, evidence=evidence)
+    blended = fuse_profile(history.query, revised, calibrated)
+    # A mixed candidate panel can contain both novel and familiar recipes.
+    predictions = {c: blended[c] if revised[c] != profiles[c] else frozen[c] for c in frozen}
+    return predictions, audit
+
+
 def profile_predictions(training, query, sites):
     groups = training | query
     with threadpool_limits(limits=1, user_api='blas'):
@@ -169,6 +179,8 @@ def main():
     parser.add_argument('--replay', choices=('validation', 'test'), help='Use the archived model responses for this split')
     parser.add_argument('--cache', type=Path, default=DATA / 'astra-api-cache')
     parser.add_argument('--workers', type=int, default=4)
+    parser.add_argument('--retrieval', choices=('exact', 'role'), default='exact',
+                        help='Use the frozen Skill or add measured chemical-role precedents for new recipes')
     parser.add_argument('--evidence', type=Path, help='Write the original training source indices used in retrieval')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
@@ -183,14 +195,20 @@ def main():
     else:
         contexts, audit = history.neighbors()
         sites, retrieved = astra.estimate(training, query, contexts, args.cache, args.workers)
-    if args.evidence:
-        if args.replay:
-            _, audit = history.neighbors()
-        astra.save_json(args.evidence, audit)
     if retrieved.keys() != {r['case_id'] for r in query_rows}:
         raise ValueError('Astra retrieval coverage mismatch')
     profile = profile_predictions(training, query, sites)
-    predictions = combine(query, profile, retrieved, history.regression(train_rows, query_rows))
+    calibrated = calibrate_retrieval(query, retrieved, history.regression(train_rows, query_rows))
+    predictions = fuse_profile(query, profile, calibrated)
+    if args.retrieval == 'role':
+        predictions, role_audit = add_role_precedents(history, sites, profile, calibrated, predictions,
+                                                     evidence=bool(args.evidence))
+    if args.evidence:
+        if args.replay:
+            _, audit = history.neighbors()
+        if args.retrieval == 'role':
+            audit = {c: dict(item, same_condition_source_indices=audit[c]) for c, item in role_audit.items()}
+        astra.save_json(args.evidence, audit)
     if not all(np.isfinite(v) and 0 <= v <= 100 for v in predictions.values()):
         raise ValueError('Invalid predicted yield')
     args.output.parent.mkdir(parents=True, exist_ok=True)
