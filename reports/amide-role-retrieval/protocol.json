@@ -1,0 +1,16 @@
+{
+  "version": "amide-role-retrieval-v1",
+  "parent": "ed4eb8456517ef78862413f134ceae6700c5cab2",
+  "primary_split": "test",
+  "training": "Original amide-v1 train only. For each activation family, remove every train row in the family before fitting any numeric model, estimating a baseline or retrieving observations. Use original molecule-disjoint test pairs. A pair/family panel must have at least six observed candidates. Evaluate every eligible family. Verify molecular and recipe disjointness using canonical structures.",
+  "family": "Group by active reagent core, pooling phosphorus(V) and phosphonium reagents into phosphorus. Other cores include carbodiimide, amidinium/uronium, triazine, carbonyl diimidazole, mixed anhydride. Exclude unassigned reagent families from query panels.",
+  "prediction": "Both Skill arms use the same archived label-free direct GPT-6.2 Astra estimates on the public original candidate list, and structure-only site properties. Refit the frozen v2 profile, tree calibration and blend within each fold. Historical retrieval responses that saw yields from removed families are forbidden. The control is an offline reconstruction with the common direct prior, not a fresh call to the fold-specific empty-history API prompt.",
+  "candidate": "Change only the numeric fallback for unseen recipes. Compare activating reagent (0.45), transferable leaving group/additive (0.20), base/catalyst (0.20) and solvent (0.15). Require a recognized activator family or transfer motif shared with the reference. Rank observations by recipe similarity times substrate similarity (equal contributions of whole-molecule and nucleophilicity/electrophilicity and steric site similarity). Keep at most three distinct disjoint training pairs, one actual measurement per pair. Blend their similarity-weighted mean into the frozen profile with the best joint match score. Preserve the frozen combination weights and supported same-condition behavior.",
+  "comparators": "Frozen v2 formula with common blind prior, and training-only median per recipe averaged across the nearest component sets by Jaccard, with deterministic condition-ID ties.",
+  "budget": 3,
+  "minimum_candidates": 6,
+  "primary": "Within each pair/family compute best available analytical yield minus best among three recommended (percentage points). Average panels within each substrate pair, then weight pairs equally. Report paired reductions versus both controls, per-family results and macro MAE. This is a retrospective internal stress test.",
+  "uncertainty": {"draws": 10000, "seed": 42},
+  "decision": "Promote the new fallback by default only if both paired 95% intervals for the reduction in primary regret are entirely above zero. Otherwise keep it as an opt-in tested variant. No tuning on these results.",
+  "literature": "Previously inspected Stevens, Galli and Martõnov outcomes are development cases. They are not independent confirmation of this revision."
+}
