@@ -31,7 +31,7 @@ DEFAULT_WORK = predict.DATA / "role-api-repeat"
 OFFICIAL = ("direct", "frozen", "role")
 
 
-def panels():
+def panels(standard_only=False):
     paths = {s: predict.DATA / f"{s}_inputs.csv" for s in EVALUATION_SPLITS}
     paths["train"] = predict.DATA / "train.csv"
     if any(sha256(p) != INPUT_HASHES[s] for s, p in paths.items()):
@@ -43,7 +43,7 @@ def panels():
         if not roles.molecules(train).isdisjoint(roles.molecules(query)):
             raise ValueError("Substrate leakage")
         yield split, train, query
-        if split == "test":
+        if split == "test" and not standard_only:
             for family, held in roles.family_panels(blind):
                 subset = {p: [r for r in rs if families[r["condition_id"]] != family] for p, rs in train.items()}
                 yield family, {p: rs for p, rs in subset.items() if rs}, held
@@ -79,7 +79,7 @@ def encoded(obj):
     return (json.dumps(obj, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n").encode()
 
 
-def fetch(work, workers):
+def fetch(work, workers, standard_only=False):
     if workers < 1:
         raise ValueError("workers must be positive")
     work.mkdir(parents=True, exist_ok=True)
@@ -92,7 +92,7 @@ def fetch(work, workers):
             stream.write(datetime.now(timezone.utc).isoformat() + "\n")
     begun = datetime.fromisoformat(start.read_text().strip())
     unique, membership = {}, {}
-    for name, train, query in panels():
+    for name, train, query in panels(standard_only):
         _, jobs, _ = panel_jobs(name, train, query)
         for key, job in jobs.items():
             digest = fingerprint(job)
@@ -128,7 +128,7 @@ def table(fields, rows):
     return buf.getvalue().encode()
 
 
-def forecast(response_zip, output):
+def forecast(response_zip, output, standard_only=False):
     with ZipFile(response_zip) as z:
         records = json.loads(z.read("responses.json"))
         membership = json.loads(z.read("membership.json"))
@@ -138,7 +138,7 @@ def forecast(response_zip, output):
         raise ValueError("Repeated response identifier or response predating this replicate")
     seen = set()
     files, cold, support = {}, [], {}
-    for name, train, query in panels():
+    for name, train, query in panels(standard_only):
         h, jobs, identities = panel_jobs(name, train, query)
         answers = {}
         sites = {role: {} for role in astra.PROPERTIES}
@@ -175,7 +175,8 @@ def forecast(response_zip, output):
                                              base[c], evidence[c]["status"], evidence[c]["precedent_count"]))
     if seen != membership.keys() or set(membership.values()) != records.keys():
         raise ValueError("Unused or missing archived requests")
-    files["predictions.csv"] = table(roles.Prediction._fields, cold)
+    if not standard_only:
+        files["predictions.csv"] = table(roles.Prediction._fields, cold)
     files["support.json"] = encoded(support)
     files["audit.json"] = encoded({
         "model": POLICY["model"], "reasoning": POLICY["reasoning"], "tools": POLICY["tools"], "endpoint": POLICY["endpoint"],
@@ -273,16 +274,18 @@ def score(archive, work):
                 details.extend((split, method, *r) for r in ev.pair_rows)
                 values[method] = pred
             result["official"][split]["identical_role_vs_frozen"] = values["role"] == values["frozen"]
-        result["double_holdout"], more = cold_score(roles.csv_rows(z.read("predictions.csv")), ds)
-        details.extend(more)
+        if "predictions.csv" in z.namelist():
+            result["double_holdout"], more = cold_score(roles.csv_rows(z.read("predictions.csv")), ds)
+            details.extend(more)
         result["support"] = json.loads(z.read("support.json"))
         result["api"] = json.loads(z.read("audit.json"))
     work.mkdir(parents=True, exist_ok=True)
     (work / "scores.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
     write_bundle(work / "pair-scores.zip", {"pairs.csv": table(("panel", "method", *PAIR_SCORE_FIELDS), details)})
     print(json.dumps({s: {m: result["official"][s][m]["score"] for m in OFFICIAL} for s in EVALUATION_SPLITS}))
-    print(json.dumps(result["double_holdout"]["methods"]))
-    print(json.dumps(result["double_holdout"]["role_vs_frozen"]))
+    if "double_holdout" in result:
+        print(json.dumps(result["double_holdout"]["methods"]))
+        print(json.dumps(result["double_holdout"]["role_vs_frozen"]))
 
 
 def main():
@@ -291,12 +294,13 @@ def main():
     p.add_argument("--work", type=Path, default=DEFAULT_WORK, help="Working directory for this replicate")
     p.add_argument("--responses", type=Path, help="Archived responses for offline forecasting")
     p.add_argument("--predictions", type=Path, help="Sealed forecast archive for scoring")
+    p.add_argument("--standard-only", action="store_true", help="Run only the official validation and test panels")
     p.add_argument("--workers", type=int, default=6)
     args = p.parse_args()
     if args.action == "fetch":
-        fetch(args.work, args.workers)
+        fetch(args.work, args.workers, args.standard_only)
     elif args.action == "forecast":
-        forecast(args.responses or args.work / "responses.zip", args.work / "predictions.zip")
+        forecast(args.responses or args.work / "responses.zip", args.work / "predictions.zip", args.standard_only)
     else:
         score(args.predictions or args.work / "predictions.zip", args.work)
 

@@ -1,6 +1,6 @@
 ---
 name: amide-coupling-astra
-description: 用 GPT-6.2 Astra 与训练实验预测目标酰胺分析产率，按相同配方或化学角色检索历史先例并推荐前三个条件。
+description: 用 GPT-6.2 Astra 与训练实验预测目标酰胺分析产率，按相同配方或化学角色检索历史先例并推荐前三个条件。支持按操作条件预测分离产率，以及按目标立体异构体比例筛选配方。
 ---
 
 # 酰胺偶联产率与条件推荐
@@ -14,6 +14,18 @@ description: 用 GPT-6.2 Astra 与训练实验预测目标酰胺分析产率，�
 - 查询 CSV 包含 `case_id`、`pair_id`、`amine_smiles`、`acid_smiles`、`condition_id` 和 `condition_smiles`。同一个条件编号对应同一配方，同一个底物对的各条件共享 `pair_id`。
 - 训练 CSV 另含 `yield_pct` 和 `source_indices`。评测时传入基准生成的 `train.csv`，待预测底物来自该基准的无标签输入。
 - 输出 CSV 包含 `case_id` 和 `predicted_yield_pct`，可直接交给评分器。加上 `--evidence 文件名.json` 可记录每个候选条件所引用的训练底物对和原始实验编号。
+
+## 按操作条件或立体目标推荐
+
+同一配方要比较不同当量、时间、温度或搅拌方式时，给每个实际方案独立的候选编号，使用下面的 JSON 入口。每组写明底物、共用操作及产率终点。`isolated_amide` 表示分离得到的目标酰胺，`combined_isolated_amides` 表示分离所得立体异构体的总产率。每个候选填入配方和操作。浓度字段以胺的 mol/L 为基准，时间用分钟，温度用 °C。允许省略未知字段，室温可直接用 `ambient` 表示。[可运行的输入示例](../../test_data/amide-process-stereo/inputs.json)
+
+```bash
+python3 -m skills.amide_coupling.panels --inputs test_data/amide-process-stereo/inputs.json \
+  --output benchmark/runs/panel-recommendations.json --budget 3
+```
+
+- **比较操作条件。** Astra 先按相同底物和试剂寻找单因素对照，再评估反应速率、副反应和后处理对分离产率的影响。首选为预测产率最高的方案。其余名额在离当前最佳预测值 10 个百分点以内的候选中尽量覆盖不同操作组合。输出中保留每个候选的预测产率和推荐次序。
+- **指定立体目标。** 在 `goal` 中填入 `kind`（`er` 或 `dr`）、所需构型 `target` 以及目标异构体的最低百分比 `minimum_target_pct`。例如要求目标与另一对映体之比至少 95∶5 时，最低百分比填 95。程序从预计满足门槛的候选中选预测分离产率最高者。`abstain` 表示本轮没有可推荐候选，无法估计的异构体比例记为 `null`。所报比例是模型预测值，实验室需用与目标相符的测量方法确认。[两项评分与适用范围](../../reports/amide-process-stereo/README.md)
 
 ## 复算已评测版本
 
