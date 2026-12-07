@@ -4,7 +4,9 @@
 
 ## 当前成果
 
-已完成 8 个模型的验证集对照。当前保留的 GPT-6.2 Astra Skill 结合反应位点性质和相似实验，在 39 对独立测试底物上得 **63.38/100**，同模型直接推理为 **51.60**。阶段总结列出了各模型成绩、三轮机理优化和逐条预测的复算方法。[小组阶段总结](reports/amide-progress/README.md) · [运行 Skill](skills/amide_coupling/SKILL.md)
+已完成 8 个模型的验证集对照。首版 GPT-6.2 Astra Skill 结合反应位点性质和相似实验，在 39 对独立测试底物上得 **63.38/100**，同模型直接推理为 **51.60**。阶段总结列出了各模型成绩、三轮机理优化和逐条预测的复算方法。[小组阶段总结](reports/amide-progress/README.md) · [运行 Skill](skills/amide_coupling/SKILL.md)
+
+新配方默认按化学角色检索历史实验。同时留出底物和活化剂家族后，三次推荐距已测最优产率的平均差距从 **13.93** 降至 **11.42** 个百分点。在已经分析过的独立工业实验板上，两版选到的最佳色谱百分位均为 **78.15**。[方法、逐条先例与复现](reports/amide-role-retrieval/README.md)
 
 组员可认领 DeepSeek Flash、Pro 或其他模型，用同一批反应比较直接推理、检索和校准，并可加测反应位点融合。操作指南提供了无标签提示包、运行命令和结果提交格式。[跨模型复测指南](benchmark/external-models/README.md)
 

@@ -4,6 +4,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 from functools import lru_cache
 from statistics import fmean
+from typing import NamedTuple
 
 from rdkit import Chem, DataStructs
 from rdkit.Chem import rdFingerprintGenerator
@@ -150,94 +151,136 @@ def recipe_similarity(q, r):
 
 def description(r):
     return {"activation_family": r.family, "activators": list(r.activators), "transfer_motifs": sorted(r.carriers),
+            "free_additives": {s: ADDITIVES[s] for s in r.fragments if s in ADDITIVES},
             "bases": {s: BASES[s] for s in sorted(r.bases)}, "solvents": {s: SOLVENTS[s] for s in sorted(r.solvents)},
             "unassigned": sorted(r.unknown)}
 
 
+def align_query_conditions(training, query):
+    """Resolve equivalent mixture IDs before retrieval, retaining every input case for output."""
+    by_id, by_mixture = {}, {}
+    for rows in (*training.values(), *query.values()):
+        for row in rows:
+            cid, smiles = row["condition_id"], row["condition_smiles"]
+            fragments = recipe(smiles).fragments
+            if cid in by_id and by_id[cid] != fragments:
+                raise ValueError(f"Condition ID {cid} denotes different formulations")
+            by_id[cid] = fragments
+            by_mixture.setdefault(fragments, (cid, smiles))
+    aligned, aliases = {}, {}
+    for pair, rows in query.items():
+        unique = {}
+        for row in rows:
+            cid, smiles = by_mixture[by_id[row["condition_id"]]]
+            representative = unique.setdefault(cid, dict(row, condition_id=cid, condition_smiles=smiles))
+            aliases[row["case_id"]] = representative["case_id"]
+        aligned[pair] = [unique[c] for c in sorted(unique)]
+    return aligned, aliases
+
+
+class Precedent(NamedTuple):
+    joint: float
+    row: dict
+    recipe_score: float
+    substrate_score: float
+    differences: dict
+
+
+def pair_identity(row):
+    return tuple(substrate_identity(row[role + "_smiles"]) for role in SITE_FIELDS)
+
+
+def substrate_neighbors(history, query, sites):
+    target = set(pair_identity(query))
+    ranked = []
+    for pair, rows in history.training.items():
+        ref = rows[0]
+        identity = pair_identity(ref)
+        if not target.isdisjoint(identity):
+            continue
+        whole, differences = [], {}
+        for role, fields in SITE_FIELDS.items():
+            a, b = query[role + "_smiles"], ref[role + "_smiles"]
+            whole.append(DataStructs.TanimotoSimilarity(history.fingerprints[a], history.fingerprints[b]))
+            for field in fields:
+                differences[f"{role}_{field}"] = abs(sites[role][a][field] - sites[role][b][field])
+        similarity = (fmean(whole) + 1 - fmean(differences.values()) / 100) / 2
+        ranked.append((similarity, pair, identity, differences))
+    pool = defaultdict(dict)
+    for similarity, pair, identity, differences in sorted(ranked, key=lambda x: (-x[0], x[1])):
+        for ref in history.training[pair]:
+            bucket = pool[ref["condition_id"]]
+            # A fourth distinct pair in the same recipe cannot enter the global best three.
+            if len(bucket) < 3:
+                bucket.setdefault(identity, (similarity, ref, differences))
+    return pool
+
+
+def select_precedents(cid, target, training_recipes, known, pool):
+    if cid in training_recipes:
+        return "known_recipe", []
+    exact = target.fragments in known
+    if not (exact or target.supported):
+        return "unclassified_recipe", []
+    matches = []
+    for ref_id, entries in pool.items():
+        other = training_recipes[ref_id]
+        score = float(other.fragments == target.fragments) if exact else recipe_similarity(target, other)
+        if score > 0:
+            for similarity, ref, differences in entries.values():
+                if similarity > 0:
+                    matches.append(Precedent(score * similarity, ref, score, similarity, differences))
+    chosen = {}
+    for match in sorted(matches, key=lambda m: (-m.joint, m.row["pair_id"], m.row["condition_id"])):
+        chosen.setdefault(pair_identity(match.row), match)
+        if len(chosen) == 3:
+            break
+    if not chosen:
+        return "no_eligible_precedent", []
+    return "same_recipe_other_id" if exact else "role_analogue", list(chosen.values())
+
+
+def evidence_record(match, target, other):
+    ref = match.row
+    return {"case_id": ref["case_id"], "pair_id": ref["pair_id"], "condition_id": ref["condition_id"],
+            "amine_smiles": ref["amine_smiles"], "acid_smiles": ref["acid_smiles"],
+            "source_indices": ref["source_indices"], "yield_pct": float(ref["yield_pct"]),
+            "condition_smiles": ref["condition_smiles"], "recipe": description(other),
+            "shared_transfer_motifs": sorted(target.carriers & other.carriers),
+            "same_activation_family": bool(target.family and target.family == other.family),
+            "base_match": component_match(target.bases, other.bases, BASES),
+            "solvent_match": component_match(target.solvents, other.solvents, SOLVENTS),
+            "recipe_similarity": match.recipe_score, "site_absolute_differences": match.differences,
+            "substrate_similarity": match.substrate_score, "joint_similarity": match.joint}
+
+
 def role_profiles(history, sites, frozen_profiles, *, evidence=False):
-    """Update only unsupported exact-condition profiles; choose references without looking at their yields."""
-    recipes, training_recipes = {}, {}
-    for groups in (history.training, history.query):
-        for rows in groups.values():
-            for row in rows:
-                cid = row["condition_id"]
-                r = recipe(row["condition_smiles"])
-                if cid in recipes and recipes[cid].fragments != r.fragments:
-                    raise ValueError(f"Condition ID {cid} denotes different formulations")
-                recipes[cid] = r
-                if groups is history.training:
-                    training_recipes[cid] = r
-    result, audit = dict(frozen_profiles), {}
+    """Update only unseen formulation profiles using measurements from eligible training substrates."""
+    recipes = {}
+    training_recipes = {row["condition_id"]: recipe(row["condition_smiles"])
+                        for rows in history.training.values() for row in rows}
+    for rows in (*history.training.values(), *history.query.values()):
+        for row in rows:
+            cid, current = row["condition_id"], recipe(row["condition_smiles"])
+            if cid in recipes and recipes[cid].fragments != current.fragments:
+                raise ValueError(f"Condition ID {cid} denotes different formulations")
+            recipes[cid] = current
     known = {r.fragments for r in training_recipes.values()}
-    for pair, rows in history.query.items():
-        pool = defaultdict(list)
-        q = rows[0]
-        query_mols = {substrate_identity(q[role + "_smiles"]) for role in SITE_FIELDS}
-        ranked = []
-        for train_pair, train in history.training.items():
-            ref = train[0]
-            reference_mols = {substrate_identity(ref[role + "_smiles"]) for role in SITE_FIELDS}
-            if not query_mols.isdisjoint(reference_mols):
-                continue
-            whole, differences = [], {}
-            for role, fields in SITE_FIELDS.items():
-                a, b = q[role + "_smiles"], ref[role + "_smiles"]
-                whole.append(DataStructs.TanimotoSimilarity(history.fingerprints[a], history.fingerprints[b]))
-                for field in fields:
-                    differences[f"{role}_{field}"] = abs(sites[role][a][field] - sites[role][b][field])
-            substrate = (fmean(whole) + 1 - fmean(differences.values()) / 100) / 2
-            ranked.append((substrate, train_pair, differences))
-        for substrate, train_pair, differences in sorted(ranked, key=lambda x: (-x[0], x[1])):
-            for ref in history.training[train_pair]:
-                bucket = pool[ref["condition_id"]]
-                if len(bucket) < 3:
-                    bucket.append((substrate, ref, differences))
+    result, audit = dict(frozen_profiles), {}
+    for rows in history.query.values():
+        novel = any(r["condition_id"] not in training_recipes for r in rows)
+        pool = substrate_neighbors(history, rows[0], sites) if novel else {}
         for row in rows:
             cid, case = row["condition_id"], row["case_id"]
             target = recipes[cid]
-            matches = []
-            if cid in training_recipes:
-                status = "known_recipe"
-            elif target.fragments in known:
-                status = "same_recipe_other_id"
-            elif target.supported:
-                status = "role_analogue"
-            else:
-                status = "unclassified_recipe"
-            if status in ("role_analogue", "same_recipe_other_id"):
-                for ref_id, entries in pool.items():
-                    reference = training_recipes[ref_id]
-                    if status == "same_recipe_other_id":
-                        score = float(reference.fragments == target.fragments)
-                    else:
-                        score = recipe_similarity(target, reference)
-                    if score > 0:
-                        matches.extend((score * s, ref, score, s, diff) for s, ref, diff in entries if s > 0)
-            chosen = {}
-            for item in sorted(matches, key=lambda v: (-v[0], v[1]["pair_id"], v[1]["condition_id"])):
-                chosen.setdefault(item[1]["pair_id"], item)
-                if len(chosen) == 3:
-                    break
-            refs = list(chosen.values())
+            status, refs = select_precedents(cid, target, training_recipes, known, pool)
+            weight = refs[0].joint if refs else 0.0
             if refs:
-                support = refs[0][0]
-                average = sum(w * float(ref["yield_pct"]) for w, ref, *_ in refs) / sum(v[0] for v in refs)
-                result[case] += support * (average - result[case])
-            elif status in ("role_analogue", "same_recipe_other_id"):
-                status = "no_eligible_precedent"
+                average = sum(m.joint * float(m.row["yield_pct"]) for m in refs) / sum(m.joint for m in refs)
+                result[case] += weight * (average - result[case])
             if evidence:
-                records = []
-                for w, ref, score, substrate, diff in refs:
-                    other = training_recipes[ref["condition_id"]]
-                    records.append({"case_id": ref["case_id"], "pair_id": ref["pair_id"], "condition_id": ref["condition_id"],
-                                    "source_indices": ref["source_indices"], "yield_pct": float(ref["yield_pct"]),
-                                    "condition_smiles": ref["condition_smiles"], "recipe": description(other),
-                                    "shared_transfer_motifs": sorted(target.carriers & other.carriers),
-                                    "same_activation_family": bool(target.family and target.family == other.family),
-                                    "base_match": component_match(target.bases, other.bases, BASES),
-                                    "solvent_match": component_match(target.solvents, other.solvents, SOLVENTS),
-                                    "recipe_similarity": score, "site_absolute_differences": diff,
-                                    "substrate_similarity": substrate, "joint_similarity": w})
-                audit[case] = {"status": status, "query": description(target), "profile_weight_from_precedents": refs[0][0] if refs else 0.0,
-                               "precedent_count": len(records), "precedents": records}
+                records = [evidence_record(m, target, training_recipes[m.row["condition_id"]]) for m in refs]
+                audit[case] = {"status": status, "query": description(target),
+                               "profile_weight_from_precedents": weight, "precedent_count": len(refs),
+                               "precedents": records}
     return result, audit

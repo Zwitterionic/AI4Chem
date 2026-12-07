@@ -1,13 +1,13 @@
 ---
 name: amide-coupling-astra
-description: 用 GPT-6.2 Astra 与训练集中的酰胺偶联高通量实验，预测指定羧酸、胺及候选条件下的目标酰胺分析产率，并推荐前三个条件。
+description: 用 GPT-6.2 Astra 与训练实验预测目标酰胺分析产率，按相同配方或化学角色检索历史先例并推荐前三个条件。
 ---
 
 # 酰胺偶联产率与条件推荐
 
-给定一个羧酸、一种胺和已知配方的候选条件，运行冻结的 `astra-amide-v2` 模型。输出每个候选的预计分析产率（0–100%）。对同一底物对按预测产率降序排列，取前三种条件，预测并列时使用 `condition_id` 升序。这里评估的是高通量实验的分析产率。
+给定一个羧酸、一种胺和一组候选配方，输出每个候选的预计分析产率（0–100%）。对同一底物对按预测产率降序排列，取前三种条件，并列时使用 `condition_id` 升序。新输入默认按化学角色为训练中未见的配方寻找先例。公开的 v2 实验使用冻结版复算。[新配方评测与适用范围](../../reports/amide-role-retrieval/README.md)
 
-三轮电子结构与机理特征实验后，小组评测继续采用此版本。候选算法、验证曲线和额外配对上的命中率已归档。[逐轮实验与复算方法](../../reports/astra-mechanism-series/README.md)
+冻结版采用前期三轮电子结构与机理特征实验后保留的参数。[逐轮实验与复算方法](../../reports/astra-mechanism-series/README.md)
 
 ## 输入与输出
 
@@ -38,10 +38,17 @@ python3 -m skills.amide_coupling.predict \
   --train benchmark/runs/amide-v1/train.csv \
   --inputs candidate_conditions.csv \
   --output benchmark/runs/astra-predictions.csv \
-  --evidence benchmark/runs/astra-evidence.json
+  --evidence benchmark/runs/astra-evidence.json \
+  --role-evidence benchmark/runs/role-evidence.json
 ```
 
 1. Astra 根据底物 SMILES，分别估计胺和酸反应位点的六项性质，例如胺的亲核性和羧基附近的位阻。它们是模型给出的结构判断。训练和查询使用同一套问题。[结构问题](site_properties.json)
 2. 用训练实验拟合两种核回归模型。模型结合反应位点、整分子结构和上述性质，估计新底物在各条件下的产率。两份估计取均值。
 3. 对每种候选条件，检索相同配方下最相似的三个训练底物对。Astra 根据结构与实测先例给出另一份预测，再用训练集拟合的 ExtraTrees 做保序校准。API 设置为 `medium` 推理，工具关闭，成功响应按请求内容缓存。[检索提示词](retrieval.txt)
 4. 位点模型与校准后的检索预测按 75% 和 25% 合并。这两个权重由训练折外预测选出。两项评分共用同一列最终产率。[冻结参数](policy.json)
+
+### 训练中未见的配方
+
+`--inputs` 默认启用 `--retrieval role`。组件顺序不同、编号不同但结构相同的配方会与训练配方对齐。对于新配方，先比较活化剂、转移基团或添加剂、碱和溶剂，再按酸胺整体结构、亲核性、亲电性和位阻选择最多三对不同训练底物。查询与先例共享任一底物时剔除该先例。按相似度加权的实测产率修正原位点模型的新配方估计。组分无法识别、活化剂有歧义或没有可用先例时使用原估计。可显式指定 `--retrieval exact` 运行冻结版。
+
+`--role-evidence` 按输入的 `case_id` 保存候选和引用配方各自的活化家族、转移基团、碱和溶剂，以及先例的酸胺结构、源实验编号、实测值、位点差异和检索相似度。查看 `status` 可区分使用同配方、使用相近先例和缺少可用证据的情况。`profile_weight_from_precedents` 表示先例对位点估计的权重。`--evidence` 仍导出原格式的同配方实验编号。[实现](role_retrieval.py)

@@ -48,6 +48,14 @@ class Precedent(NamedTuple):
     substrate_similarity: float
 
 
+class LiteraturePair(NamedTuple):
+    pair_id: str
+    frozen_choices: str
+    role_choices: str
+    frozen_best_percentile: float
+    role_best_percentile: float
+
+
 def csv_rows(raw):
     return list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))))
 
@@ -197,13 +205,68 @@ def score(archive, work):
     print(json.dumps(result, indent=2))
 
 
+def literature(work, workbook):
+    """Paired development replay on the previously scored Stevens plates, using the actual frozen prompts."""
+    from . import temporal_literature as temporal
+
+    work = work / "bms"
+    workbook = workbook or work / "stevens-si.xlsx"
+    temporal.prepare(workbook, work)
+    revised = work / "role.csv"
+    verification = temporal.verify_predictions(work, role_output=revised)
+    scorecard = temporal.score(workbook, work, revised)
+    with ZipFile(temporal.REPORT / "bms-results.zip") as z:
+        old_rows = csv_rows(z.read("pairs.csv"))
+        old_steps = csv_rows(z.read("steps.csv"))
+
+    def primary(rows, method):
+        return {r["pair_id"]: float(r["best_percentile"]) for r in rows
+                if r["strategy"] == method and int(r["budget"]) == PROTOCOL["budget"]}
+
+    old = primary(old_rows, "astra")
+    new = primary(temporal.read_rows(work / "pairs.csv"), "astra")
+    if old.keys() != new.keys():
+        raise ValueError("Development replay panels differ from the original")
+    ids = sorted(old)
+    def choices(steps):
+        ordered = defaultdict(list)
+        for r in steps:
+            if r["strategy"] == "astra" and int(r["step"]) <= PROTOCOL["budget"]:
+                ordered[r["pair_id"]].append(r["case_id"])
+        return ordered
+
+    before, after = choices(old_steps), choices(temporal.read_rows(work / "steps.csv"))
+    panels = [LiteraturePair(p, "|".join(before[p]), "|".join(after[p]), old[p], new[p]) for p in ids]
+    inputs = temporal.read_rows(work / "inputs.csv")
+    structure = {r["pair_id"]: (r["amine_smiles"], r["acid_smiles"]) for r in inputs}
+    weights = cluster_weights(ids, structure, PROTOCOL["uncertainty"])
+    delta = np.array([new[p] - old[p] for p in ids])
+    result = {"frozen_verification": verification, "candidates": len(inputs), "eligible_pairs": len(ids),
+              "frozen": fmean(old.values()), "role": fmean(new.values()),
+              "ingredients": fmean(primary(old_rows, "ingredients").values()),
+              "random": next(r["mean_random_percentile"] for r in scorecard["summary"]
+                             if r["subset"] == "all" and r["budget"] == 3),
+              "role_minus_frozen": float(delta.mean()), "interval95": np.quantile(weights @ delta, [.025, .975]).tolist(),
+              "wins": int(sum(delta > 1e-9)), "losses": int(sum(delta < -1e-9)),
+              "changed_ordered_top3": sum(before[p] != after[p] for p in ids),
+              "changed_top3_set": sum(set(before[p]) != set(after[p]) for p in ids),
+              "statuses": dict(Counter(r["status"] for r in temporal.read_rows(revised)))}
+    (work / "comparison.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
+    write_bundle(work / "comparison.zip", {"role.csv": revised.read_bytes(), "pairs.csv": csv_bytes(LiteraturePair, panels),
+                                           "comparison.json": (work / "comparison.json").read_bytes()})
+    print(json.dumps(result, indent=2))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("forecast", "score"))
+    parser.add_argument("action", choices=("forecast", "score", "literature"))
     parser.add_argument("--archive", type=Path, default=RUN / "predictions.zip")
     parser.add_argument("--work", type=Path, default=RUN)
+    parser.add_argument("--workbook", type=Path, help="Previously downloaded Stevens SI workbook for literature replay")
     args = parser.parse_args()
     if args.action == "forecast":
         forecast(args.archive)
-    else:
+    elif args.action == "score":
         score(args.archive, args.work)
+    else:
+        literature(args.work, args.workbook)

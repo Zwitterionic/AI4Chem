@@ -1,0 +1,65 @@
+{
+  "forecast_sha256": "6195a8c51d74c9e76b4f92247dec18f76bfaf40f167040d53be6ceeb0581d6a5",
+  "unique_pairs": 39,
+  "panels": 116,
+  "candidates": 2816,
+  "statuses": {
+    "role_analogue": 2555,
+    "no_eligible_precedent": 261
+  },
+  "strategies": {
+    "frozen": {
+      "regret": 13.929559919230766,
+      "mae": 21.104749888923017
+    },
+    "role": {
+      "regret": 11.415638673076922,
+      "mae": 20.289282809096637
+    },
+    "ingredients": {
+      "regret": 19.966196971367523,
+      "mae": 26.799209501993218
+    }
+  },
+  "comparisons": {
+    "frozen": {
+      "reduction": 2.513921246153847,
+      "interval95": [
+        0.28076860869565196,
+        5.089804421714909
+      ],
+      "wins": 25,
+      "losses": 7
+    },
+    "ingredients": {
+      "reduction": 8.5505582982906,
+      "interval95": [
+        3.952080855833334,
+        13.919913515527547
+      ],
+      "wins": 36,
+      "losses": 3
+    }
+  },
+  "families": {
+    "amidinium": {
+      "panels": 39,
+      "frozen": 13.252570824358973,
+      "role": 7.335359634615384,
+      "ingredients": 22.40715210897436
+    },
+    "carbodiimide": {
+      "panels": 38,
+      "frozen": 14.643353142105264,
+      "role": 13.791032105263161,
+      "ingredients": 14.179268405263159
+    },
+    "phosphorus": {
+      "panels": 39,
+      "frozen": 14.054461384615385,
+      "role": 13.282300102564104,
+      "ingredients": 23.178783435897437
+    }
+  },
+  "promote": true
+}

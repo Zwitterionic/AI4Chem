@@ -185,7 +185,7 @@ def forecasts(path, cases):
     return values
 
 
-def verify_predictions(work):
+def verify_predictions(work, *, role_output=None):
     from skills.amide_coupling import astra, predict
 
     lock = json.loads((REPORT / "prediction-lock.json").read_bytes())
@@ -226,12 +226,18 @@ def verify_predictions(work):
         retrieved.update(values(job))
     retrieval = {row["case_id"]: retrieved[p][row["condition_id"]] for p, rows in query.items() for row in rows}
     profiles = predict.profile_predictions(training, query, sites)
-    calculated = predict.combine(query, profiles, retrieval, history.regression(train_rows, query_rows))
+    calibrated = predict.calibrate_retrieval(query, retrieval, history.regression(train_rows, query_rows))
+    calculated = predict.fuse_profile(query, profiles, calibrated)
     reference = forecasts(REPORT / "astra-predictions.csv.gz", set(calculated))
     error = max(abs(v - reference[c]) for c, v in calculated.items())
     if error > 1e-8 or consumed != set(by_request):
         raise ValueError("Archived responses do not reproduce the released predictions.")
-    return {"requests": len(consumed), "forecasts": len(calculated), "max_abs_error": error}
+    result = {"requests": len(consumed), "forecasts": len(calculated), "max_abs_error": error}
+    if role_output is not None:
+        revised, audit = predict.add_role_precedents(history, sites, profiles, calibrated, calculated, evidence=True)
+        write_rows(role_output, [{"case_id": c, "predicted_yield_pct": v, "status": audit[c]["status"],
+                                  "precedent_count": audit[c]["precedent_count"]} for c, v in sorted(revised.items())])
+    return result
 
 
 def score(workbook, work, prediction_path):

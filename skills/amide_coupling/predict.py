@@ -1,4 +1,4 @@
-"""Predict amide-coupling yields with the frozen Astra skill, or replay a published run."""
+"""Predict amide-coupling yields from Astra priors and experimental precedents, or replay a published run."""
 
 import argparse
 import csv
@@ -179,16 +179,28 @@ def main():
     parser.add_argument('--replay', choices=('validation', 'test'), help='Use the archived model responses for this split')
     parser.add_argument('--cache', type=Path, default=DATA / 'astra-api-cache')
     parser.add_argument('--workers', type=int, default=4)
-    parser.add_argument('--retrieval', choices=('exact', 'role'), default='exact',
-                        help='Use the frozen Skill or add measured chemical-role precedents for new recipes')
-    parser.add_argument('--evidence', type=Path, help='Write the original training source indices used in retrieval')
+    parser.add_argument('--retrieval', choices=('exact', 'role'),
+                        help='Defaults to role for new inputs and to frozen exact retrieval for published replays')
+    parser.add_argument('--evidence', type=Path, help='Write the original same-condition training source indices')
+    parser.add_argument('--role-evidence', type=Path, help='Write chemical-role comparisons and measured precedents')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     if args.workers < 1 or (args.inputs is None and not args.replay):
         parser.error('Use --inputs or --replay and a positive worker count')
+    mode = args.retrieval or ('exact' if args.replay else 'role')
+    if args.role_evidence and mode != 'role':
+        parser.error('--role-evidence requires role retrieval; use --retrieval role for a published replay')
+    paths = [p.resolve() for p in (args.output, args.evidence, args.role_evidence) if p]
+    if len(paths) != len(set(paths)):
+        parser.error('Choose distinct files for predictions and evidence')
     inputs = args.inputs or (DATA / f'{args.replay}_inputs.csv')
     train_rows, training = load(args.train)
     query_rows, query = load(inputs)
+    aliases = {r['case_id']: r['case_id'] for r in query_rows}
+    if mode == 'role':
+        from .role_retrieval import align_query_conditions
+        query, aliases = align_query_conditions(training, query)
+        query_rows = [r for rows in query.values() for r in rows]
     history = HistoricalData(training, query)
     if args.replay:
         sites, retrieved = replay(args.replay, args.train, inputs)
@@ -200,15 +212,18 @@ def main():
     profile = profile_predictions(training, query, sites)
     calibrated = calibrate_retrieval(query, retrieved, history.regression(train_rows, query_rows))
     predictions = fuse_profile(query, profile, calibrated)
-    if args.retrieval == 'role':
+    if mode == 'role':
         predictions, role_audit = add_role_precedents(history, sites, profile, calibrated, predictions,
-                                                     evidence=bool(args.evidence))
-    if args.evidence:
+                                                     evidence=bool(args.role_evidence))
+    if args.evidence or args.role_evidence:
         if args.replay:
             _, audit = history.neighbors()
-        if args.retrieval == 'role':
-            audit = {c: dict(item, same_condition_source_indices=audit[c]) for c, item in role_audit.items()}
-        astra.save_json(args.evidence, audit)
+        if args.evidence:
+            astra.save_json(args.evidence, {c: audit[rep] for c, rep in aliases.items()})
+        if args.role_evidence:
+            astra.save_json(args.role_evidence, {
+                c: dict(role_audit[rep], same_condition_source_indices=audit[rep]) for c, rep in aliases.items()})
+    predictions = {c: predictions[rep] for c, rep in aliases.items()}
     if not all(np.isfinite(v) and 0 <= v <= 100 for v in predictions.values()):
         raise ValueError('Invalid predicted yield')
     args.output.parent.mkdir(parents=True, exist_ok=True)
