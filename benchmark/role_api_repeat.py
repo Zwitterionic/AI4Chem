@@ -253,7 +253,7 @@ def cold_score(predictions, dataset):
             "cases": len(predictions), "methods": summary, "role_vs_frozen": comparison, "families": family_summary}, detail
 
 
-def score(archive, work):
+def score(archive, work, standard_only=False):
     from .scoring import PAIR_SCORE_FIELDS
 
     ds = load_dataset(DESTINATION)
@@ -274,7 +274,10 @@ def score(archive, work):
                 details.extend((split, method, *r) for r in ev.pair_rows)
                 values[method] = pred
             result["official"][split]["identical_role_vs_frozen"] = values["role"] == values["frozen"]
-        if "predictions.csv" in z.namelist():
+        expect_holdout = not standard_only
+        if ("predictions.csv" in z.namelist()) != expect_holdout:
+            raise ValueError("Archive and --standard-only selection disagree")
+        if expect_holdout:
             result["double_holdout"], more = cold_score(roles.csv_rows(z.read("predictions.csv")), ds)
             details.extend(more)
         result["support"] = json.loads(z.read("support.json"))
@@ -302,7 +305,7 @@ def main():
     elif args.action == "forecast":
         forecast(args.responses or args.work / "responses.zip", args.work / "predictions.zip", args.standard_only)
     else:
-        score(args.predictions or args.work / "predictions.zip", args.work)
+        score(args.predictions or args.work / "predictions.zip", args.work, args.standard_only)
 
 
 if __name__ == "__main__":

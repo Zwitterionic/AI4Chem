@@ -45,10 +45,11 @@ def nonempty(value):
 
 
 def validate(panel):
-    required = {"acid", "amine", "endpoint", "common", "candidates"}
-    if (not isinstance(panel, dict) or not required <= panel.keys() <= required | {"goal"}
+    required = {"acid", "amine", "endpoint", "candidates"}
+    if (not isinstance(panel, dict) or not required <= panel.keys() <= required | {"goal", "common"}
             or panel["endpoint"] not in ENDPOINTS
-            or not all(nonempty(panel[k]) for k in ("acid", "amine", "common"))):
+            or (panel.get("common") is not None and not isinstance(panel["common"], str))
+            or not all(nonempty(panel[k]) for k in ("acid", "amine"))):
         raise ValueError("Expected substrate identities, common conditions and a supported isolated-yield endpoint")
     if not isinstance(panel["candidates"], dict) or not panel["candidates"]:
         raise ValueError("At least one physical candidate with a distinct ID is required")
@@ -92,7 +93,8 @@ def read_panels(path):
 def jobs(panel, replicate=1, *, controls=False):
     validate(panel)
     order = sorted(panel["candidates"], key=lambda cid: hashlib.sha256(f"{replicate}/{cid}".encode()).hexdigest())
-    context = {k: panel[k] for k in ("acid", "amine", "common", "endpoint")}
+    context = {"acid": panel["acid"], "amine": panel["amine"], "common": panel.get("common") or "",
+               "endpoint": panel["endpoint"]}
     context["candidates"] = {cid: panel["candidates"][cid] for cid in order}
     prefix = f"Independent blind batch {replicate}. Use only these reaction inputs.\n"
 

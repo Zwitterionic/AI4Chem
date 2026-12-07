@@ -76,6 +76,16 @@ class ProcessStereoTests(unittest.TestCase):
         truth["low"] = (80, "")
         self.assertTrue(all(r["score"] is None for r in scoring.stereo_rows(ranks, truth, 95)))
 
+
+    def test_released_responses_rebuild_the_exact_offline_forecast_and_scores(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            with patch("builtins.print"):
+                bench.forecast(bench.REPORT / "responses.zip", work / "predictions.zip")
+                scoring.score(work / "predictions.zip", work)
+            for name in ("predictions.zip", "scores.json"):
+                self.assertEqual((work / name).read_bytes(), (bench.REPORT / name).read_bytes())
+
     def test_skill_entry_point_routes_stereo_requests_without_yield_only_choices(self):
         p = self.data["pe7250d"]
         def answer(job, cache):

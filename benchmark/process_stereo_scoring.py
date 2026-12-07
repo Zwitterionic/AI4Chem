@@ -9,7 +9,7 @@ from statistics import fmean
 from zipfile import ZipFile
 
 from data.download import sha256
-from .process_stereo import DATA, PROTOCOL, THRESHOLDS, encode, inputs
+from .process_stereo import DATA, PROTOCOL, THRESHOLDS, inputs
 
 
 def percentage(text):
@@ -156,6 +156,6 @@ def score(archive, work):
     report = {"predictions_sha256": sha256(archive), "api": audit, **summarize(process, stereo),
               "process_detail": process, "stereo_detail": stereo}
     work.mkdir(parents=True, exist_ok=True)
-    (work / "scores.json").write_bytes(encode(report))
+    (work / "scores.json").write_text(json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + "\n")
     print(json.dumps(report["process"]))
     print(json.dumps([r for r in report["stereo"] if r["threshold"] == 95]))
