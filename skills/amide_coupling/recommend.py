@@ -13,12 +13,13 @@ from rdkit import DataStructs
 
 from benchmark.dataset import INPUT_FIELDS
 from benchmark.scoring import parse_prediction_ids
-from .predict import POLICY, group_rows, load
+from .predict import group_rows, load
 from .role_retrieval import fingerprint, pair_identity, recipe
 
 
 BUDGET = 3
 MIN_HISTORY = 8
+SCENARIO_SCALE = 0.5
 MAX_NEIGHBORS = 24
 MAX_FORECAST_GAP = 10
 FORECAST_GAP_PENALTY = 0.25
@@ -191,8 +192,7 @@ def main():
     _, training = load(args.train)
     groups = read_query(args.inputs.read_bytes())
     forecasts = forecasts_for(args.predictions.read_bytes(), groups)
-    choices = list(recommendations(ResponseHistory(training), groups, forecasts, args.strategy,
-                                   POLICY['static_three_scale']))
+    choices = list(recommendations(ResponseHistory(training), groups, forecasts, args.strategy, SCENARIO_SCALE))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open('w', encoding='utf-8', newline='') as stream:
         writer = csv.writer(stream, lineterminator='\n')

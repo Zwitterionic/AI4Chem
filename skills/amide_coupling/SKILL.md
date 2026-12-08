@@ -15,6 +15,23 @@ description: 用 GPT-6.2 Astra 与训练实验预测目标酰胺分析产率，�
 - 训练 CSV 另含 `yield_pct` 和 `source_indices`。评测时传入基准生成的 `train.csv`，待预测底物来自该基准的无标签输入。
 - 输出 CSV 包含 `case_id` 和 `predicted_yield_pct`，可直接交给评分器。加上 `--evidence 文件名.json` 可记录每个候选条件所引用的训练底物对和原始实验编号。
 
+## 从已有预测一次选三个配方
+
+当三项实验需同时确定时，可以将任一模型的完整产率预测交给 `recommend`。常规使用 `--strategy ranked`，按预计产率选前三名。下例复用已归档的 Astra 预测来运行候选规则 `complementary`。先按下文准备 `amide-v1` 数据。
+
+```bash
+python3 -m zipfile -e reports/amide-process-stereo/standard/predictions.zip benchmark/runs/static-three-forecasts
+python3 -m skills.amide_coupling.recommend \
+  --train benchmark/runs/amide-v1/train.csv \
+  --inputs benchmark/runs/amide-v1/test_inputs.csv \
+  --predictions benchmark/runs/static-three-forecasts/test/role.csv \
+  --strategy complementary --output benchmark/runs/astra-three-conditions.csv
+```
+
+`complementary` 保留预测第一名，再根据历史底物上各配方一起升降的程度，选择较能补足前面条件的第二、第三名。另一种候选规则 `paired_third` 保留前两名，只在结构相近的训练底物有成套实测对照时考虑更换第三名。两者都排除与查询共享胺或酸的训练记录。候选中有配方不足 8 对合格历史底物时，整组使用原排序。
+
+输出列 `rank` 给出推荐次序，`condition_smiles` 给出实际配方，`predicted_yield_pct` 保留输入预测，`min_history_pairs` 给出该组各配方中最少的合格历史底物数，`strategy_used` 可见所用方法及是否回退。组分相同的配方只占一个名额。在 39 对测试底物上，互补规则让 Astra 三项中的平均最佳实测产率提高 2.37 个百分点，95% 区间为 [−0.87, +8.00]，另外两组 Astra 底物均未观察到平均提升。[跨模型复算及适用范围](../../reports/amide-condition-selection/README.md)
+
 ## 按操作条件或立体目标推荐
 
 同一配方要比较不同当量、时间、温度或搅拌方式时，给每个实际方案独立的候选编号，使用下面的 JSON 入口。每组写明底物、共用操作及产率终点。`isolated_amide` 表示分离得到的目标酰胺，`combined_isolated_amides` 表示分离所得立体异构体的总产率。每个候选填入配方和操作。浓度字段以胺的 mol/L 为基准，时间用分钟，温度用 °C。允许省略未知字段，室温可直接用 `ambient` 表示。[可运行的输入示例](../../test_data/amide-process-stereo/inputs.json)

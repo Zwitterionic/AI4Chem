@@ -29,6 +29,8 @@ python3 -m benchmark baseline
 
 用模型结果填写对应模板的 `predicted_yield_pct`，保留 `case_id`。例如 35.2% 写作 `35.2`。每个底物对的条件排名由这同一份预测产率生成。
 
+要比较同一批预测下的不同三条件推荐清单，可用 `python3 -m benchmark.condition_selection lock` 封存选择，再运行 `python3 -m benchmark.condition_selection score --locked benchmark/runs/amide-v1/static-three`。这个专项报告三次中的最佳实测产率、与已测最优的差距及配对区间。[方法、数值依赖与公开清单](../reports/amide-condition-selection/README.md)
+
 ```bash
 python3 -m benchmark score predictions.csv --name with-skill
 python3 -m benchmark score validation_predictions.csv --split validation --name with-skill

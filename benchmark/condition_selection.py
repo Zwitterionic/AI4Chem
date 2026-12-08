@@ -15,9 +15,9 @@ from zipfile import ZipFile
 import numpy as np
 
 from data.download import DESTINATION, sha256
-from skills.amide_coupling.predict import DATA, POLICY, load
+from skills.amide_coupling.predict import DATA, load
 from skills.amide_coupling.recommend import (BUDGET, FORECAST_GAP_PENALTY, MAX_FORECAST_GAP, MAX_NEIGHBORS,
-                                             MIN_HISTORY, Choice, ResponseHistory, complementary, forecasts_for,
+                                             MIN_HISTORY, SCENARIO_SCALE, Choice, ResponseHistory, complementary, forecasts_for,
                                              ranked_candidates, read_query, recommendations)
 from skills.amide_coupling.role_retrieval import recipe
 from .closed_loop import csv_bytes, write_bundle
@@ -102,7 +102,7 @@ def archives():
 def lock(output, training, history, protocol):
     tuning = calibration(training, history, protocol)
     scale = tuning['selected']
-    if (scale, BUDGET, MIN_HISTORY) != (POLICY['static_three_scale'], protocol['budget'], protocol['minimum_history']):
+    if (scale, BUDGET, MIN_HISTORY) != (SCENARIO_SCALE, protocol['budget'], protocol['minimum_history']):
         raise ValueError('Skill policy and training-selected protocol differ.')
     if json.loads(ADDENDUM.read_text())['fixed'] != dict(max_forecast_gap_pp=MAX_FORECAST_GAP, max_neighbors=MAX_NEIGHBORS,
                                                          min_complete_pairs=MIN_HISTORY, forecast_gap_penalty=FORECAST_GAP_PENALTY):
