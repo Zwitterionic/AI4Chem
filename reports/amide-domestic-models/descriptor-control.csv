@@ -1,0 +1,7 @@
+split,model,pairs,constant_profile_score,model_profile_score,score_delta,delta_ci_low,delta_ci_high,mae_delta_pp,top3_regret_delta_pp
+validation,DeepSeek-V4.1-Flash-1017,17,58.062,55.9532,-2.1088,-22.6186,5.6717,0.239661,0.989102
+validation,Doubao-Seed-2.1-Pro,17,58.062,58.5489,0.4869,-17.275,15.4705,-1.200436,0.561303
+validation,GLM-5.4,17,58.062,56.6873,-1.3747,-19.1269,5.607,-0.149138,0.855357
+test,DeepSeek-V4.1-Flash-1017,39,61.4434,63.9264,2.483,-2.552,7.6184,-0.948665,-1.202534
+test,Doubao-Seed-2.1-Pro,39,61.4434,61.9592,0.5158,-3.4015,4.972,-0.086304,-0.354105
+test,GLM-5.4,39,61.4434,65.3317,3.8883,-1.7912,9.3778,-2.178848,-1.229944

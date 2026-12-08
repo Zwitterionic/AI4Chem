@@ -10,7 +10,7 @@
 
 操作条件与立体目标的专项已完成真实 API 配对测试。五组文献条件上，分离产率预测误差由 21.83 降至 19.67 个百分点。95% 立体目标下，非对映体对照中三轮有两轮选中达标条件，对映体对照中三轮均放弃推荐。[专项结果、正式复测与复算方法](reports/amide-process-stereo/README.md)
 
-组员可认领 DeepSeek Flash、Pro 或其他模型，用同一批反应比较直接推理、检索和校准，并可加测反应位点融合。操作指南提供了无标签提示包、运行命令和结果提交格式。[跨模型复测指南](benchmark/external-models/README.md)
+已纳入 **7 个国产型号**的逐条验证预测。39 对底物的正式测试中，位点融合版的 GLM-5.4、DeepSeek V4.1 Flash 和豆包 Seed 2.1 Pro 分别为 **64.54、63.96、61.94 分**，同划分 Astra 复测为 **63.82 分**。千问 Qwen4-Max 的验证集成绩从直接推理 28.20 提高到校准检索 46.45。[国产模型成绩、图表与位点对照](reports/amide-domestic-models/README.md) · [跨模型复测指南](benchmark/external-models/README.md)
 
 ## 快速开始
 

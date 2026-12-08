@@ -1,0 +1,485 @@
+{
+  "benchmark": "amide-v1",
+  "dataset_sha256": "5085e1ae50ee26173bd170a4b10a99c4e3101a46b706d115e425aff17c091b41",
+  "input_sha256": {
+    "train": "5ea48466f5701dcb175dc469c61be3d64d5a688ce8e998f8234f5f3efb122723",
+    "validation": "fe75f41d4c275723f1a09f6355b98e31751ab4d2a8a5bb2af4864facb888f5b9",
+    "test": "ea80ef5f8f31d7f1c633ceebd248b077d2e0bb3e7524667b387c5cce42b0edc2"
+  },
+  "deliveries": {
+    "v1": {
+      "filename": "6个国产模型评测.zip",
+      "sha256": "ea5032f03ef784261061d523be12f00bc7fb0abc13e88282f8c422cbcc049326"
+    },
+    "v2": {
+      "filename": "跨模型评测_交付_v2_2026-12-08.zip",
+      "sha256": "2200b2dae639d352197d552e716e64ea56d5281ec6f34ebe1767ae753ba57a5e"
+    },
+    "qwen": {
+      "filename": "千问.zip",
+      "sha256": "24ec4ff115058e876dbac6223fffd0a601ebecc3f6f84b6f0aa98f2b95e5b389"
+    }
+  },
+  "predictions_archive_sha256": "65f8ac4172afb2e7ea17692de66785d924d430b0ff324ab26ad4738befdb5c0e",
+  "runs": {
+    "test/deepseek-flash/core": {
+      "model": "DeepSeek-V4.1-Flash-1017",
+      "effort": "high",
+      "source": "responses_api",
+      "dates": [
+        "2026-12-08"
+      ],
+      "schema": "native",
+      "source_package_sha256": "a073d25ea2a35a4f96f94d143c8e3632d972ac01223532b24e4d48610d7c6e03",
+      "locations": [
+        {
+          "delivery": "v2",
+          "entry": "交付_跨模型评测/submissions/3_测试集_core/DeepSeek-V4.1-Flash-1017.zip"
+        }
+      ],
+      "policy_line_endings": "CRLF",
+      "prompt_batches": 40,
+      "batch_manifest_sha256": "beb89c4c4891d9bb6af9206fe19420c71300f0848acf435cbf85709c60029aeb",
+      "core_evidence_sha256": "555ffe6b35fd7675398fe8e20228a33e1021a2e208827f52236240a8acb58978",
+      "submitted_scores_sha256": "bbc3d9c90ad774189950948bdcab630936f842a34c25eb97c6f139672d41a7be",
+      "files": {
+        "direct.csv": "e53325091657abe5c3786e5e71212748d409843ebda23c3cf7d72ff3e9ccf52c",
+        "retrieval.csv": "52e8b6ab76daa9f44dbc638eef10fffb79cae8b06035c3854fe765dbc6ce3912",
+        "calibrated.csv": "23713460699735fd6197d090f584adbe6ad3cd8be3706ed528aa731c8d4b968a"
+      }
+    },
+    "test/deepseek-flash/site": {
+      "model": "DeepSeek-V4.1-Flash-1017",
+      "effort": "high",
+      "source": "responses_api",
+      "dates": [
+        "2026-12-08"
+      ],
+      "schema": "native",
+      "source_package_sha256": "9152ad877e829c22ca0c4a37103d4f35bfe1b81d8776a081fceed451196e9b7d",
+      "locations": [
+        {
+          "delivery": "v2",
+          "entry": "交付_跨模型评测/submissions/4_测试集_位点/DeepSeek-V4.1-Flash-1017.zip"
+        }
+      ],
+      "policy_line_endings": "CRLF",
+      "prompt_batches": 51,
+      "batch_manifest_sha256": "6cde964cb845e986bde78c5a8794f3b7e413838f9d543b6461c59bb857e327e5",
+      "core_evidence_sha256": "555ffe6b35fd7675398fe8e20228a33e1021a2e208827f52236240a8acb58978",
+      "submitted_scores_sha256": "d403003e51791df1d52a5847551dc35ec2a9bc6872a04f6b37932e2a04985e6a",
+      "files": {
+        "direct.csv": "e53325091657abe5c3786e5e71212748d409843ebda23c3cf7d72ff3e9ccf52c",
+        "retrieval.csv": "52e8b6ab76daa9f44dbc638eef10fffb79cae8b06035c3854fe765dbc6ce3912",
+        "calibrated.csv": "3892a5ca8b376733ed64b26046dd791451ac920196b575062dde7730350c0110",
+        "site_profile.csv": "77905e7dc8102a3912a64ee3070086ad5cb12930eed104a09c5c918dbebc5b60",
+        "site_fusion.csv": "81607db9b74f8b93f852173aa755479f9c3b7f60d7f48558684470243737e742",
+        "sites.json": "adf9fa5551a3bb087ca8d2a21ca93c181d3c42ee701c172479257a91eb759f0e"
+      }
+    },
+    "test/doubao-seed-2.1-pro/core": {
+      "model": "Doubao-Seed-2.1-Pro",
+      "effort": "none",
+      "source": "participant_reported",
+      "dates": [
+        "2026-12-08"
+      ],
+      "schema": "prompt",
+      "source_package_sha256": "4a57bce7cb484b9bc7e4d6aca23a272101b74897d5cb4c9150ef076770028011",
+      "locations": [
+        {
+          "delivery": "v2",
+          "entry": "交付_跨模型评测/submissions/3_测试集_core/doubao-seed-2.1-pro.zip"
+        }
+      ],
+      "policy_line_endings": "CRLF",
+      "prompt_batches": 40,
+      "batch_manifest_sha256": "beb89c4c4891d9bb6af9206fe19420c71300f0848acf435cbf85709c60029aeb",
+      "core_evidence_sha256": "22d622cdf392bd50cf6346e42efb8f21283c0b4c24cea91fbbfa67e8e4a420c0",
+      "submitted_scores_sha256": "6c104d3be1ee5d76e5eaf1c0a89c9306f8f355f91ea7cb1561f4cea3e9ed1206",
+      "files": {
+        "direct.csv": "12edf456faf13eaf3d822898abba511e12a0fd78af2e5a512c4518ad366af926",
+        "retrieval.csv": "7f82c91f04b46f60b78826b4882169a955f19d35d5b6e38e0dc03557b1fe8a1b",
+        "calibrated.csv": "377e88121aa54b701ad79019999464aceb866e091d7f7c800dd4913d7d5150cd"
+      }
+    },
+    "test/doubao-seed-2.1-pro/site": {
+      "model": "Doubao-Seed-2.1-Pro",
+      "effort": "none",
+      "source": "participant_reported",
+      "dates": [
+        "2026-12-08"
+      ],
+      "schema": "prompt",
+      "source_package_sha256": "e8bf7e06d7da40d4e1d7afc108ac5cc9ce081c37e80e2b200c05d188b73cafa0",
+      "locations": [
+        {
+          "delivery": "v2",
+          "entry": "交付_跨模型评测/submissions/4_测试集_位点/doubao-seed-2.1-pro.zip"
+        }
+      ],
+      "policy_line_endings": "CRLF",
+      "prompt_batches": 51,
+      "batch_manifest_sha256": "6cde964cb845e986bde78c5a8794f3b7e413838f9d543b6461c59bb857e327e5",
+      "core_evidence_sha256": "7a6ed2c4119922ef52fa0ebb745ec057cd2c2af8a4667ddab4e4ff1df621feda",
+      "submitted_scores_sha256": "ebd8550a08cf7136d2f4b9c2b6df673f841508f5c9ae47c245417c5f89fc9f0f",
+      "files": {
+        "direct.csv": "783884743762590af5d3320701038622f8c5a6c7686bca22c284e4d0c9e0e88a",
+        "retrieval.csv": "f58b30431f38a234654552d013f80dc6566fbae80c5706ca3654df8eb36536fb",
+        "calibrated.csv": "fb3e4151a2da974b4b4da24d80c04a4bdb63e2d81a82f7179092968c9c84b480",
+        "site_profile.csv": "98b36d8abe1b5edf2207c4e835233a4f1159b012ca6dfa0e4a5f2e2290872ed2",
+        "site_fusion.csv": "0053dad47c6a056166d862db2969a887f53c26e80d650f68ec2c26387c1eb91f",
+        "sites.json": "801b8b5b5cd4620c1c0f6fafd7456fffdabeeb79dbb9213a769dba090860dccc"
+      }
+    },
+    "test/glm-5.4/core": {
+      "model": "GLM-5.4",
+      "effort": "high",
+      "source": "participant_reported",
+      "dates": [
+        "2026-12-08"
+      ],
+      "schema": "prompt",
+      "source_package_sha256": "95a2a741d6533db55046c03cdb0d763b7d03bc1392c9e6979ddcbed3e2126b67",
+      "locations": [
+        {
+          "delivery": "v2",
+          "entry": "交付_跨模型评测/submissions/3_测试集_core/glm-5.4.zip"
+        }
+      ],
+      "policy_line_endings": "CRLF",
+      "prompt_batches": 40,
+      "batch_manifest_sha256": "beb89c4c4891d9bb6af9206fe19420c71300f0848acf435cbf85709c60029aeb",
+      "core_evidence_sha256": "a4495f90d30c4001b117c897e77055625d61cb8c9ccb24a8598238f16260a279",
+      "submitted_scores_sha256": "bc27bd4ff0d1c3a6687d7d6a870bf366fd2871ddf57c8cc2770c2469f9d861ad",
+      "files": {
+        "direct.csv": "32194298342dcd27c245d89b1f558d938c555ce5f01d066a3d148e08ba9e197d",
+        "retrieval.csv": "5989c74c3b51160d4197f8659ecf29eaa8ab7e001cf8602d8347bad40f7962f2",
+        "calibrated.csv": "b5e92285263e23752268886d86e12a7b40458ada25aef00b0ed801c428003aba"
+      }
+    },
+    "test/glm-5.4/site": {
+      "model": "GLM-5.4",
+      "effort": "high",
+      "source": "participant_reported",
+      "dates": [
+        "2026-12-08"
+      ],
+      "schema": "prompt",
+      "source_package_sha256": "d089664fae600343186bef251ee9df2635e1a323aacbacc53d43331ec6fc1870",
+      "locations": [
+        {
+          "delivery": "v2",
+          "entry": "交付_跨模型评测/submissions/4_测试集_位点/glm-5.4.zip"
+        }
+      ],
+      "policy_line_endings": "CRLF",
+      "prompt_batches": 51,
+      "batch_manifest_sha256": "6cde964cb845e986bde78c5a8794f3b7e413838f9d543b6461c59bb857e327e5",
+      "core_evidence_sha256": "baa15c574770dd2a32603b535911233036ec7040afe417d93f2598e677ff3552",
+      "submitted_scores_sha256": "32e4f7750b2c7d4340cdd324a634ac9b1b97f8c8779f255fbf29bf08e402f023",
+      "files": {
+        "direct.csv": "e1b596a8e8701eec32da9e99946ad02b9a08400ba85328a685a16d0a499c9b39",
+        "retrieval.csv": "0c9854d71ebc80187ffc6ee6c56fe7470d9842fc2a533b760711de95b5ffcb56",
+        "calibrated.csv": "f40b955d5c02d930c45cc4ca375a1559438d722a6455f2ba4c8bcb9651f3e5eb",
+        "site_profile.csv": "474550174f2f3a8b86c696b4541c4baf3ac7ee9d8baec3a1f353dca73f70a371",
+        "site_fusion.csv": "4603a20a8db9c334704191327d69a77db60cf48459146942cf9dcde4742ae8d8",
+        "sites.json": "f026d2c6447c2fa612bd1a6eba534dfb77178ebe65b888dc2e7a2310a8578500"
+      }
+    },
+    "validation/deepseek-flash/core": {
+      "model": "DeepSeek-V4.1-Flash-1017",
+      "effort": "none",
+      "source": "responses_api",
+      "dates": [
+        "2026-12-07"
+      ],
+      "schema": "native",
+      "source_package_sha256": "fe4648bb6dd0b419113ddb11d96e34ec952fb13e3c978383dd00e404c91c3d7f",
+      "locations": [
+        {
+          "delivery": "v1",
+          "entry": "交付_跨模型评测/submissions/deepseek-flash.zip"
+        },
+        {
+          "delivery": "v2",
+          "entry": "交付_跨模型评测/submissions/1_验证集_core/DeepSeek-V4.1-Flash-1017.zip"
+        }
+      ],
+      "policy_line_endings": "CRLF",
+      "prompt_batches": 18,
+      "batch_manifest_sha256": "292806f5f88b12c8bdb4c7b958eb40d84351a1673ee3fd709580ca95bb010b59",
+      "core_evidence_sha256": "ddc466e8888afde38559e3c36abb3b510926468c2f76998a3e8ed806bc9d8263",
+      "submitted_scores_sha256": "02552b8a1ccbf9c51a104b84083539667871b9c1f50df0169fe99ce0bb2ca0b8",
+      "files": {
+        "direct.csv": "f0e1bb18e383f13476a833705cbe320cea99a2f0021f6ae06ebd6e1fc28d6982",
+        "retrieval.csv": "82bee3395ceffcd7fb40547f3265c87867454702b0a9ad2f88fa5cb00ce44f31",
+        "calibrated.csv": "1d642790f58c5de114add895ffb256eb21bbf30e6f07edd519c8798ea814542a"
+      }
+    },
+    "validation/deepseek-flash/site": {
+      "model": "DeepSeek-V4.1-Flash-1017",
+      "effort": "high",
+      "source": "responses_api",
+      "dates": [
+        "2026-12-07",
+        "2026-12-08"
+      ],
+      "schema": "native",
+      "source_package_sha256": "54a650371ff7fb0dd193656429e56cce5e5314ce02226d70b591df4b3c516607",
+      "locations": [
+        {
+          "delivery": "v2",
+          "entry": "交付_跨模型评测/submissions/2_验证集_位点/DeepSeek-V4.1-Flash-1017.zip"
+        }
+      ],
+      "policy_line_endings": "CRLF",
+      "prompt_batches": 27,
+      "batch_manifest_sha256": "f21a81e627bca9e6f24ab9b965ae14534c8f20a7ec78baef3e006bbbe8f68e7b",
+      "core_evidence_sha256": "1af5e56b28ebdec55d00f7a83f9b9bd57c3da52be878cefefdb20316f997bdf5",
+      "submitted_scores_sha256": "9ff3d743fa70ecbc701c863b716d610a6027dbd584063aae278f85db4e9d212d",
+      "files": {
+        "direct.csv": "c7212b04bb25856779800fb158287de6af7bdffd605468713e741faf985ed788",
+        "retrieval.csv": "506a9c22347ebc0142b93c07a6e83139c5fa493e115ca5a94d9fa643981fe230",
+        "calibrated.csv": "8384d92f4bd90f145d6cf71e23f18a460c432518da2f16795df1ebe0226e3b8f",
+        "site_profile.csv": "73137e69333ccdd7e6ed0d5dc3e6890eede59eb629870e1c84db01655c28327b",
+        "site_fusion.csv": "b3bea437acc24a045b6a8ce6f4f75347a019f2ab8936db5a8b1b7318eec4a19e",
+        "sites.json": "8191382da1f16cf9b4d6fd3098ddf1f25513b890dbcb7d9c924271ac79499b7b"
+      }
+    },
+    "validation/deepseek-pro/core": {
+      "model": "DeepSeek-V4-Pro-0813",
+      "effort": "none",
+      "source": "responses_api",
+      "dates": [
+        "2026-12-07"
+      ],
+      "schema": "native",
+      "source_package_sha256": "5b5ad37d85f75e568933424ef37d85fe831e95e586404b4790a4e646963bf2fd",
+      "locations": [
+        {
+          "delivery": "v1",
+          "entry": "交付_跨模型评测/submissions/deepseek-v4-pro.zip"
+        },
+        {
+          "delivery": "v2",
+          "entry": "交付_跨模型评测/submissions/1_验证集_core/DeepSeek-V4-Pro-0813.zip"
+        }
+      ],
+      "policy_line_endings": "CRLF",
+      "prompt_batches": 18,
+      "batch_manifest_sha256": "292806f5f88b12c8bdb4c7b958eb40d84351a1673ee3fd709580ca95bb010b59",
+      "core_evidence_sha256": "dd0b695526d25bb8eb634fdefca403713eb28898948ac444b5d9e205c30fe4f4",
+      "submitted_scores_sha256": "610eac50ae00c61ff81687fe6694b75ad22c36973d8087689cccb88e630c2230",
+      "files": {
+        "direct.csv": "e198c587fbaecb102bfef111dfc693f1c5ba9d145b782ce3bcec6f4494ce56e3",
+        "retrieval.csv": "350e48b2cdfee71f82df8766640e2ff2f61f13a2f8cd80d83c5bebf31a6e2a02",
+        "calibrated.csv": "d784a2eacc090b408c65eb33fafcc9cea09dd2fe3e79b7b9d7d6e27ef3abd91d"
+      }
+    },
+    "validation/doubao-seed-2.1-pro/core": {
+      "model": "Doubao-Seed-2.1-Pro",
+      "effort": "none",
+      "source": "participant_reported",
+      "dates": [
+        "2026-12-07"
+      ],
+      "schema": "prompt",
+      "source_package_sha256": "580e001b922bfd50a9366056fedadbc44d38b2558ca5e601e5b44b47ad40bfca",
+      "locations": [
+        {
+          "delivery": "v1",
+          "entry": "交付_跨模型评测/submissions/doubao.zip"
+        },
+        {
+          "delivery": "v2",
+          "entry": "交付_跨模型评测/submissions/1_验证集_core/doubao-seed-2.1-pro.zip"
+        }
+      ],
+      "policy_line_endings": "CRLF",
+      "prompt_batches": 18,
+      "batch_manifest_sha256": "292806f5f88b12c8bdb4c7b958eb40d84351a1673ee3fd709580ca95bb010b59",
+      "core_evidence_sha256": "690dc5d954108a8e6e4fa2e6aa77669849bbe660c8131ae5df16ce252e08f4a1",
+      "submitted_scores_sha256": "77687fe2659cedf8d0b1e90dce59a6af2c4477a729782ba473468b97d07ac6e4",
+      "files": {
+        "direct.csv": "b78e42fcbdf9ff8370fe494a176432a88c75c41e96a4c4bb86dcb87e95a53849",
+        "retrieval.csv": "339df769a526293bf25cdd9d10e225f7dd65278c063e1df2df4fddc9c2921d65",
+        "calibrated.csv": "22846be83508698ebfa2ada92b272f6996ea57cd69019b647622687ddb13ded3"
+      }
+    },
+    "validation/doubao-seed-2.1-pro/site": {
+      "model": "Doubao-Seed-2.1-Pro",
+      "effort": "none",
+      "source": "participant_reported",
+      "dates": [
+        "2026-12-08"
+      ],
+      "schema": "prompt",
+      "source_package_sha256": "d122eaeeed634f7851f8e3d47a7ea429b5fc8e40194a5b1e2a5349a981b60c49",
+      "locations": [
+        {
+          "delivery": "v2",
+          "entry": "交付_跨模型评测/submissions/2_验证集_位点/doubao-seed-2.1-pro.zip"
+        }
+      ],
+      "policy_line_endings": "CRLF",
+      "prompt_batches": 27,
+      "batch_manifest_sha256": "f21a81e627bca9e6f24ab9b965ae14534c8f20a7ec78baef3e006bbbe8f68e7b",
+      "core_evidence_sha256": "e52d9cca2136b405468e540f991b5cb92aa6cbd29eda9541ba3dcc3e96bac1d0",
+      "submitted_scores_sha256": "f9ef10275ba4221b3f3f4e2d5cc5886726e39be49dd963a48fc23d6998b5aed9",
+      "files": {
+        "direct.csv": "f4a2ad3ff4def96192f6f40b2c25c571894770516e7d8339d9be9ee9f3e8b040",
+        "retrieval.csv": "42d1fbd2efff0b4e0a06fe03f31dd1d3f15769730616a13dec53bb003c8b606a",
+        "calibrated.csv": "bb1238f9eae96b7c8c7b1e6122ffa729b53d851d5fe108e8d6cbab709e998469",
+        "site_profile.csv": "4cea5a968e07f79efd96d91347776d4cdff647c5122dc77a356a8f2a1d8b4b28",
+        "site_fusion.csv": "8283bd26d6aceff04a39fa7a75f86625fea8f2ad3fee40d111cf6668f5278aa2",
+        "sites.json": "b843f682ad65573b7763a5e29633e9cbdc9957f262b7bb43aa98cc91826d75e1"
+      }
+    },
+    "validation/glm-5.4/core": {
+      "model": "GLM-5.4",
+      "effort": "low",
+      "source": "participant_reported",
+      "dates": [
+        "2026-12-07"
+      ],
+      "schema": "prompt",
+      "source_package_sha256": "d9a6582c98e3efeabeb9111081f94d16af406096b48ab4b906efbceddb79e916",
+      "locations": [
+        {
+          "delivery": "v1",
+          "entry": "交付_跨模型评测/submissions/glm-5.4.zip"
+        },
+        {
+          "delivery": "v2",
+          "entry": "交付_跨模型评测/submissions/1_验证集_core/glm-5.4.zip"
+        }
+      ],
+      "policy_line_endings": "CRLF",
+      "prompt_batches": 18,
+      "batch_manifest_sha256": "292806f5f88b12c8bdb4c7b958eb40d84351a1673ee3fd709580ca95bb010b59",
+      "core_evidence_sha256": "9f0ac5a7ce6d3fa821165ae28de7287c1e67963db1d138b201b1dcca0ef580b2",
+      "submitted_scores_sha256": "63ae16c1c5dee17e17aa92c80095c0097e64321c1823480eb154a2c3dcfedb49",
+      "files": {
+        "direct.csv": "10af5eccf8449673b1c9d37bfce6594ddb73cf5561707bc2f48e09616f01481e",
+        "retrieval.csv": "2b73bf549d645c4b5a217558bfcef93b23d48683a247989b10e2f769bc16d2eb",
+        "calibrated.csv": "57fcbbf46cbc8ef6987c0dd1597a33b41335f98b4a1d9749794d69b7a309f1c6"
+      }
+    },
+    "validation/glm-5.4/site": {
+      "model": "GLM-5.4",
+      "effort": "high",
+      "source": "participant_reported",
+      "dates": [
+        "2026-12-08"
+      ],
+      "schema": "prompt",
+      "source_package_sha256": "1a8f483277773807ea3ec107e11c74ad8c2973e9844db13dd31ac55404e48eb7",
+      "locations": [
+        {
+          "delivery": "v2",
+          "entry": "交付_跨模型评测/submissions/2_验证集_位点/glm-5.4.zip"
+        }
+      ],
+      "policy_line_endings": "CRLF",
+      "prompt_batches": 27,
+      "batch_manifest_sha256": "f21a81e627bca9e6f24ab9b965ae14534c8f20a7ec78baef3e006bbbe8f68e7b",
+      "core_evidence_sha256": "886522eace9fdd7e2aa4dc4595be8d621038498d7c27a0a06c413f12f776a23e",
+      "submitted_scores_sha256": "205cbb8627b5a722a80f8e4de25311794791584b64bd1ac752e81909d7506680",
+      "files": {
+        "direct.csv": "94e09eca50b2be6fae0fdc6af22734bf64c938448653379e5f7f62cdf373425c",
+        "retrieval.csv": "cbd919f8a9be8e2aafe6e954660be8cce0e650e34217a4b2dba1e7afa0950423",
+        "calibrated.csv": "8dc90edbb394a82e7d7907834496394eb2fe6bf0c9a9701416bd262ab91035d1",
+        "site_profile.csv": "98397520fa3c30281b0d0955b149aa586955b5597402d8d8cccd37ec284c6002",
+        "site_fusion.csv": "b31db6dbb90e0a830c9814941ebf42e616e2e56ce12cb209c2cc249656b4f46c",
+        "sites.json": "3a81f76e6b978327028bcc63fee68cfb2b8db213561f7c8867e0776dcc1fca16"
+      }
+    },
+    "validation/kimi-k3.1-pro/core": {
+      "model": "Kimi-K3.1-Pro",
+      "effort": "none",
+      "source": "participant_reported",
+      "dates": [
+        "2026-12-07"
+      ],
+      "schema": "prompt",
+      "source_package_sha256": "25cf4287f1f598fdda3a0295a37df43c88fea11537c218362bba73a9a37707a8",
+      "locations": [
+        {
+          "delivery": "v1",
+          "entry": "交付_跨模型评测/submissions/kimi-k3.1-pro.zip"
+        },
+        {
+          "delivery": "v2",
+          "entry": "交付_跨模型评测/submissions/1_验证集_core/kimi-k3.1-pro.zip"
+        }
+      ],
+      "policy_line_endings": "CRLF",
+      "prompt_batches": 18,
+      "batch_manifest_sha256": "292806f5f88b12c8bdb4c7b958eb40d84351a1673ee3fd709580ca95bb010b59",
+      "core_evidence_sha256": "0e8b9c0efdb55d883bf62b6ea15bb8946e78807c3ae9fa8cce8a5321ea5a2329",
+      "submitted_scores_sha256": "ada6cee01792b33d40e410051d8b549e28180cf20b40b81da642b1dbd848a838",
+      "files": {
+        "direct.csv": "7ac3087975b569f3e1111d525c5d36b889f42c910eff4162d8da5c2ae167271d",
+        "retrieval.csv": "8234cf4efa325af1663a0789e9b9c88031d64e26f7b6a9bce09c66ed3ac7a98f",
+        "calibrated.csv": "05ff96c9fbd82244c19c2cbe7bda0d921066359d2dc7e062a5764817b186c8ae"
+      }
+    },
+    "validation/kimi-k3/core": {
+      "model": "Kimi-K3",
+      "effort": "none",
+      "source": "participant_reported",
+      "dates": [
+        "2026-12-07"
+      ],
+      "schema": "prompt",
+      "source_package_sha256": "19fb8a83ecf0536c8e9eb38f94ad95b8e89ddd7d890f33e3fc933442f2890179",
+      "locations": [
+        {
+          "delivery": "v1",
+          "entry": "交付_跨模型评测/submissions/kimi-k3.zip"
+        },
+        {
+          "delivery": "v2",
+          "entry": "交付_跨模型评测/submissions/1_验证集_core/kimi-k3.zip"
+        }
+      ],
+      "policy_line_endings": "CRLF",
+      "prompt_batches": 18,
+      "batch_manifest_sha256": "292806f5f88b12c8bdb4c7b958eb40d84351a1673ee3fd709580ca95bb010b59",
+      "core_evidence_sha256": "0481d31d0b35649301102cbdb495a6fa8c3455801cf3d173a3bba2c2dd953e57",
+      "submitted_scores_sha256": "a6937eb4358590d38f0309c63a3137ddb597ef6021a8779c3594750fa357620f",
+      "files": {
+        "direct.csv": "66e466a87439aec152b416056d3422b2e07741d0673842448b8762f60d6c2a69",
+        "retrieval.csv": "d945b15fe10f7e3f9503ea7e300fa5d2c1fbd0103c8b94411237f8db4d0842dc",
+        "calibrated.csv": "8a5c65f7613c4787cb948591feda49043c1b3ab8d8cbe7875a5a77daff8f912a"
+      }
+    },
+    "validation/qwen4-max/core": {
+      "model": "Qwen4-Max",
+      "effort": "high",
+      "source": "participant_reported",
+      "dates": [
+        "2026-12-06"
+      ],
+      "schema": "prompt",
+      "source_package_sha256": "24ec4ff115058e876dbac6223fffd0a601ebecc3f6f84b6f0aa98f2b95e5b389",
+      "locations": [
+        {
+          "delivery": "qwen",
+          "entry": ""
+        }
+      ],
+      "policy_line_endings": "LF",
+      "prompt_batches": 18,
+      "batch_manifest_sha256": "292806f5f88b12c8bdb4c7b958eb40d84351a1673ee3fd709580ca95bb010b59",
+      "core_evidence_sha256": "2dc8efda9bb52a0b9c7419a75de220e352d82383d4a0b2795455cf4ee7ce5f75",
+      "submitted_scores_sha256": "c55bf2de7536b4fd527176d8651f9b3aeb4c630c943a750b2f26c2a2fc187497",
+      "files": {
+        "direct.csv": "503ce6970e7b14a2e6396ef2a855fbf4b3e7c3bab4a9443ea7653dbc676ee36b",
+        "retrieval.csv": "2db9f9f9513f7e64efb69f3df33b2cb6ff9bbb9c18f907f9799c56c29a7361bf",
+        "calibrated.csv": "e83c2ed77719f1f26a6c911afcbfdda88b6e1d67506883e9208169dcc634a8e5"
+      }
+    }
+  }
+}
