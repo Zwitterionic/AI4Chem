@@ -56,7 +56,10 @@ def read_predictions(path: Path, cases: list[Case]) -> tuple[dict[str, float], s
 
 
 def parse_predictions(content: bytes, cases: list[Case]) -> tuple[dict[str, float], set[str], str]:
-    expected_ids = {case.case_id for case in cases}
+    return parse_prediction_ids(content, {case.case_id for case in cases})
+
+
+def parse_prediction_ids(content: bytes, expected_ids: set[str]) -> tuple[dict[str, float], set[str], str]:
     seen: set[str] = set()
     invalid: set[str] = set()
     predictions: dict[str, float] = {}

@@ -30,8 +30,12 @@ DATA = ROOT / 'benchmark' / 'runs' / 'amide-v1'
 def load(path):
     with path.open(encoding='utf-8-sig', newline='') as handle:
         rows = list(csv.DictReader(handle))
+    return rows, group_rows(rows, path)
+
+
+def group_rows(rows, source):
     if not rows or len({r['case_id'] for r in rows}) != len(rows):
-        raise ValueError(f'Empty file or duplicate case_id in {path}')
+        raise ValueError(f'Empty file or duplicate case_id in {source}')
     groups = defaultdict(list)
     for row in rows:
         groups[row['pair_id']].append(row)
@@ -42,7 +46,7 @@ def load(path):
         if len({r['condition_id'] for r in records}) != len(records):
             raise ValueError(f'Duplicate condition for {pair}')
         ordered[pair] = sorted(records, key=lambda r: r['condition_id'])
-    return rows, ordered
+    return ordered
 
 
 class HistoricalData:
