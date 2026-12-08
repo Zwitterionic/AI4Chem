@@ -141,6 +141,10 @@ def seal_responses(work, archive):
 
 
 def replay_api(work, archive):
+    manifest = json.loads((archive / 'prediction-lock.json').read_text())
+    if (sha256(archive / 'fresh-responses.json.gz') != manifest['responses_sha256']
+            or sha256(archive / 'fresh-forecasts.csv.gz') != manifest['fresh_gzip_sha256']):
+        raise ValueError('Archived response or forecast digest mismatch.')
     records = json.loads(gzip.decompress((archive / 'fresh-responses.json.gz').read_bytes()))
     if records.keys() != request_keys(work).keys():
         raise ValueError('Masked prompts differ from the registered API run.')
@@ -150,8 +154,17 @@ def replay_api(work, archive):
             write_json(cache / (key + '.json'), {'model': r['model'], 'response_id': r['response_id_sha256'],
                                                 'request_sha256': key, 'values': r['values']})
         predictor(work, cache, work / 'replayed.csv', offline=True)
-    if (work / 'replayed.csv').read_bytes() != gzip.decompress((archive / 'fresh-forecasts.csv.gz').read_bytes()):
-        raise ValueError('Archived responses did not reproduce the sealed forecasts.')
+    groups = read_query((work / 'inputs.csv').read_bytes())
+    actual = forecasts_for((work / 'replayed.csv').read_bytes(), groups)
+    expected = forecasts_for(gzip.decompress((archive / 'fresh-forecasts.csv.gz').read_bytes()), groups)
+    error = max(abs(v - expected[k]) for k, v in actual.items())
+    if error > 1e-10:
+        raise ValueError(f'Replayed forecasts differ by up to {error} pp.')
+    selections = list(slates(histories(predict.load(work / 'train.csv')[1]), groups, actual))
+    with ZipFile(archive / 'choices.zip') as z:
+        if table(tuple(selections[0]), selections) != z.read('fresh/astra.csv'):
+            raise ValueError('Refitted forecasts changed a sealed fresh recommendation.')
+    print(f'Maximum absolute forecast difference {error:.3g} pp. All fresh slate IDs and ranks match.')
 
 
 def histories(train):

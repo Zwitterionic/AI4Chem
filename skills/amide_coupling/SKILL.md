@@ -9,6 +9,8 @@ description: 用 GPT-6.2 Astra 与训练实验预测目标酰胺分析产率，�
 
 冻结版采用前期三轮电子结构与机理特征实验后保留的参数。[逐轮实验与复算方法](../../reports/astra-mechanism-series/README.md)
 
+结题版本在常规任务中按预测产率取前三。最后一轮用 35 个新 Astra 请求检验芳胺专用互补选择，在 27 对此前未计分的芳胺组合上相对原排序的平均最佳实测产率变化为 −0.76 个百分点。[采用依据与离线复算](../../reports/amide-aryl-validation/README.md)
+
 ## 输入与输出
 
 - 查询 CSV 包含 `case_id`、`pair_id`、`amine_smiles`、`acid_smiles`、`condition_id` 和 `condition_smiles`。同一个条件编号对应同一配方，同一个底物对的各条件共享 `pair_id`。

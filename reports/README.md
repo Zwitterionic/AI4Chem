@@ -1,5 +1,11 @@
 # 报告制作
 
+课题结题报告汇总数据、百分制基准、多模型对照、三条件推荐、独立文献核验及正式版本决定。[在线阅读](final/README.md) · [可编辑 Word](final/AI4Chem-final.docx) · [PDF](final/AI4Chem-final.pdf)
+
+报告正文保存在 `final/README.md`。安装 Pandoc、python-docx、WeasyPrint 和 Noto CJK 中文字体后，在仓库根目录运行 `python3 reports/final/export.py` 可生成两种排版文件。
+
+芳胺专项记录了 35 个新 API 请求、原训练池的底物剔除、53 个新核验配对、采用判据及逐对最佳实测产率。[最终核验与复算](amide-aryl-validation/README.md)
+
 小组阶段总报告汇总了 Skill 的实现、四代 Sol 的三模式测试、八模型对照和保留的 Astra 版本。[酰胺偶联 Skill 与模型测试阶段总结](amide-progress/README.md)
 
 GPT-6.2 Astra 新版酰胺偶联 Skill 的验证集与独立测试集结果、消融对照和逐条预测已归档。[Astra 酰胺偶联 Skill 评测](astra-amide-v2/README.md)

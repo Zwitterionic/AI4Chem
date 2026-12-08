@@ -1,5 +1,7 @@
 # 图表制作
 
+结题用图列出芳胺专用规则在新核验组与各历史组的配对产率变化和 95% 区间。[核验图](amide-aryl-validation.png) · [数据与复算](../reports/amide-aryl-validation/README.md)
+
 GPT-6.2 Astra 的迭代曲线标出了每轮候选的验证分、保留版本和替换门槛。[验证曲线](astra-mechanism-trajectory.png) · [对应实验报告](../reports/astra-mechanism-series/README.md)
 
 国产模型测试图并列显示三种国产型号与 Astra 的直接及融合得分，并给出三个国产型号融合相对位点单独的配对区间。[模型对照图](amide-domestic-models.png) · [数据与解释](../reports/amide-domestic-models/README.md)

@@ -4,6 +4,8 @@
 
 ## 当前成果
 
+**课题结题报告已完成。** 常规推荐采用化学角色检索与反应位点融合，按预测产率取前三。最后一轮在 53 对此前未计分的组合上重新请求 Astra，27 对芳胺中，芳胺专用策略相对原排序的平均收益为 −0.76 个产率百分点，95% 区间 [−2.84, +0.45]。[结题报告](reports/final/README.md) · [可编辑 Word](reports/final/AI4Chem-final.docx) · [PDF](reports/final/AI4Chem-final.pdf) · [最后一轮的实验记录](reports/amide-aryl-validation/README.md)
+
 已完成 8 个模型的验证集对照。首版 GPT-6.2 Astra Skill 结合反应位点性质和相似实验，在 39 对独立测试底物上得 **63.38/100**，同模型直接推理为 **51.60**。阶段总结列出了各模型成绩、三轮机理优化和逐条预测的复算方法。[小组阶段总结](reports/amide-progress/README.md) · [运行 Skill](skills/amide_coupling/SKILL.md)
 
 新配方默认按化学角色检索历史实验。同时留出底物和活化剂家族后，三次推荐距已测最优产率的平均差距从 **13.93** 降至 **11.42** 个百分点。在已经分析过的独立工业实验板上，两版选到的最佳色谱百分位均为 **78.15**。[方法、逐条先例与复现](reports/amide-role-retrieval/README.md)
