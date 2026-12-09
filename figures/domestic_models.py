@@ -33,7 +33,7 @@ def plot(source, output):
     fig, (ax, dx) = plt.subplots(1, 2, figsize=(10.2, 4.05), gridspec_kw={"width_ratios": [1.8, 1]})
     fig.subplots_adjust(left=.16, right=.965, bottom=.23, top=.76, wspace=.3)
     color, gray = "#087b78", "#546876"
-    fig.suptitle(label("接入酰胺偶联 Skill 后的测试集成绩", "Test results with the amide-coupling skill"),
+    fig.suptitle(label("接入酰胺偶联技能后的测试集得分", "Test results with the amide-coupling skill"),
                  x=.035, ha="left", y=.98, fontsize=17, fontweight="bold")
     ax.set_title(label("直接推理与位点融合", "Direct vs site fusion"), loc="left", fontweight="bold")
     dx.set_title(label("融合减去仅用位点的分差", "Fusion minus site-only score"),
