@@ -1,4 +1,4 @@
-"""Export the Chinese final report. Requires Pandoc, python-docx, WeasyPrint and a CJK font."""
+"""Build the Chinese journal manuscript from README.md with Pandoc, python-docx and LibreOffice."""
 
 import io
 import re
@@ -8,42 +8,24 @@ from tempfile import TemporaryDirectory
 from urllib.parse import quote
 
 from docx import Document
+from docx.enum.style import WD_STYLE_TYPE
+from docx.enum.table import WD_TABLE_ALIGNMENT, WD_CELL_VERTICAL_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
-from weasyprint import HTML
 
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-TITLE = '人工智能体辅助酰胺偶联产率预测与条件推荐'
-BREAK = '<!-- newpage -->'
+BASENAME = 'AI4Chem-final'
 REMOTE = 'https://github.com/Zwitterionic/AI4Chem/blob/study/amide-closed-loop/'
-CSS = '''
-@page { size: A4; margin: 18mm 20mm 19mm;
-  @top-left { content: 'AI4Chem  /  化学智能体研究'; color: #53656a; font-size: 8pt; }
-  @bottom-right { content: '结题报告     ' counter(page) ' / ' counter(pages); color: #53656a; font-size: 8pt; }
-}
-html { font: 11.5pt/1.6 'Noto Sans CJK SC', sans-serif; color: #192d34; }
-body { margin: 0; } section + section { break-before: page; }
-h1, h2 { color: #124d51; line-height: 1.34; break-after: avoid; }
-h1 { font-size: 23pt; margin: 0 0 4mm; letter-spacing: -.2pt; }
-h2 { font-size: 15pt; margin: 5mm 0 2.2mm; } section h2:first-child { margin-top: 0; }
-p { margin: 0 0 2.8mm; orphans: 2; widows: 2; } strong { font-weight: 700; }
-ol { padding-left: 6mm; margin: 2mm 0; } li { padding-left: 1mm; margin: 1.2mm 0; }
-table { border-collapse: collapse; width: 100%; margin: 3mm 0; font-size: 10.2pt; line-height: 1.46; }
-th, td { padding: 1.5mm 2mm; vertical-align: top; border-bottom: .5pt solid #d2dfe0; }
-thead th { background: #e1efee; color: #164e51; } tr { break-inside: avoid; }
-section:last-child table { table-layout: fixed; } section:last-child col:first-child { width: 24% !important; }
-section:last-child col:nth-child(2) { width: 76% !important; } section:last-child td:first-child { width: 24%; font-weight: bold; }
-figure { margin: 2mm 0; } figcaption { color: #435e64; font-size: 9pt; }
-img { display: block; width: 96%; margin: 2mm auto; }
-a { color: #176266; text-decoration: none; }
-'''
+WESTERN = 'Times New Roman'
+SERIF = 'SimSun'
+SANS = 'SimHei'
 
 
-def remote_link(match):
+def repo_link(match):
     label, target = match.groups()
     if '://' in target or target.startswith('#'):
         return match.group(0)
@@ -52,78 +34,198 @@ def remote_link(match):
     return f'[{label}]({REMOTE}{quote(relative)}' + ('#' + anchor if anchor else '') + ')'
 
 
-def convert(text, kind, *options):
-    return subprocess.run(['pandoc', '--from=markdown+pipe_tables+raw_attribute', '--to=' + kind, *options],
-                          input=text.encode(), capture_output=True, cwd=HERE, check=True).stdout
+def word_element(name, **attributes):
+    element = OxmlElement('w:' + name)
+    for key, value in attributes.items():
+        element.set(qn('w:' + key), str(value))
+    return element
 
 
-def set_font(style, size, color=None):
-    style.font.name = 'Aptos'
-    style.font.size = Pt(size)
-    style.element.get_or_add_rPr().rFonts.set(qn('w:eastAsia'), 'Microsoft YaHei')
-    if color:
-        style.font.color.rgb = RGBColor.from_string(color)
+def font(style, east_asian, points, bold=False):
+    style.font.name = WESTERN
+    style.font.size = Pt(points)
+    style.font.color.rgb = RGBColor.from_string('000000')
+    style.font.bold = bold
+    props = style.element.get_or_add_rPr()
+    faces = props.rFonts
+    for key in list(faces.attrib):
+        if 'theme' in key.lower():
+            del faces.attrib[key]
+    faces.set(qn('w:eastAsia'), east_asian)
+    color = props.find(qn('w:color'))
+    color.attrib.pop(qn('w:themeColor'), None)
+    lang = props.find(qn('w:lang'))
+    if lang is None:
+        lang = word_element('lang')
+        props.append(lang)
+    lang.set(qn('w:eastAsia'), 'zh-CN')
 
 
-def reference_docx(path):
-    raw = subprocess.check_output(['pandoc', '--print-default-data-file', 'reference.docx'])
-    doc = Document(io.BytesIO(raw))
-    section = doc.sections[0]
-    section.page_width, section.page_height = Cm(21), Cm(29.7)
-    section.left_margin = section.right_margin = Cm(1.9)
-    section.top_margin = section.bottom_margin = Cm(1.8)
-    for name in ('Normal', 'Body Text', 'First Paragraph', 'Compact'):
-        style = doc.styles[name]
-        set_font(style, 10.5)
-        style.paragraph_format.line_spacing = 1.27
-        style.paragraph_format.space_after = Pt(5)
-    by_id = {style.style_id: style for style in doc.styles}
-    for level, size in [(1, 22), (2, 15)]:
-        style = by_id[f'Heading{level}']
-        set_font(style, size, '124D51')
-        style.paragraph_format.space_before = Pt(9)
-        style.paragraph_format.space_after = Pt(5)
-    doc.save(path)
+def journal_styles(doc):
+    styles = doc.styles
+    by_id = {style.style_id: style for style in styles}
+    normal = styles['Normal']
+    font(normal, SERIF, 10.5)
+    normal.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    normal.paragraph_format.first_line_indent = Pt(21)
+    normal.paragraph_format.space_before = Pt(0)
+    normal.paragraph_format.space_after = Pt(0)
+    normal.paragraph_format.line_spacing = Pt(16)
+    normal.paragraph_format.widow_control = True
+
+    def paragraph_style(name, east_asian, size, *, bold=False, before=0, after=0,
+                        align=WD_ALIGN_PARAGRAPH.LEFT, keep=False, spacing=None):
+        style = by_id.get(name) or styles.add_style(name, WD_STYLE_TYPE.PARAGRAPH)
+        style.base_style = normal
+        font(style, east_asian, size, bold)
+        p = style.paragraph_format
+        p.alignment = align
+        p.line_spacing = Pt(spacing if spacing else size + 4)
+        p.first_line_indent = Pt(0)
+        p.space_before, p.space_after = Pt(before), Pt(after)
+        p.keep_with_next = keep
+        p.keep_together = True
+        return style
+
+    center = WD_ALIGN_PARAGRAPH.CENTER
+    paragraph_style('Paper Title', SANS, 18, bold=True, after=6, keep=True)
+    paragraph_style('Paper Author', SANS, 12, after=12, keep=True)
+    paragraph_style('Paper Abstract', SERIF, 9, after=3, align=WD_ALIGN_PARAGRAPH.JUSTIFY, spacing=14)
+    paragraph_style('Paper Keywords', SERIF, 9, after=12)
+    paragraph_style('Heading1', SANS, 12, bold=True, before=10, after=3, keep=True)
+    paragraph_style('Heading2', SANS, 10.5, bold=True, before=6, after=2, keep=True)
+    paragraph_style('Table Caption CN', SANS, 9, bold=True, before=6, after=3, align=center, keep=True)
+    paragraph_style('Figure Caption CN', SANS, 9, bold=True, after=6, align=center)
+    figure_style = paragraph_style('Paper Figure', SERIF, 9, before=6, after=2, align=center, keep=True)
+    figure_style.paragraph_format.line_spacing = 1.0
+    paragraph_style('Paper Table Text', SERIF, 9, spacing=13)
+    paragraph_style('Paper Table Note', SERIF, 8, before=2, after=3)
+    paragraph_style('Paper Resources', SERIF, 9, before=6, after=2)
+    refs = paragraph_style('Paper Reference', SERIF, 9, after=2)
+    refs.paragraph_format.left_indent = Pt(20)
+    refs.paragraph_format.first_line_indent = Pt(-20)
+    refs.paragraph_format.tab_stops.add_tab_stop(Pt(20))
+
+    link = styles['Hyperlink']
+    link.font.color.rgb = RGBColor.from_string('000000')
+    link.element.rPr.find(qn('w:color')).attrib.pop(qn('w:themeColor'), None)
+    link.font.underline = True
+    return by_id
 
 
-def export_word(text):
-    with TemporaryDirectory() as temp:
-        ref = Path(temp) / 'reference.docx'
-        reference_docx(ref)
-        manual_break = '```{=openxml}\n<w:p><w:r><w:br w:type="page"/></w:r></w:p>\n```'
-        raw = convert(text.replace(BREAK, manual_break), 'docx', '--reference-doc=' + str(ref),
-                      '-M', 'lang=zh-CN', '--resource-path=' + str(HERE), '--dpi=175')
-    doc = Document(io.BytesIO(raw))
-    doc.core_properties.title = TITLE
-    doc.core_properties.author = 'AI4Chem 小组'
-    doc.core_properties.subject = '人工智能体在化学研究中的应用 · 结题报告'
-    for table in doc.tables:
-        widths = {2: [3.8, 13.2], 4: [4.3, 3.3, 3.0, 6.4], 5: [4.5, 2.7, 2.7, 2.7, 4.4]}[len(table.columns)]
-        table.autofit = False
-        for column, width in zip(table.columns, widths):
-            column.width = Cm(width)
-            for cell in column.cells:
-                cell.width = Cm(width)
-        for cell in table.rows[0].cells:
-            shade = OxmlElement('w:shd')
-            shade.set(qn('w:fill'), 'E1EFEE')
-            cell._tc.get_or_add_tcPr().append(shade)
-    footer = doc.sections[0].footer.paragraphs[0]
-    footer.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    footer.add_run('AI4Chem  ·  结题报告     ')
-    field = OxmlElement('w:fldSimple')
-    field.set(qn('w:instr'), 'PAGE')
-    footer._p.append(field)
-    doc.save(HERE / 'AI4Chem-final.docx')
+def format_paragraphs(doc):
+    builtins = journal_styles(doc)
+    for index, p in enumerate(doc.paragraphs):
+        text = p.text.strip()
+        heading = p.style.style_id
+        if index == 0:
+            p.style = 'Paper Title'
+        elif index == 1:
+            p.style = 'Paper Author'
+        elif text.startswith('摘要：'):
+            p.style = 'Paper Abstract'
+        elif text.startswith('关键词：'):
+            p.style = 'Paper Keywords'
+        elif heading == 'Heading2':
+            p.style = builtins['Heading1']
+        elif heading == 'Heading3':
+            p.style = builtins['Heading2']
+        elif re.match(r'表\d', text):
+            p.style = 'Table Caption CN'
+        elif re.match(r'图\d', text):
+            p.style = 'Figure Caption CN'
+        elif p._p.xpath('.//w:drawing'):
+            p.style = 'Paper Figure'
+        elif text.startswith('注：'):
+            p.style = 'Paper Table Note'
+        elif text.startswith('数据与代码'):
+            p.style = 'Paper Resources'
+        elif re.match(r'^\[\d+\]', text):
+            p.style = 'Paper Reference'
+            run = p.runs[0]
+            run.text = re.sub(r'^(\[\d+\]) +', r'\1\t', run.text)
+        else:
+            p.style = 'Normal'
+
+
+def format_table(table, fractions, width, text_columns):
+    table.style = None
+    table.autofit = False
+    table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    props = table._tbl.tblPr
+    borders = word_element('tblBorders')
+    for edge in ('top', 'left', 'bottom', 'right', 'insideH', 'insideV'):
+        val = 'single' if edge in ('top', 'bottom') else 'nil'
+        borders.append(word_element(edge, val=val, sz=8, color='000000'))
+    props.append(borders)
+    margins = word_element('tblCellMar')
+    for edge, size in [('top', 30), ('bottom', 30), ('left', 54), ('right', 54)]:
+        margins.append(word_element(edge, w=size, type='dxa'))
+    props.append(margins)
+    for col, share in zip(table.columns, fractions, strict=True):
+        col.width = int(width * share)
+        for cell in col.cells:
+            cell.width = col.width
+    for index, row in enumerate(table.rows):
+        row_props = row._tr.get_or_add_trPr()
+        row_props.append(word_element('cantSplit'))
+        if index == 0 and row_props.find(qn('w:tblHeader')) is None:
+            row_props.append(word_element('tblHeader', val='true'))
+        for j, cell in enumerate(row.cells):
+            cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
+            if index == 0:
+                rule = word_element('tcBorders')
+                rule.append(word_element('bottom', val='single', sz=4, color='000000'))
+                cell._tc.get_or_add_tcPr().append(rule)
+            for p in cell.paragraphs:
+                p.style = 'Paper Table Text'
+                p.alignment = WD_ALIGN_PARAGRAPH.LEFT if j in text_columns else WD_ALIGN_PARAGRAPH.CENTER
+                p.paragraph_format.keep_with_next = index < len(table.rows) - 1
+                for run in p.runs:
+                    run.bold = index == 0
 
 
 def main():
-    text = (HERE / 'README.md').read_text(encoding='utf-8')
-    text = re.sub(r'(?<!!)\[([^\]]+)\]\(([^)]+)\)', remote_link, text)
-    export_word(text)
-    sections = ''.join('<section>' + convert(p, 'html5').decode() + '</section>' for p in text.split(BREAK))
-    html = f'<html lang="zh-CN"><head><meta charset="utf-8"><title>{TITLE}</title><style>{CSS}</style></head><body>{sections}</body></html>'
-    HTML(string=html, base_url=str(HERE) + '/').write_pdf(HERE / 'AI4Chem-final.pdf')
+    source = (HERE / 'README.md').read_text(encoding='utf-8')
+    source = re.sub(r'(?<!!)\[([^\]]+)\]\(([^)]+)\)', repo_link, source)
+    source = re.sub(r'<sup>(\[[0-9,–-]+\])</sup>', r'^\1^', source)
+    raw = subprocess.run(['pandoc', '--from=markdown-implicit_figures', '--to=docx',
+                          '-M', 'lang=zh-Hans', '--resource-path=' + str(HERE)],
+                         input=source.encode(), stdout=subprocess.PIPE, cwd=HERE, check=True).stdout
+    doc = Document(io.BytesIO(raw))
+    doc.core_properties.title = doc.paragraphs[0].text
+    doc.core_properties.author = doc.paragraphs[1].text
+    doc.core_properties.subject = '人工智能体在化学研究中的应用'
+    section = doc.sections[0]
+    section.page_width, section.page_height = Cm(21), Cm(29.7)
+    section.top_margin, section.bottom_margin = Cm(2.54), Cm(2.54)
+    section.left_margin = section.right_margin = Cm(2.5)
+    section.footer_distance = Cm(1.25)
+    width = section.page_width - section.left_margin - section.right_margin
+    format_paragraphs(doc)
+    layouts = [((.36, .16, .16, .16, .16), {0}), ((.29, .17, .17, .37), {0}), ((.29, .71), {0, 1})]
+    for table, (fractions, text_columns) in zip(doc.tables, layouts, strict=True):
+        format_table(table, fractions, width, text_columns)
+    for shape in doc.inline_shapes:
+        ratio = shape.height / shape.width
+        shape.width = int(width * .91)
+        shape.height = int(shape.width * ratio)
+    footer = section.footer.paragraphs[0]
+    footer.style = 'Paper Table Note'
+    footer.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    footer._p.append(word_element('fldSimple', instr='PAGE'))
+    with TemporaryDirectory() as temp:
+        work = Path(temp)
+        word = work / f'{BASENAME}.docx'
+        doc.save(word)
+        subprocess.run(['soffice', '-env:UserInstallation=' + (work / 'profile').as_uri(),
+                        '--headless', '--convert-to', 'pdf:writer_pdf_Export', '--outdir',
+                        str(work), str(word)], check=True)
+        pdf = word.with_suffix('.pdf')
+        if not pdf.is_file():
+            raise RuntimeError('LibreOffice did not produce the PDF')
+        for path in (word, pdf):
+            (HERE / path.name).write_bytes(path.read_bytes())
 
 
 if __name__ == '__main__':
