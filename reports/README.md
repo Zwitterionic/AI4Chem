@@ -1,6 +1,6 @@
 # 报告制作
 
-课题结题报告汇总数据、百分制基准、多模型对照、三条件推荐、独立文献核验及正式版本决定。[在线阅读](final/README.md) · [可编辑 Word](final/AI4Chem-final.docx) · [PDF](final/AI4Chem-final.pdf)
+结题报告《科学智能体在化学中的应用探索》从材料筛选和合成路线规划讲起，再以本组的酰胺偶联研究说明怎样构建预测技能、比较模型表现并评价条件推荐。[在线阅读](final/README.md) · [可编辑 Word](final/AI4Chem-final.docx) · [PDF](final/AI4Chem-final.pdf)
 
 结题报告采用《大学化学》中文稿式，正文保存在 `final/README.md`。安装 Pandoc、python-docx 和 LibreOffice Writer，使 `pandoc`、`soffice` 可在命令行调用。在仓库根目录运行 `python3 reports/final/export.py` 即可生成 Word 并由同一份 Word 导出 PDF。Linux 环境可安装 Noto CJK 宋体和黑体字族供排版使用。
 

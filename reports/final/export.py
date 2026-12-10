@@ -195,7 +195,7 @@ def main():
     doc = Document(io.BytesIO(raw))
     doc.core_properties.title = doc.paragraphs[0].text
     doc.core_properties.author = doc.paragraphs[1].text
-    doc.core_properties.subject = '人工智能体在化学研究中的应用'
+    doc.core_properties.subject = doc.core_properties.title
     section = doc.sections[0]
     section.page_width, section.page_height = Cm(21), Cm(29.7)
     section.top_margin, section.bottom_margin = Cm(2.54), Cm(2.54)
