@@ -69,8 +69,8 @@ def panel_jobs(name, train, query):
     return history, jobs, identities
 
 
-def fingerprint(job):
-    payload = {"model": POLICY["model"], "input": job[0], "reasoning": {"effort": POLICY["reasoning"]},
+def fingerprint(job, model=POLICY["model"]):
+    payload = {"model": model, "input": job[0], "reasoning": {"effort": POLICY["reasoning"]},
                **astra.response_settings(job[1])}
     return hashlib.sha256(astra.compact(payload).encode()).hexdigest()
 
@@ -79,7 +79,7 @@ def encoded(obj):
     return (json.dumps(obj, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n").encode()
 
 
-def fetch(work, workers, standard_only=False):
+def fetch(work, workers, standard_only=False, *, model=POLICY["model"]):
     if workers < 1:
         raise ValueError("workers must be positive")
     work.mkdir(parents=True, exist_ok=True)
@@ -95,12 +95,12 @@ def fetch(work, workers, standard_only=False):
     for name, train, query in panels(standard_only):
         _, jobs, _ = panel_jobs(name, train, query)
         for key, job in jobs.items():
-            digest = fingerprint(job)
+            digest = fingerprint(job, model)
             unique[digest] = job
             membership[f"{name}/{key}"] = digest
     print(f"{len(unique)} unique requests across {len(membership)} panel batches", flush=True)
     def one(digest):
-        rec = astra.fetch_record(unique[digest], cache, model=POLICY["model"], effort=POLICY["reasoning"],
+        rec = astra.fetch_record(unique[digest], cache, model=model, effort=POLICY["reasoning"],
                                  endpoint=POLICY["endpoint"], key_env="OPENAI_API_KEY")
         if rec["request_sha256"] != digest or datetime.fromisoformat(rec["completed_utc"]) < begun:
             raise ValueError("Request record predates this replicate or has the wrong fingerprint")
@@ -128,7 +128,7 @@ def table(fields, rows):
     return buf.getvalue().encode()
 
 
-def forecast(response_zip, output, standard_only=False):
+def forecast(response_zip, output, standard_only=False, *, model=POLICY["model"], include_stages=False):
     with ZipFile(response_zip) as z:
         records = json.loads(z.read("responses.json"))
         membership = json.loads(z.read("membership.json"))
@@ -143,9 +143,9 @@ def forecast(response_zip, output, standard_only=False):
         answers = {}
         sites = {role: {} for role in astra.PROPERTIES}
         for key, job in jobs.items():
-            digest = fingerprint(job)
+            digest = fingerprint(job, model)
             address = f"{name}/{key}"
-            if membership[address] != digest or records[digest]["model"].casefold() != POLICY["model"]:
+            if membership[address] != digest or records[digest]["model"].casefold() != model:
                 raise ValueError(f"Archived request mismatch: {address}")
             seen.add(address)
             values = astra.checked_values(records[digest]["values"], job[1])
@@ -165,6 +165,8 @@ def forecast(response_zip, output, standard_only=False):
         support[name] = dict(Counter(r["status"] for r in evidence.values()))
         if name in EVALUATION_SPLITS:
             forecasts = {"direct": collect_predictions(query, answers, "direct"), "frozen": frozen, "role": role}
+            if include_stages:
+                forecasts.update(retrieval=raw, calibrated=calibrated, site_profile=profile)
             for method, pred in forecasts.items():
                 files[f"{name}/{method}.csv"] = table(PREDICTION_FIELDS, sorted(pred.items()))
         else:
@@ -179,7 +181,7 @@ def forecast(response_zip, output, standard_only=False):
         files["predictions.csv"] = table(roles.Prediction._fields, cold)
     files["support.json"] = encoded(support)
     files["audit.json"] = encoded({
-        "model": POLICY["model"], "reasoning": POLICY["reasoning"], "tools": POLICY["tools"], "endpoint": POLICY["endpoint"],
+        "model": model, "reasoning": POLICY["reasoning"], "tools": POLICY["tools"], "endpoint": POLICY["endpoint"],
         "started_utc": start, "last_response_utc": max(r["completed_utc"] for r in records.values()),
         "response_archive_sha256": sha256(response_zip), "unique_requests": len(records), "panel_batch_uses": len(membership),
         "token_usage": {k: sum(r["usage"][k] for r in records.values()) for k in ("input_tokens", "output_tokens")},
@@ -298,12 +300,17 @@ def main():
     p.add_argument("--responses", type=Path, help="Archived responses for offline forecasting")
     p.add_argument("--predictions", type=Path, help="Sealed forecast archive for scoring")
     p.add_argument("--standard-only", action="store_true", help="Run only the official validation and test panels")
+    p.add_argument("--model", choices=(POLICY["model"], "gpt-6.3-astra"), default=POLICY["model"])
+    p.add_argument("--include-stages", action="store_true", help="Also save retrieval, calibration and site-only forecasts")
     p.add_argument("--workers", type=int, default=6)
     args = p.parse_args()
+    if args.model != POLICY["model"] and (not args.standard_only or args.work == DEFAULT_WORK):
+        p.error("Use a separate --work directory and --standard-only for a different model")
     if args.action == "fetch":
-        fetch(args.work, args.workers, args.standard_only)
+        fetch(args.work, args.workers, args.standard_only, model=args.model)
     elif args.action == "forecast":
-        forecast(args.responses or args.work / "responses.zip", args.work / "predictions.zip", args.standard_only)
+        forecast(args.responses or args.work / "responses.zip", args.work / "predictions.zip", args.standard_only,
+                 model=args.model, include_stages=args.include_stages)
     else:
         score(args.predictions or args.work / "predictions.zip", args.work, args.standard_only)
 
