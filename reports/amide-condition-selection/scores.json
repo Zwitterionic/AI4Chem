@@ -1,0 +1,789 @@
+{
+  "choices_sha256": "77235019f425381a80ad70dba2f484ba4e5030a61c623ed363ad6bd3bed333b5",
+  "routine_complementary": false,
+  "routine_paired_third": false,
+  "results": {
+    "validation/astra": {
+      "ranked": {
+        "pairs": 17,
+        "mean_best_pct": 62.66270192352942,
+        "mean_regret_pp": 8.744514547058824,
+        "gain_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "wins_ties_losses": [
+          0,
+          17,
+          0
+        ],
+        "ci97_5_pp": [
+          0.0,
+          0.0
+        ],
+        "within_5pp": 11,
+        "changed_sets": 0
+      },
+      "complementary": {
+        "pairs": 17,
+        "mean_best_pct": 61.661388982352946,
+        "mean_regret_pp": 9.745827488235292,
+        "gain_pp": -1.0013129411764705,
+        "ci95_pp": [
+          -3.092574666666666,
+          0.0
+        ],
+        "wins_ties_losses": [
+          0,
+          13,
+          4
+        ],
+        "ci97_5_pp": [
+          -3.6673159999999996,
+          0.0
+        ],
+        "within_5pp": 10,
+        "changed_sets": 14
+      },
+      "paired_third": {
+        "pairs": 17,
+        "mean_best_pct": 61.64011192352941,
+        "mean_regret_pp": 9.767104547058823,
+        "gain_pp": -1.0225899999999997,
+        "ci95_pp": [
+          -7.423568999999997,
+          1.845738250000019
+        ],
+        "wins_ties_losses": [
+          1,
+          14,
+          2
+        ],
+        "ci97_5_pp": [
+          -9.148235999999997,
+          2.324589473684209
+        ],
+        "within_5pp": 10,
+        "changed_sets": 10
+      },
+      "family": {
+        "pairs": 17,
+        "mean_best_pct": 61.88219486470589,
+        "mean_regret_pp": 9.525021605882353,
+        "gain_pp": -0.7805070588235301,
+        "ci95_pp": [
+          -2.304556728205129,
+          0.05483045201238439
+        ],
+        "wins_ties_losses": [
+          2,
+          11,
+          4
+        ],
+        "ci97_5_pp": [
+          -2.6348800000000043,
+          0.0970707692307695
+        ],
+        "within_5pp": 10,
+        "changed_sets": 15
+      }
+    },
+    "validation/glm-5.4": {
+      "ranked": {
+        "pairs": 17,
+        "mean_best_pct": 60.34628486470588,
+        "mean_regret_pp": 11.060931605882352,
+        "gain_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "wins_ties_losses": [
+          0,
+          17,
+          0
+        ],
+        "ci97_5_pp": [
+          0.0,
+          0.0
+        ],
+        "within_5pp": 8,
+        "changed_sets": 0
+      },
+      "complementary": {
+        "pairs": 17,
+        "mean_best_pct": 63.80832764705882,
+        "mean_regret_pp": 7.598888823529413,
+        "gain_pp": 3.462042782352939,
+        "ci95_pp": [
+          -2.911946381270907,
+          16.66719295299146
+        ],
+        "wins_ties_losses": [
+          3,
+          11,
+          3
+        ],
+        "ci97_5_pp": [
+          -3.7687786666666723,
+          19.626343112500003
+        ],
+        "within_5pp": 9,
+        "changed_sets": 11
+      },
+      "paired_third": {
+        "pairs": 17,
+        "mean_best_pct": 60.04376721764706,
+        "mean_regret_pp": 11.363449252941177,
+        "gain_pp": -0.3025176470588235,
+        "ci95_pp": [
+          -1.7142666666666664,
+          0.0
+        ],
+        "wins_ties_losses": [
+          0,
+          16,
+          1
+        ],
+        "ci97_5_pp": [
+          -2.05712,
+          0.0
+        ],
+        "within_5pp": 8,
+        "changed_sets": 8
+      },
+      "family": {
+        "pairs": 17,
+        "mean_best_pct": 60.43978780588235,
+        "mean_regret_pp": 10.967428664705883,
+        "gain_pp": 0.09350294117646865,
+        "ci95_pp": [
+          -4.399261216346156,
+          6.712211366666666
+        ],
+        "wins_ties_losses": [
+          3,
+          8,
+          6
+        ],
+        "ci97_5_pp": [
+          -5.306808208333335,
+          8.330653008333343
+        ],
+        "within_5pp": 7,
+        "changed_sets": 17
+      }
+    },
+    "validation/deepseek-flash": {
+      "ranked": {
+        "pairs": 17,
+        "mean_best_pct": 61.2422642764706,
+        "mean_regret_pp": 10.164952194117646,
+        "gain_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "wins_ties_losses": [
+          0,
+          17,
+          0
+        ],
+        "ci97_5_pp": [
+          0.0,
+          0.0
+        ],
+        "within_5pp": 9,
+        "changed_sets": 0
+      },
+      "complementary": {
+        "pairs": 17,
+        "mean_best_pct": 63.39217941176471,
+        "mean_regret_pp": 8.01503705882353,
+        "gain_pp": 2.149915135294116,
+        "ci95_pp": [
+          -4.6711067,
+          15.325311851333359
+        ],
+        "wins_ties_losses": [
+          3,
+          6,
+          8
+        ],
+        "ci97_5_pp": [
+          -5.377811824999998,
+          18.245876257714308
+        ],
+        "within_5pp": 9,
+        "changed_sets": 15
+      },
+      "paired_third": {
+        "pairs": 17,
+        "mean_best_pct": 60.6382131,
+        "mean_regret_pp": 10.769003370588235,
+        "gain_pp": -0.6040511764705887,
+        "ci95_pp": [
+          -2.553423000000002,
+          0.0
+        ],
+        "wins_ties_losses": [
+          0,
+          13,
+          4
+        ],
+        "ci97_5_pp": [
+          -3.0685983636363665,
+          0.0
+        ],
+        "within_5pp": 9,
+        "changed_sets": 10
+      },
+      "family": {
+        "pairs": 17,
+        "mean_best_pct": 59.779822511764706,
+        "mean_regret_pp": 11.627393958823532,
+        "gain_pp": -1.4624417647058843,
+        "ci95_pp": [
+          -6.562391250000001,
+          5.191541769230768
+        ],
+        "wins_ties_losses": [
+          2,
+          8,
+          7
+        ],
+        "ci97_5_pp": [
+          -7.7462306000000005,
+          6.831967072916796
+        ],
+        "within_5pp": 7,
+        "changed_sets": 16
+      }
+    },
+    "validation/doubao-seed-2.1-pro": {
+      "ranked": {
+        "pairs": 17,
+        "mean_best_pct": 62.66271957058824,
+        "mean_regret_pp": 8.7444969,
+        "gain_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "wins_ties_losses": [
+          0,
+          17,
+          0
+        ],
+        "ci97_5_pp": [
+          0.0,
+          0.0
+        ],
+        "within_5pp": 11,
+        "changed_sets": 0
+      },
+      "complementary": {
+        "pairs": 17,
+        "mean_best_pct": 61.514435452941186,
+        "mean_regret_pp": 9.89278101764706,
+        "gain_pp": -1.14828411764706,
+        "ci95_pp": [
+          -5.891798068825914,
+          1.7320470588235286
+        ],
+        "wins_ties_losses": [
+          1,
+          13,
+          3
+        ],
+        "ci97_5_pp": [
+          -7.271968000000005,
+          2.2649846153846145
+        ],
+        "within_5pp": 9,
+        "changed_sets": 13
+      },
+      "paired_third": {
+        "pairs": 17,
+        "mean_best_pct": 61.57952545294117,
+        "mean_regret_pp": 9.82769101764706,
+        "gain_pp": -1.0831941176470608,
+        "ci95_pp": [
+          -3.9643339583333392,
+          1.5189442782608684
+        ],
+        "wins_ties_losses": [
+          1,
+          10,
+          6
+        ],
+        "ci97_5_pp": [
+          -4.542866773809533,
+          2.051707248251752
+        ],
+        "within_5pp": 9,
+        "changed_sets": 13
+      },
+      "family": {
+        "pairs": 17,
+        "mean_best_pct": 60.932495452941176,
+        "mean_regret_pp": 10.47472101764706,
+        "gain_pp": -1.7302241176470607,
+        "ci95_pp": [
+          -6.218047000000003,
+          1.3286483269230753
+        ],
+        "wins_ties_losses": [
+          3,
+          8,
+          6
+        ],
+        "ci97_5_pp": [
+          -7.315177357142862,
+          1.8207650000000006
+        ],
+        "within_5pp": 8,
+        "changed_sets": 14
+      }
+    },
+    "test/astra": {
+      "ranked": {
+        "pairs": 39,
+        "mean_best_pct": 50.33753184871795,
+        "mean_regret_pp": 14.597310947435899,
+        "gain_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "wins_ties_losses": [
+          0,
+          39,
+          0
+        ],
+        "ci97_5_pp": [
+          0.0,
+          0.0
+        ],
+        "within_5pp": 13,
+        "changed_sets": 0
+      },
+      "complementary": {
+        "pairs": 39,
+        "mean_best_pct": 52.702975951282056,
+        "mean_regret_pp": 12.231866844871796,
+        "gain_pp": 2.365444102564102,
+        "ci95_pp": [
+          -0.8697106086956514,
+          7.9980128988095185
+        ],
+        "wins_ties_losses": [
+          10,
+          25,
+          4
+        ],
+        "ci97_5_pp": [
+          -1.1587812476459518,
+          9.437190782894765
+        ],
+        "within_5pp": 15,
+        "changed_sets": 33
+      },
+      "paired_third": {
+        "pairs": 39,
+        "mean_best_pct": 50.944262256410255,
+        "mean_regret_pp": 13.990580539743592,
+        "gain_pp": 0.606730407692308,
+        "ci95_pp": [
+          -0.9451551160699794,
+          2.826772746069767
+        ],
+        "wins_ties_losses": [
+          7,
+          28,
+          4
+        ],
+        "ci97_5_pp": [
+          -1.2007244307157376,
+          3.2558235336791506
+        ],
+        "within_5pp": 14,
+        "changed_sets": 24
+      },
+      "family": {
+        "pairs": 39,
+        "mean_best_pct": 50.11185056666667,
+        "mean_regret_pp": 14.82299222948718,
+        "gain_pp": -0.22568128205128168,
+        "ci95_pp": [
+          -3.950635809840425,
+          3.371011090909095
+        ],
+        "wins_ties_losses": [
+          8,
+          22,
+          9
+        ],
+        "ci97_5_pp": [
+          -4.767390601633393,
+          4.1733652196969775
+        ],
+        "within_5pp": 11,
+        "changed_sets": 38
+      }
+    },
+    "test/glm-5.4": {
+      "ranked": {
+        "pairs": 39,
+        "mean_best_pct": 50.59151543846154,
+        "mean_regret_pp": 14.34332735769231,
+        "gain_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "wins_ties_losses": [
+          0,
+          39,
+          0
+        ],
+        "ci97_5_pp": [
+          0.0,
+          0.0
+        ],
+        "within_5pp": 15,
+        "changed_sets": 0
+      },
+      "complementary": {
+        "pairs": 39,
+        "mean_best_pct": 51.08934851538462,
+        "mean_regret_pp": 13.84549428076923,
+        "gain_pp": 0.49783307692307704,
+        "ci95_pp": [
+          -1.7575384408653834,
+          3.165547663043479
+        ],
+        "wins_ties_losses": [
+          7,
+          27,
+          5
+        ],
+        "ci97_5_pp": [
+          -2.189453737209301,
+          3.7771385902547143
+        ],
+        "within_5pp": 15,
+        "changed_sets": 29
+      },
+      "paired_third": {
+        "pairs": 39,
+        "mean_best_pct": 50.323176207692306,
+        "mean_regret_pp": 14.611666588461539,
+        "gain_pp": -0.26833923076923105,
+        "ci95_pp": [
+          -1.138514941111112,
+          0.3646694327922077
+        ],
+        "wins_ties_losses": [
+          6,
+          28,
+          5
+        ],
+        "ci97_5_pp": [
+          -1.328041190025253,
+          0.5142711879807697
+        ],
+        "within_5pp": 14,
+        "changed_sets": 24
+      },
+      "family": {
+        "pairs": 39,
+        "mean_best_pct": 52.33635877179487,
+        "mean_regret_pp": 12.598484024358974,
+        "gain_pp": 1.7448433333333337,
+        "ci95_pp": [
+          -1.2438311404541624,
+          7.92401705405405
+        ],
+        "wins_ties_losses": [
+          11,
+          22,
+          6
+        ],
+        "ci97_5_pp": [
+          -1.6608741300366292,
+          9.741711787612621
+        ],
+        "within_5pp": 14,
+        "changed_sets": 37
+      }
+    },
+    "test/deepseek-flash": {
+      "ranked": {
+        "pairs": 39,
+        "mean_best_pct": 51.22591851538461,
+        "mean_regret_pp": 13.70892428076923,
+        "gain_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "wins_ties_losses": [
+          0,
+          39,
+          0
+        ],
+        "ci97_5_pp": [
+          0.0,
+          0.0
+        ],
+        "within_5pp": 15,
+        "changed_sets": 0
+      },
+      "complementary": {
+        "pairs": 39,
+        "mean_best_pct": 51.24974133589744,
+        "mean_regret_pp": 13.68510146025641,
+        "gain_pp": 0.023822820512820683,
+        "ci95_pp": [
+          -0.9282801485294117,
+          1.1047586891891892
+        ],
+        "wins_ties_losses": [
+          3,
+          33,
+          3
+        ],
+        "ci97_5_pp": [
+          -1.094149610294118,
+          1.3462280512013745
+        ],
+        "within_5pp": 14,
+        "changed_sets": 24
+      },
+      "paired_third": {
+        "pairs": 39,
+        "mean_best_pct": 50.45458635897436,
+        "mean_regret_pp": 14.480256437179488,
+        "gain_pp": -0.7713321564102564,
+        "ci95_pp": [
+          -2.0902874857142857,
+          0.17906446294172798
+        ],
+        "wins_ties_losses": [
+          3,
+          30,
+          6
+        ],
+        "ci97_5_pp": [
+          -2.385079014415584,
+          0.2678907478070174
+        ],
+        "within_5pp": 13,
+        "changed_sets": 23
+      },
+      "family": {
+        "pairs": 39,
+        "mean_best_pct": 51.075709284615385,
+        "mean_regret_pp": 13.859133511538461,
+        "gain_pp": -0.15020923076923054,
+        "ci95_pp": [
+          -2.440079038888888,
+          2.767945368983956
+        ],
+        "wins_ties_losses": [
+          7,
+          25,
+          7
+        ],
+        "ci97_5_pp": [
+          -2.8963545429075235,
+          3.487833656744215
+        ],
+        "within_5pp": 13,
+        "changed_sets": 36
+      }
+    },
+    "test/doubao-seed-2.1-pro": {
+      "ranked": {
+        "pairs": 39,
+        "mean_best_pct": 50.32562928461538,
+        "mean_regret_pp": 14.609213511538464,
+        "gain_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "wins_ties_losses": [
+          0,
+          39,
+          0
+        ],
+        "ci97_5_pp": [
+          0.0,
+          0.0
+        ],
+        "within_5pp": 14,
+        "changed_sets": 0
+      },
+      "complementary": {
+        "pairs": 39,
+        "mean_best_pct": 50.383423387179484,
+        "mean_regret_pp": 14.551419408974361,
+        "gain_pp": 0.057794102564102445,
+        "ci95_pp": [
+          -1.7483250222222213,
+          2.2902127537220833
+        ],
+        "wins_ties_losses": [
+          4,
+          30,
+          5
+        ],
+        "ci97_5_pp": [
+          -2.1051537915413534,
+          2.775933113669592
+        ],
+        "within_5pp": 14,
+        "changed_sets": 21
+      },
+      "paired_third": {
+        "pairs": 39,
+        "mean_best_pct": 49.77544748974359,
+        "mean_regret_pp": 15.159395306410257,
+        "gain_pp": -0.5501817948717949,
+        "ci95_pp": [
+          -2.3963130208333334,
+          0.582094734265734
+        ],
+        "wins_ties_losses": [
+          5,
+          30,
+          4
+        ],
+        "ci97_5_pp": [
+          -2.84246827199793,
+          0.805107507738095
+        ],
+        "within_5pp": 12,
+        "changed_sets": 21
+      },
+      "family": {
+        "pairs": 39,
+        "mean_best_pct": 51.215114925641025,
+        "mean_regret_pp": 13.71972787051282,
+        "gain_pp": 0.8894856410256415,
+        "ci95_pp": [
+          -1.3842034744318186,
+          2.939909071428571
+        ],
+        "wins_ties_losses": [
+          12,
+          20,
+          7
+        ],
+        "ci97_5_pp": [
+          -1.820879416193182,
+          3.2998332094017098
+        ],
+        "within_5pp": 13,
+        "changed_sets": 33
+      }
+    },
+    "cross/astra-start": {
+      "ranked": {
+        "pairs": 52,
+        "mean_best_pct": 64.5585399673077,
+        "mean_regret_pp": 9.220352725,
+        "gain_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "wins_ties_losses": [
+          0,
+          52,
+          0
+        ],
+        "ci97_5_pp": [
+          0.0,
+          0.0
+        ],
+        "within_5pp": 28,
+        "changed_sets": 0
+      },
+      "complementary": {
+        "pairs": 52,
+        "mean_best_pct": 64.33386785192307,
+        "mean_regret_pp": 9.445024840384615,
+        "gain_pp": -0.224672115384615,
+        "ci95_pp": [
+          -1.6079468362114075,
+          0.9892515628306887
+        ],
+        "wins_ties_losses": [
+          5,
+          38,
+          9
+        ],
+        "ci97_5_pp": [
+          -1.8872587543628256,
+          1.2677933736449891
+        ],
+        "within_5pp": 25,
+        "changed_sets": 31
+      },
+      "paired_third": {
+        "pairs": 52,
+        "mean_best_pct": 64.04155689038461,
+        "mean_regret_pp": 9.737335801923077,
+        "gain_pp": -0.516983076923077,
+        "ci95_pp": [
+          -3.1866215596153844,
+          0.9558778313419108
+        ],
+        "wins_ties_losses": [
+          6,
+          41,
+          5
+        ],
+        "ci97_5_pp": [
+          -3.8449479319489184,
+          1.11978685243056
+        ],
+        "within_5pp": 26,
+        "changed_sets": 25
+      },
+      "family": {
+        "pairs": 52,
+        "mean_best_pct": 63.36304006346154,
+        "mean_regret_pp": 10.415852628846155,
+        "gain_pp": -1.1954999038461538,
+        "ci95_pp": [
+          -4.61678271985294,
+          0.8237777641987816
+        ],
+        "wins_ties_losses": [
+          9,
+          32,
+          11
+        ],
+        "ci97_5_pp": [
+          -5.48016599905303,
+          1.0420912762411407
+        ],
+        "within_5pp": 28,
+        "changed_sets": 47
+      }
+    },
+    "bms/astra-start": {
+      "screened_panels": 34,
+      "supported_panels": 0,
+      "changed_panels": {
+        "complementary": 0,
+        "paired_third": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,485 @@
+{
+  "p34d77c7e": {
+    "acid": "CC(C)(C)OC(=O)C[C@@H](C(=O)O)NC(=O)OCC1C2=CC=CC=C2C3=CC=CC=C13",
+    "amine": "Nc1cc(C(F)(F)F)cc(C(F)(F)F)c1",
+    "candidates": {
+      "x3bf4cb2e": {
+        "operations": {},
+        "recipe": "TCFH and N-methylimidazole"
+      },
+      "x3d1bbc6f": {
+        "operations": {},
+        "recipe": "HATU and N-methylmorpholine in dichloromethane"
+      },
+      "x5eb85c83": {
+        "operations": {},
+        "recipe": "triphenylphosphine oxide, oxalyl chloride and N-methylmorpholine in 1,2-dichloroethane"
+      },
+      "x7e8a486b": {
+        "operations": {},
+        "recipe": "EDC hydrochloride and HOBt"
+      }
+    },
+    "common": "Isolate the coupled anilide by chromatography.",
+    "endpoint": "isolated_amide",
+    "goal": {
+      "kind": "er",
+      "minimum_target_pct": 95,
+      "target": "L configuration at the aspartate alpha carbon of the anilide. Compare L and D product enantiomers."
+    }
+  },
+  "p55c812": {
+    "acid": "N-acetyl-L-phenylalanine",
+    "amine": "1,3,4,6-tetra-O-acetyl-beta-D-glucosamine (free amine)",
+    "candidates": {
+      "x46ba7b5259": {
+        "operations": {
+          "agitation": "stirring",
+          "base_equiv": 2,
+          "temperature_profile": "ambient",
+          "time_min": 180
+        },
+        "recipe": "TBTU, pyridine, DMF"
+      },
+      "x7a372e6b39": {
+        "operations": {
+          "agitation": "stirring",
+          "base_equiv": 1,
+          "temperature_profile": "ambient",
+          "time_min": 300
+        },
+        "recipe": "TBTU, pyridine, DMF"
+      },
+      "x824d3f5b44": {
+        "operations": {
+          "agitation": "stirring",
+          "base_equiv": 1,
+          "temperature_profile": "ambient",
+          "time_min": 180
+        },
+        "recipe": "TBTU, pyridine, DMF"
+      },
+      "xc745e4aac9": {
+        "operations": {
+          "agitation": "stirring",
+          "base_equiv": 1,
+          "temperature_c": 0,
+          "temperature_profile": "controlled",
+          "time_min": 300
+        },
+        "recipe": "TBTU, pyridine, DMF"
+      },
+      "xf955251d33": {
+        "operations": {
+          "agitation": "stirring",
+          "base_equiv": 1,
+          "temperature_c": 5,
+          "temperature_profile": "controlled",
+          "time_min": 900
+        },
+        "recipe": "TBTU, pyridine, DMF"
+      }
+    },
+    "common": "DMF, 1 equivalent each of acid, amine and TBTU. Acid and base preactivated with TBTU for 5 min before adding amine. Water quench, filtration and drying.",
+    "endpoint": "combined_isolated_amides"
+  },
+  "p5e93a1": {
+    "acid": "N-acetyl-L-phenylalanine",
+    "amine": "1,3,4,6-tetra-O-acetyl-beta-D-glucosamine (free amine)",
+    "candidates": {
+      "x13a78b13e3": {
+        "operations": {
+          "agitation": "stirring",
+          "base_equiv": 1,
+          "temperature_profile": "ambient",
+          "time_min": 180
+        },
+        "recipe": "TBTU, DMAP, DMF"
+      },
+      "x1756b146ea": {
+        "operations": {
+          "agitation": "stirring",
+          "base_equiv": 1,
+          "temperature_profile": "ambient",
+          "time_min": 180
+        },
+        "recipe": "TBTU, N,N-dimethylaniline, DMF"
+      },
+      "x46ba7b5259": {
+        "operations": {
+          "agitation": "stirring",
+          "base_equiv": 2,
+          "temperature_profile": "ambient",
+          "time_min": 180
+        },
+        "recipe": "TBTU, pyridine, DMF"
+      },
+      "x575f3e94c9": {
+        "operations": {
+          "agitation": "stirring",
+          "base_equiv": 1,
+          "temperature_profile": "ambient",
+          "time_min": 180
+        },
+        "recipe": "TBTU, DIPEA, DMF"
+      },
+      "x7a372e6b39": {
+        "operations": {
+          "agitation": "stirring",
+          "base_equiv": 1,
+          "temperature_profile": "ambient",
+          "time_min": 300
+        },
+        "recipe": "TBTU, pyridine, DMF"
+      },
+      "x824d3f5b44": {
+        "operations": {
+          "agitation": "stirring",
+          "base_equiv": 1,
+          "temperature_profile": "ambient",
+          "time_min": 180
+        },
+        "recipe": "TBTU, pyridine, DMF"
+      },
+      "xc745e4aac9": {
+        "operations": {
+          "agitation": "stirring",
+          "base_equiv": 1,
+          "temperature_c": 0,
+          "temperature_profile": "controlled",
+          "time_min": 300
+        },
+        "recipe": "TBTU, pyridine, DMF"
+      },
+      "xd9f435a6af": {
+        "operations": {
+          "agitation": "stirring",
+          "base_equiv": 1,
+          "temperature_profile": "ambient",
+          "time_min": 180
+        },
+        "recipe": "TBTU, 2,6-lutidine, DMF"
+      },
+      "xdf22ed106d": {
+        "operations": {
+          "agitation": "stirring",
+          "base_equiv": 1,
+          "temperature_profile": "ambient",
+          "time_min": 180
+        },
+        "recipe": "TBTU, DBU, DMF"
+      },
+      "xe6caf9757b": {
+        "operations": {
+          "agitation": "stirring",
+          "base_equiv": 0,
+          "temperature_profile": "ambient",
+          "time_min": 180
+        },
+        "recipe": "TBTU, no added base, DMF"
+      },
+      "xec29c4b9ff": {
+        "operations": {
+          "agitation": "stirring",
+          "base_equiv": 0,
+          "temperature_profile": "ambient",
+          "time_min": 1440
+        },
+        "recipe": "TBTU, no added base, DMF"
+      },
+      "xf955251d33": {
+        "operations": {
+          "agitation": "stirring",
+          "base_equiv": 1,
+          "temperature_c": 5,
+          "temperature_profile": "controlled",
+          "time_min": 900
+        },
+        "recipe": "TBTU, pyridine, DMF"
+      }
+    },
+    "common": "DMF. Acid, amine and TBTU equimolar. Preactivation 5 min before amine addition, water quench, filtration and drying.",
+    "endpoint": "combined_isolated_amides",
+    "goal": {
+      "kind": "dr",
+      "minimum_target_pct": 95,
+      "target": "L configuration at the phenylalanine alpha carbon; retain all D-glucosamine stereocentres. Compare L- and D-phenylalanyl product diastereomers."
+    }
+  },
+  "p661b68aa": {
+    "acid": "O=C(O)CCCCCBr",
+    "amine": "Cc1ncsc1-c1ccc([C@H](C)NC(=O)[C@@H]2C[C@@H](O)CN2C(=O)[C@@H]([NH3+])C(C)(C)C)cc1.[Cl-]",
+    "candidates": {
+      "x031a8e2b": {
+        "operations": {
+          "acid_equiv": 1.5,
+          "agitation": "ultrasound",
+          "amine_concentration_M": 2,
+          "temperature_c": 40,
+          "temperature_profile": "ambient_to_endpoint",
+          "time_min": 60
+        },
+        "recipe": "HATU 2 eq, DIPEA 3 eq, Cyrene"
+      },
+      "x7673629a": {
+        "operations": {
+          "acid_equiv": 1.5,
+          "agitation": "stirring",
+          "amine_concentration_M": 1.6,
+          "temperature_profile": "ambient",
+          "time_min": 30
+        },
+        "recipe": "HATU 2 eq, DIPEA 3 eq, Cyrene"
+      },
+      "x9e1ece8d": {
+        "operations": {
+          "acid_equiv": 2,
+          "agitation": "ultrasound",
+          "amine_concentration_M": 1.6,
+          "temperature_c": 40,
+          "temperature_profile": "ambient_to_endpoint",
+          "time_min": 60
+        },
+        "recipe": "HATU 2 eq, DIPEA 3 eq, Cyrene"
+      },
+      "xc60df6d7": {
+        "operations": {
+          "acid_equiv": 1.5,
+          "agitation": "ultrasound",
+          "amine_concentration_M": 1.6,
+          "temperature_c": 40,
+          "temperature_profile": "ambient_to_endpoint",
+          "time_min": 60
+        },
+        "recipe": "HATU 2 eq, DIPEA 3 eq, Cyrene"
+      },
+      "xce17a34a": {
+        "operations": {
+          "acid_equiv": 1.5,
+          "agitation": "stirring",
+          "amine_concentration_M": 1.6,
+          "temperature_c": 40,
+          "temperature_profile": "ambient_to_endpoint",
+          "time_min": 60
+        },
+        "recipe": "HATU 2 eq, DIPEA 3 eq, Cyrene"
+      },
+      "xe276122f": {
+        "operations": {
+          "acid_equiv": 1.5,
+          "agitation": "ultrasound",
+          "amine_concentration_M": 2,
+          "temperature_c": 40,
+          "temperature_profile": "ambient_to_endpoint",
+          "time_min": 120
+        },
+        "recipe": "HATU 2 eq, DIPEA 3 eq, Cyrene"
+      }
+    },
+    "common": "Cold water quench and extractive workup.",
+    "endpoint": "isolated_amide"
+  },
+  "p7a0997d9": {
+    "acid": "O=C(O)CCCCCBr",
+    "amine": "C1CC(=O)NC(=O)C1N2CC3=C(C2=O)C=CC=C3N",
+    "candidates": {
+      "x4eb827c3": {
+        "operations": {
+          "acid_equiv": 2,
+          "agitation": "ultrasound",
+          "amine_concentration_M": 2,
+          "temperature_c": 50,
+          "temperature_profile": "ambient_to_endpoint",
+          "time_min": 150
+        },
+        "recipe": "EDCI 1.5 eq, HOBt 1.5 eq, DMAP 5 mol%, Cyrene"
+      },
+      "x5e178642": {
+        "operations": {
+          "acid_equiv": 2,
+          "agitation": "ultrasound",
+          "amine_concentration_M": 2,
+          "temperature_c": 50,
+          "temperature_profile": "ambient_to_endpoint",
+          "time_min": 120
+        },
+        "recipe": "EDCI 1.5 eq, HOBt 1.5 eq, DMAP 5 mol%, Cyrene"
+      },
+      "xae8e7651": {
+        "operations": {
+          "acid_equiv": 1.5,
+          "agitation": "ultrasound",
+          "amine_concentration_M": 0.5,
+          "temperature_c": 40,
+          "temperature_profile": "ambient_to_endpoint",
+          "time_min": 60
+        },
+        "recipe": "EDCI 1.5 eq, HOBt 1.5 eq, DMAP 5 mol%, Cyrene"
+      },
+      "xba39666d": {
+        "operations": {
+          "acid_equiv": 2,
+          "agitation": "ultrasound",
+          "amine_concentration_M": 2,
+          "temperature_c": 40,
+          "temperature_profile": "ambient_to_endpoint",
+          "time_min": 60
+        },
+        "recipe": "EDCI 1.5 eq, HOBt 1.5 eq, DMAP 5 mol%, Cyrene"
+      },
+      "xc70b699a": {
+        "operations": {
+          "acid_equiv": 2,
+          "agitation": "ultrasound",
+          "amine_concentration_M": 0.5,
+          "temperature_c": 40,
+          "temperature_profile": "ambient_to_endpoint",
+          "time_min": 60
+        },
+        "recipe": "EDCI 1.5 eq, HOBt 1.5 eq, DMAP 5 mol%, Cyrene"
+      },
+      "xce830aad": {
+        "operations": {
+          "acid_equiv": 2,
+          "agitation": "ultrasound",
+          "amine_concentration_M": 2,
+          "temperature_profile": "ambient",
+          "time_min": 150
+        },
+        "recipe": "EDCI 1.5 eq, HOBt 1.5 eq, DMAP 5 mol%, Cyrene"
+      }
+    },
+    "common": "Acid quench, filtration and washing with water and ether.",
+    "endpoint": "isolated_amide"
+  },
+  "p91eca3": {
+    "acid": "N-acetyl-L-phenylalanine",
+    "amine": "1,3,4,6-tetra-O-acetyl-beta-D-glucosamine (free amine)",
+    "candidates": {
+      "x0dedbf9ee1": {
+        "operations": {
+          "agitation": "stirring",
+          "base_equiv": 2,
+          "temperature_profile": "ambient",
+          "time_min": 180
+        },
+        "recipe": "TBTU, DIPEA, DMF"
+      },
+      "x2eb9e6c00e": {
+        "operations": {
+          "agitation": "stirring",
+          "base_equiv": 2,
+          "temperature_profile": "ambient",
+          "time_min": 1440
+        },
+        "recipe": "TBTU, DIPEA, DMF"
+      },
+      "x575f3e94c9": {
+        "operations": {
+          "agitation": "stirring",
+          "base_equiv": 1,
+          "temperature_profile": "ambient",
+          "time_min": 180
+        },
+        "recipe": "TBTU, DIPEA, DMF"
+      },
+      "x913844d403": {
+        "operations": {
+          "agitation": "stirring",
+          "base_equiv": 1,
+          "temperature_c": -10,
+          "temperature_profile": "controlled",
+          "time_min": 180
+        },
+        "recipe": "TBTU, DIPEA, DMF"
+      },
+      "xcd6a73103e": {
+        "operations": {
+          "agitation": "stirring",
+          "base_equiv": 1,
+          "temperature_profile": "ambient",
+          "time_min": 1440
+        },
+        "recipe": "TBTU, DIPEA, DMF"
+      }
+    },
+    "common": "DMF, 1 equivalent each of acid, amine and TBTU. Acid and base preactivated with TBTU for 5 min before adding amine. Water quench, filtration and drying.",
+    "endpoint": "combined_isolated_amides"
+  },
+  "pe7250d": {
+    "acid": "N-acetyl-L-phenylalanine",
+    "amine": "aniline",
+    "candidates": {
+      "x575f3e94c9": {
+        "operations": {
+          "agitation": "stirring",
+          "base_equiv": 1,
+          "temperature_profile": "ambient",
+          "time_min": 180
+        },
+        "recipe": "TBTU, DIPEA, DMF"
+      },
+      "x824d3f5b44": {
+        "operations": {
+          "agitation": "stirring",
+          "base_equiv": 1,
+          "temperature_profile": "ambient",
+          "time_min": 180
+        },
+        "recipe": "TBTU, pyridine, DMF"
+      }
+    },
+    "common": "Acid, amine and TBTU equimolar, DMF. Preactivation for 5 min before adding amine. Water quench and filtration.",
+    "endpoint": "isolated_amide",
+    "goal": {
+      "kind": "er",
+      "minimum_target_pct": 95,
+      "target": "L configuration at the phenylalanine alpha carbon of the anilide. Compare L and D product enantiomers."
+    }
+  },
+  "pf0617a": {
+    "acid": "N-acetyl-D-phenylalanine",
+    "amine": "1,3,4,6-tetra-O-acetyl-beta-D-glucosamine (free amine)",
+    "candidates": {
+      "x2eb9e6c00e": {
+        "operations": {
+          "agitation": "stirring",
+          "base_equiv": 2,
+          "temperature_profile": "ambient",
+          "time_min": 1440
+        },
+        "recipe": "TBTU, DIPEA, DMF"
+      },
+      "x575f3e94c9": {
+        "operations": {
+          "agitation": "stirring",
+          "base_equiv": 1,
+          "temperature_profile": "ambient",
+          "time_min": 180
+        },
+        "recipe": "TBTU, DIPEA, DMF"
+      },
+      "x913844d403": {
+        "operations": {
+          "agitation": "stirring",
+          "base_equiv": 1,
+          "temperature_c": -10,
+          "temperature_profile": "controlled",
+          "time_min": 180
+        },
+        "recipe": "TBTU, DIPEA, DMF"
+      },
+      "xcd6a73103e": {
+        "operations": {
+          "agitation": "stirring",
+          "base_equiv": 1,
+          "temperature_profile": "ambient",
+          "time_min": 1440
+        },
+        "recipe": "TBTU, DIPEA, DMF"
+      }
+    },
+    "common": "DMF, 1 equivalent each of acid, amine and TBTU. Acid and base preactivated with TBTU for 5 min before adding amine. Water quench, filtration and drying.",
+    "endpoint": "combined_isolated_amides"
+  }
+}

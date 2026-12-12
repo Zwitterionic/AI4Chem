@@ -1,0 +1,45 @@
+panel_id,condition_id,doi,source_locator,yield_pct,ratio_kind,target_fraction
+p34d77c7e,x3bf4cb2e,10.1021/acsomega.6c13244,"Table 1, 1a method E",80,er,
+p34d77c7e,x3d1bbc6f,10.1021/acsomega.6c13244,"Table 1, 1a method C",67,er,
+p34d77c7e,x5eb85c83,10.1021/acsomega.6c13244,"Table 1, 1a method F; SI compound 3a pp. 9 and 45",65,er,>99
+p34d77c7e,x7e8a486b,10.1021/acsomega.6c13244,"Table 1, 1a method B",47,er,
+p55c812,x46ba7b5259,10.3390/molecules28020581,Table 4 entry 8,40,,
+p55c812,x7a372e6b39,10.3390/molecules28020581,Table 4 entry 5,50,,
+p55c812,x824d3f5b44,10.3390/molecules28020581,Table 4 entry 4,43,,
+p55c812,xc745e4aac9,10.3390/molecules28020581,Table 4 entry 6,16,,
+p55c812,xf955251d33,10.3390/molecules28020581,Table 4 entry 7,43,,
+p5e93a1,x13a78b13e3,10.3390/molecules28020581,Table 4 entry 10,71,dr,35
+p5e93a1,x1756b146ea,10.3390/molecules28020581,Table 4 entry 3,30,dr,97
+p5e93a1,x46ba7b5259,10.3390/molecules28020581,Table 4 entry 8,40,dr,93
+p5e93a1,x575f3e94c9,10.3390/molecules28020581,Table 4 entry 11,71,dr,29
+p5e93a1,x7a372e6b39,10.3390/molecules28020581,Table 4 entry 5,50,dr,87
+p5e93a1,x824d3f5b44,10.3390/molecules28020581,Table 4 entry 4,43,dr,93
+p5e93a1,xc745e4aac9,10.3390/molecules28020581,Table 4 entry 6,16,dr,100
+p5e93a1,xd9f435a6af,10.3390/molecules28020581,Table 4 entry 9,55,dr,83
+p5e93a1,xdf22ed106d,10.3390/molecules28020581,Table 4 entry 12,64,dr,40
+p5e93a1,xe6caf9757b,10.3390/molecules28020581,Table 4 entry 1,,dr,
+p5e93a1,xec29c4b9ff,10.3390/molecules28020581,Table 4 entry 2,38,dr,80
+p5e93a1,xf955251d33,10.3390/molecules28020581,Table 4 entry 7,43,dr,87
+p661b68aa,x031a8e2b,10.3762/bjoc.22.118,Table 4 entry 3,37,,
+p661b68aa,x7673629a,10.3762/bjoc.22.118,Table 4 entry 6,78,,
+p661b68aa,x9e1ece8d,10.3762/bjoc.22.118,Table 4 entry 2,35,,
+p661b68aa,xc60df6d7,10.3762/bjoc.22.118,Table 4 entry 1,39,,
+p661b68aa,xce17a34a,10.3762/bjoc.22.118,Table 4 entry 5,59,,
+p661b68aa,xe276122f,10.3762/bjoc.22.118,Table 4 entry 4,38,,
+p7a0997d9,x4eb827c3,10.3762/bjoc.22.118,Table 2 entry 5,66,,
+p7a0997d9,x5e178642,10.3762/bjoc.22.118,Table 2 entry 4,63,,
+p7a0997d9,xae8e7651,10.3762/bjoc.22.118,Table 2 entry 1,35,,
+p7a0997d9,xba39666d,10.3762/bjoc.22.118,Table 2 entry 3,47,,
+p7a0997d9,xc70b699a,10.3762/bjoc.22.118,Table 2 entry 2,37,,
+p7a0997d9,xce830aad,10.3762/bjoc.22.118,Table 2 entry 6,50,,
+p91eca3,x0dedbf9ee1,10.3390/molecules28020581,Table 1 entry 2,82,,
+p91eca3,x2eb9e6c00e,10.3390/molecules28020581,Table 1 entry 1,87,,
+p91eca3,x575f3e94c9,10.3390/molecules28020581,Table 1 entry 4,71,,
+p91eca3,x913844d403,10.3390/molecules28020581,Table 1 entry 5,49,,
+p91eca3,xcd6a73103e,10.3390/molecules28020581,Table 1 entry 3,78,,
+pe7250d,x575f3e94c9,10.3390/molecules28020581,Table 5 entry 1,60,er,56
+pe7250d,x824d3f5b44,10.3390/molecules28020581,Table 5 entry 4,15,er,98
+pf0617a,x2eb9e6c00e,10.3390/molecules28020581,Table 1 entry 6,93,,
+pf0617a,x575f3e94c9,10.3390/molecules28020581,Table 1 entry 8,82,,
+pf0617a,x913844d403,10.3390/molecules28020581,Table 1 entry 9,88,,
+pf0617a,xcd6a73103e,10.3390/molecules28020581,Table 1 entry 7,93,,

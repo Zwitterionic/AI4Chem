@@ -1,0 +1,14 @@
+{
+  "version": "astra-role-api-repeat-1",
+  "skill_commit": "8bff16b786a5e2d4d49ca66c2f23069767dbb3d0",
+  "model": "gpt-6.2-astra",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "reasoning": "medium",
+  "tools": [],
+  "run": "One new replicate. Start with an empty local request directory. Share identical requests within this replicate and the same numeric priors across paired retrieval arms. Report successful unique requests, returned model, timestamps and token usage. No refit of model selection parameters.",
+  "standard": "Original amide-v1 validation and test. Compare fresh structure-only direct, frozen exact, and chemical-role retrieval under the official 60 yield / 40 top-three score with the original per-condition training-median reference. The primary score is the 39-pair official test.",
+  "double_holdout": "Same three held-out activation families and eligible panels as the locked role-retrieval-v1 protocol. Refit every numeric model on the family-masked training rows. Submit real blind API inference with just the eligible candidate family and empty historical evidence for that family. Share these fresh responses across the frozen and role arms. Also score the training ingredient rule.",
+  "double_holdout_score": "Use the published 60/40 points formula after averaging MAE and top-three regret within substrate over eligible family panels, then equally over substrates. Use the official training-median baseline computed separately after masking each family. Every held condition is new, so this is the fold's overall training median; its ranking ties break by condition ID. This stress-test score has a different reference and roster from the standard score.",
+  "uncertainty": "Paired crossed amine/acid bootstrap, 10000 draws with seed 42; interval for reduction in primary double-holdout top-three regret and difference in total score. Conditioning on this single API replicate.",
+  "scoring": "Archive predictions from all arms before scoring any target panel. Only the supplied training outcomes may appear in API retrieval context. No new experimental measurements."
+}

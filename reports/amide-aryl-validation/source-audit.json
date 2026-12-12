@@ -1,0 +1,28 @@
+{
+  "chalasani": {
+    "article": "10.1021/acsomega.6c01866",
+    "source_sha256": "f811464c1c7f4e84d21c89d033346f3958a94d926a277eec21caeefeccec0d10",
+    "source_csv_rows": 3884,
+    "potential_pairs_outside_original": 2406,
+    "max_formulations": 3,
+    "pairs_at_least_four": 0
+  },
+  "roy": {
+    "article": "10.1021/acscatal.5c03190",
+    "supplement": "10.1021/acscatal.5c03190.s001",
+    "si_sha256": "e15ce2c2013e060b06df78ac30a71c01587bad9a56f03a807e509737631ba103",
+    "table": "S1",
+    "amine_smiles": "Cc1cc(C)cc(N)c1",
+    "acid_smiles": "O=C(O)Cc1ccc(O)cc1",
+    "is_aryl": true,
+    "pair_in_original": false,
+    "measured_formulations": 4,
+    "aryl_training_pairs_per_exact_recipe": {
+      "DMF": 0,
+      "DCM": 0,
+      "water": 0
+    },
+    "named_medium": "3 wt% PS-750-M in water",
+    "fallback_due_to_known_insufficient_support": true
+  }
+}

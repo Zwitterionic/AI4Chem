@@ -1,0 +1,29 @@
+{
+  "protocol": "amide-budget-gp-v1",
+  "baseline_commit": "f099cedf072657cb4f69a8db235a228ca9bc8ec1",
+  "sources": ["https://doi.org/10.1038/s41586-021-03213-y", "https://doi.org/10.1039/D5SC03364K"],
+  "data_sha256": "5085e1ae50ee26173bd170a4b10a99c4e3101a46b706d115e425aff17c091b41",
+  "split_manifest_sha256": "e6f0d00b1a767be2e258c19ffb57e763bd2de5c14a04c5be48bfaf6d8debf492",
+  "train_oof_gzip_sha256": "e4d0a41f8417f1db46b11b51b56e22ec2d314a9c08513ce147b3e4e665405ebb",
+  "prior_sha256": {
+    "validation": "2d426560457fd96cf418f132ade18888b97b38c88a8fbdd645543eea55bbbfaf",
+    "test": "3a6c780028a11cbdc9f13767ef8359b53c6997a20b67f151ff08471d9d3a1fba",
+    "cross": "a5739346c94b14138c9aaaf0ec9af1f52e77d7d0b751472480d9c63ed8d3c4d4"
+  },
+  "primary_strategy": "gp_ei",
+  "comparators": ["fixed", "feedback", "random", "gp_mean"],
+  "primary_budget": 3,
+  "secondary_budgets": [1, 5],
+  "common_first": "All nonrandom policies start at the highest frozen Astra prediction, ties by condition ID.",
+  "kernel": "Empirical covariance of train-only out-of-fold Astra errors. Center each observed condition, zero-fill its missing centered entries, scale by sqrt(n_observed-1), shrink toward the diagonal. Use the median positive training variance for conditions with fewer than two calibration observations.",
+  "noise_variance_pp2": 100.0,
+  "shrinkage_grid": [0.1, 0.5, 0.9],
+  "selection": "For each of the 57 archived OOF training pairs leave out all calibration pairs sharing either molecule. Choose shrinkage by mean best observed yield at budget 3 using EI on held training pairs. Break ties in favor of greater shrinkage. Fit once on all 57 for all evaluation splits.",
+  "acquisition": "Analytic expected improvement over best observed yield with zero improvement offset and latent posterior standard deviation. The ablation uses only the same GP posterior mean; neither clips the acquisition ranking. Ties by condition ID.",
+  "random_seeds": [0, 99],
+  "uncertainty": {"method": "paired amine and acid multinomial cluster bootstrap per split", "draws": 10000, "seed": 42, "interval": [0.025, 0.975]},
+  "high_yield_pct": 70.0,
+  "near_best_pp": 5.0,
+  "promotion": "Replace the fixed strategy only if GP-EI gains at budget 3 on validation and the lower paired 95% interval for its gain on the previously published 39-pair retrospective test is above zero. The 52 cross-pairs are a sensitivity analysis, separately reported.",
+  "evidence_scope": "All evaluation cohorts and their static results were public before this study. These replays are retrospective and share one HTE source."
+}

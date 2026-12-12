@@ -1,0 +1,14 @@
+{
+  "model": "gpt-6.2-astra",
+  "tools": [],
+  "reasoning": "medium",
+  "train_sha256": "5ea48466f5701dcb175dc469c61be3d64d5a688ce8e998f8234f5f3efb122723",
+  "inputs_sha256": "fdfc77a19cd5497e1f59232475d672d74f6607ee66f956a330603902ed84c1d0",
+  "wells_sha256": "9e2a63751f82ebd417c8d65dff05c42693a8d98675a7e107e4a823fdb1a9d383",
+  "baseline_sha256": "a2ea3f2a7a516be3300a949432b5ae6b59b000c50fea71f57d75015648a841cd",
+  "predictions_csv_sha256": "dce0aa1b886da2d68fdf600cb97ab71cb96c7160256a006a8cb6f63a5b8cf528",
+  "archived_responses_sha256": "8f84a9215e2af7724adbd3e64d30b2985c26ab18f6c0d7fa5d0a169ba5f1eb19",
+  "request_count": 27,
+  "cases": 2796,
+  "pairs": 34
+}

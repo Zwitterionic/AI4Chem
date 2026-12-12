@@ -1,0 +1,9 @@
+{
+  "version": "amide-isolated-pilot-1",
+  "endpoint": "Published isolated yield, percentage. Three experimentally distinct conditions per substrate pair.",
+  "panel": "All six entries from Galli et al. Table 2, all six entries from their Table 4, and all four entries with quantitative isolated yields for substrate 1a in Martonov et al. Table 1. Method A was not detected and method D gave traces; neither has a numerical isolated yield or is scored as zero.",
+  "input": "Opaque content-based condition and pair IDs, substrate SMILES and textual experimental conditions. No authors, dates, journal, table order, DOI, citations, web tools or outcomes in the first request. Each pair is sent in its own stateless request.",
+  "methods": "Secondary model pilot with direct GPT-6.2 Astra at medium reasoning, without the project Skill. Request a forecast for every remaining candidate. Both policies select the maximum initial estimate, ties broken by ascending opaque ID. Static continues in that order. Adaptive receives only its previous chosen experimental yields and reranks the remainder. One call per pair per step, up to three. No selection between models or prompts.",
+  "comparators": "Exact uniform sampling of 3 distinct candidates and the maximum among quantified candidates. For the initial estimates also report MAE against the isolated yields per substrate pair.",
+  "interpretation": "Authors' outcomes were seen by the curator while transcribing this retrospective panel. The two Galli panels vary operating conditions outside the frozen Skill's inputs. This small direct-mode diagnostic is separate from the frozen Skill ranking study on Stevens et al.; no pooled claim, prospective claim or LLM training cutoff is implied."
+}

@@ -1,0 +1,17 @@
+{
+  "version": "amide-temporal-literature-v1",
+  "frozen_skill_commit": "aaf0fb0b3bc5a91523fdff8c73e0a62c2790fdc2",
+  "source_csv_sha256": "5085e1ae50ee26173bd170a4b10a99c4e3101a46b706d115e425aff17c091b41",
+  "conservative_publication_cutoff_exclusive": "2025-07-30",
+  "external_article": "10.1021/acsorginorgau.6c00051",
+  "external_supplement": "10.1021/acsorginorgau.6c00051.s001",
+  "xlsx_url": "https://ndownloader.figshare.com/files/67623720",
+  "xlsx_sha256": "5f0c3143cb89d662641dcb6566090e085a8722f61ed29811fb912f62d2934ff2",
+  "pairs": "All external InChI acid/amine pairs with no identical pair in the entire AIChemEco source. Additionally report pairs with neither molecule in the AIChemEco source. Pick the lowest numbered Screen_ID per pair, without outcomes.",
+  "conditions": "Within a screen, use one actual well per distinct activator/base/solvent combination, the first numeric Entry then Well. Match training ingredients by component Standard InChIKey including salts. Assign opaque stable IDs to new recipes and use the existing profile model's ingredient fallback. Dose and concentration remain part of the identified well but are absent from the frozen predictor.",
+  "prediction": "Use the released GPT-6.2 Astra Skill with only unlabelled SMILES, opaque IDs and original training examples. No title, DOI, experimental responses, web tools or external training. Archive the prediction before computing scores. If provider access fails, report it separately; do not label a baseline as Astra.",
+  "comparators": "Exact random sampling without replacement; ingredient-only baseline derived from medians per original training condition, averaging tied nearest ingredient sets by Jaccard similarity. Break prediction ties by ascending condition ID.",
+  "primary": "At budget 3, percentile rank of the best measured product/internal standard chromatographic area ratio (RelYield_PDT) among eligible wells on the same screen. Average tied ranks, scale to 0..100 and average pairs equally. Report the full fixed roster and the number of originally suggested top-three wells missing the endpoint. Neither peak area nor its ratio is an absolute yield.",
+  "secondary": "Budgets 1 and 5, both-molecules-new subset, exact ingredient coverage, paired crossed amine/acid bootstrap of the primary fixed-minus-random difference with 10000 draws, seed 42. Do not feed ratios into a GP trained on percentage yield.",
+  "scope": "This is retrospective on public data. The source papers and some example outcomes were inspected for eligibility before writing this protocol. No new model fitting, model selection or experiment is part of this study."
+}

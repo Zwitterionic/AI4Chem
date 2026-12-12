@@ -1,0 +1,139 @@
+{
+  "protocol_sha256": "d19b8e7e88e41e878f37eae05ba0524522f8c4cd9bf164077e4f2595990cbe98",
+  "train_full_sha256": "5ea48466f5701dcb175dc469c61be3d64d5a688ce8e998f8234f5f3efb122723",
+  "purged_cohort": {
+    "train_pairs": 148,
+    "train_cases": 10647,
+    "train_sha256": "9c7af38a5ead44cde639998eadf4ce6913ffcdda7a4ec3f2b0e299fb86e08864",
+    "inputs_sha256": "b0809229455011e0b75d0ac959a6bcf2073cc93a9fd2639b310b811ddad12c55",
+    "fresh_pairs": 53,
+    "fresh_cases": 4168,
+    "aryl_pairs": 27,
+    "held_amines": [
+      "BHAAPTBBJKJZER-UHFFFAOYSA-N",
+      "DSBIJCMXAIKKKI-UHFFFAOYSA-N",
+      "LZXXNPOYQCLXRS-UHFFFAOYSA-N",
+      "MKQPOVUFDWKPNO-UHFFFAOYSA-N",
+      "NFWPZNNZUCPLAX-UHFFFAOYSA-N",
+      "QDZZDVQGBKTLHV-UHFFFAOYSA-N",
+      "QSNSCYSYFYORTR-UHFFFAOYSA-N",
+      "RTCUCQWIICFPOD-VIFPVBQESA-N",
+      "VUGCBIWQHSRQBZ-UHFFFAOYSA-N",
+      "WGQKYBSKWIADBV-UHFFFAOYSA-N",
+      "YNAVUWVOSKDBBP-UHFFFAOYSA-N",
+      "YTHMOBMZVVFNBE-UHFFFAOYSA-N"
+    ],
+    "held_acids": [
+      "ADCUEPOHPCPMCE-UHFFFAOYSA-N",
+      "CMWTZPSULFXXJA-UHFFFAOYSA-N",
+      "DYSJMQABFPKAQM-UHFFFAOYSA-N",
+      "GXXXUZIRGXYDFP-UHFFFAOYSA-N",
+      "HCBHQDKBSKYGCK-UHFFFAOYSA-N",
+      "HNORVZDAANCHAY-UHFFFAOYSA-N",
+      "IGGNSAVLXJKCNH-UHFFFAOYSA-N",
+      "JWZQJTGQFHIRFQ-UHFFFAOYSA-N",
+      "NJHGVAYLDHROPT-UHFFFAOYSA-N",
+      "ODVLMCWNGKLROU-UHFFFAOYSA-N",
+      "PYHXGXCGESYPCW-UHFFFAOYSA-N",
+      "SIVYRLBDAPKADZ-UHFFFAOYSA-N",
+      "SYTBZMRGLBWNTM-UHFFFAOYSA-N",
+      "XUDCMQBOWOLYCF-UHFFFAOYSA-N",
+      "YBADLXQNJCMBKR-UHFFFAOYSA-N",
+      "YYEROYLAYAVZNW-UHFFFAOYSA-N",
+      "ZGZMEKHQIZSZOH-UHFFFAOYSA-N"
+    ]
+  },
+  "api_requests": {
+    "site": 8,
+    "retrieval": 27
+  },
+  "cohorts": {
+    "fresh/astra": {
+      "inputs_sha256": "b0809229455011e0b75d0ac959a6bcf2073cc93a9fd2639b310b811ddad12c55",
+      "forecast_sha256": "c2c456bd6ed1621eef18e0fb2a828633a9a8ee1bc39939c1c5579f69458ffdd3",
+      "pairs": 53,
+      "cases": 4168,
+      "aryl_pairs": 27
+    },
+    "train-oof/astra": {
+      "inputs_sha256": "748c8c00ad696109b9de6662ee1b89fb29a5d84cebfabe783890bca9c060f9cd",
+      "forecast_sha256": "38eb0dc56844af7ebc8ebba438f423021e997098919dc8ad3a0ad890ee7b1b66",
+      "pairs": 57,
+      "cases": 4280,
+      "aryl_pairs": 28
+    },
+    "validation/astra": {
+      "inputs_sha256": "fe75f41d4c275723f1a09f6355b98e31751ab4d2a8a5bb2af4864facb888f5b9",
+      "forecast_sha256": "e920bdbff2feaf9f3937e1171ce5d76942cf1263923664ecc34349a30a1c7731",
+      "pairs": 17,
+      "cases": 1278,
+      "aryl_pairs": 14
+    },
+    "validation/glm-5.4": {
+      "inputs_sha256": "fe75f41d4c275723f1a09f6355b98e31751ab4d2a8a5bb2af4864facb888f5b9",
+      "forecast_sha256": "b31db6dbb90e0a830c9814941ebf42e616e2e56ce12cb209c2cc249656b4f46c",
+      "pairs": 17,
+      "cases": 1278,
+      "aryl_pairs": 14
+    },
+    "validation/deepseek-flash": {
+      "inputs_sha256": "fe75f41d4c275723f1a09f6355b98e31751ab4d2a8a5bb2af4864facb888f5b9",
+      "forecast_sha256": "b3bea437acc24a045b6a8ce6f4f75347a019f2ab8936db5a8b1b7318eec4a19e",
+      "pairs": 17,
+      "cases": 1278,
+      "aryl_pairs": 14
+    },
+    "validation/doubao-seed-2.1-pro": {
+      "inputs_sha256": "fe75f41d4c275723f1a09f6355b98e31751ab4d2a8a5bb2af4864facb888f5b9",
+      "forecast_sha256": "8283bd26d6aceff04a39fa7a75f86625fea8f2ad3fee40d111cf6668f5278aa2",
+      "pairs": 17,
+      "cases": 1278,
+      "aryl_pairs": 14
+    },
+    "test/astra": {
+      "inputs_sha256": "ea80ef5f8f31d7f1c633ceebd248b077d2e0bb3e7524667b387c5cce42b0edc2",
+      "forecast_sha256": "5e2f2839ae318febff86dae18d9dda760a362c77f4cf42117065afe1b3acce46",
+      "pairs": 39,
+      "cases": 3033,
+      "aryl_pairs": 21
+    },
+    "test/glm-5.4": {
+      "inputs_sha256": "ea80ef5f8f31d7f1c633ceebd248b077d2e0bb3e7524667b387c5cce42b0edc2",
+      "forecast_sha256": "4603a20a8db9c334704191327d69a77db60cf48459146942cf9dcde4742ae8d8",
+      "pairs": 39,
+      "cases": 3033,
+      "aryl_pairs": 21
+    },
+    "test/deepseek-flash": {
+      "inputs_sha256": "ea80ef5f8f31d7f1c633ceebd248b077d2e0bb3e7524667b387c5cce42b0edc2",
+      "forecast_sha256": "81607db9b74f8b93f852173aa755479f9c3b7f60d7f48558684470243737e742",
+      "pairs": 39,
+      "cases": 3033,
+      "aryl_pairs": 21
+    },
+    "test/doubao-seed-2.1-pro": {
+      "inputs_sha256": "ea80ef5f8f31d7f1c633ceebd248b077d2e0bb3e7524667b387c5cce42b0edc2",
+      "forecast_sha256": "0053dad47c6a056166d862db2969a887f53c26e80d650f68ec2c26387c1eb91f",
+      "pairs": 39,
+      "cases": 3033,
+      "aryl_pairs": 21
+    },
+    "cross/astra-start": {
+      "inputs_sha256": "82ebc0dc892a2155cc911834b2fc4aebb48f15f9cb1eec9f3c67d32368fb958d",
+      "forecast_sha256": "a5739346c94b14138c9aaaf0ec9af1f52e77d7d0b751472480d9c63ed8d3c4d4",
+      "pairs": 52,
+      "cases": 3842,
+      "aryl_pairs": 40
+    },
+    "bms/astra-start": {
+      "inputs_sha256": "fdfc77a19cd5497e1f59232475d672d74f6607ee66f956a330603902ed84c1d0",
+      "forecast_sha256": "dce0aa1b886da2d68fdf600cb97ab71cb96c7160256a006a8cb6f63a5b8cf528",
+      "pairs": 34,
+      "cases": 2796,
+      "aryl_pairs": 0
+    }
+  },
+  "choices_sha256": "ed9da16b0c2e523ca193dd8f7e4b89f802f946f46ab1e37c014f613803631d84",
+  "responses_sha256": "f630aa0e42224496ca370fc8df56615b3e7d6d741639878cdfb2efb201154899",
+  "fresh_gzip_sha256": "ed76b65d3d2eb6067c7734f45e0c3722a46c83d5d50f71e8c0507aff2dbb3988"
+}
