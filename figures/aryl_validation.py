@@ -17,9 +17,9 @@ def main():
     fonts = {f.name for f in font_manager.fontManager.ttflist}
     font = next((f for f in ('Noto Sans CJK SC', 'Noto Sans CJK JP', 'Microsoft YaHei', 'SimHei') if f in fonts), None)
     plt.rcParams.update({'font.family': font or 'DejaVu Sans', 'font.size': 10, 'axes.unicode_minus': False})
-    rows = [('fresh/astra', 'aryl', '新核验', 'New evaluation'), ('validation/astra', 'aryl', '原验证', 'Validation'),
-            ('test/astra', 'aryl', '原测试', 'Original test'), ('test/astra', 'aryl_without_discovery', '原测试剔除发现用芳胺', 'Test without discovery amine'),
-            ('cross/astra-start', 'aryl', '补充交叉配对', 'Crossed pairs')]
+    rows = [('fresh/astra', 'aryl', '新核验组', 'New evaluation'), ('validation/astra', 'aryl', '原验证集', 'Validation'),
+            ('test/astra', 'aryl', '原测试集', 'Original test'), ('test/astra', 'aryl_without_discovery', '原测试集剔除该芳胺后', 'Test without discovery amine'),
+            ('cross/astra-start', 'aryl', '补充跨组配对', 'Crossed pairs')]
     fig, ax = plt.subplots(figsize=(7.3, 2.85), layout='constrained')
     ax.axvline(0, color='#7b8990', linestyle='--', linewidth=1)
     positions = [4.35, 3, 2, 1, 0]
@@ -41,7 +41,7 @@ def main():
     ax.tick_params(axis='y', length=0, pad=7)
     ax.spines[['right', 'top', 'left']].set_visible(False)
     ax.spines['bottom'].set_color('#aeb9bc')
-    ax.set_xlabel('三项中最佳实测产率相对原排序的变化（百分点，配对 95% 区间）' if font else 'Change in best-of-three yield vs. ranking (pp), paired 95% interval')
+    ax.set_xlabel('三项推荐中最佳产率相对原排序的变化（百分点，配对 95% 区间）' if font else 'Change in best-of-three yield vs. ranking (pp), paired 95% interval')
     fig.savefig(ROOT / 'figures/amide-aryl-validation.png', dpi=175, facecolor='white')
     plt.close(fig)
 

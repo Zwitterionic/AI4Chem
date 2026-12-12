@@ -115,7 +115,8 @@ def journal_styles(doc):
 
 def format_paragraphs(doc):
     builtins = journal_styles(doc)
-    for index, p in enumerate(doc.paragraphs):
+    paragraphs = doc.paragraphs
+    for index, p in enumerate(paragraphs):
         text = p.text.strip()
         heading = p.style.style_id
         if index == 0:
@@ -130,14 +131,17 @@ def format_paragraphs(doc):
             p.style = builtins['Heading1']
         elif heading == 'Heading3':
             p.style = builtins['Heading2']
-        elif re.match(r'表\d', text):
+        elif re.match(r'表\d+\s', text):
             p.style = 'Table Caption CN'
-        elif re.match(r'图\d', text):
+        elif re.match(r'图\d+\s', text):
             p.style = 'Figure Caption CN'
         elif p._p.xpath('.//w:drawing'):
             p.style = 'Paper Figure'
         elif text.startswith('注：'):
             p.style = 'Paper Table Note'
+            previous = paragraphs[index - 1]
+            if previous.style.name == 'Figure Caption CN':
+                previous.paragraph_format.keep_with_next = True
         elif text.startswith('数据与代码'):
             p.style = 'Paper Resources'
         elif re.match(r'^\[\d+\]', text):
@@ -208,7 +212,7 @@ def main():
         format_table(table, fractions, width, text_columns)
     for shape in doc.inline_shapes:
         ratio = shape.height / shape.width
-        shape.width = int(width * .91)
+        shape.width = width
         shape.height = int(shape.width * ratio)
     footer = section.footer.paragraphs[0]
     footer.style = 'Paper Table Note'

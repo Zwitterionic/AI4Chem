@@ -24,6 +24,23 @@ MODES = ("direct", "retrieval", "calibrated", "site_profile", "site_fusion")
 PREVIOUS, CURRENT = "gpt-6.2-astra", "gpt-6.3-astra"
 
 
+def validation_group(scores):
+    """Append 6.3 to the original three-mode table, keeping the original eight runs."""
+    fields = ("model", "mode", "score", "mae_pp", "top3_regret_pp", "coverage_pct", "submission_sha256")
+    with (HERE.parent / "amide-progress/validation-scores.csv").open() as f:
+        rows = [{k: r[k] for k in fields} for r in csv.DictReader(f) if r["experiment"] == "eight-models"]
+    for row in rows:
+        if row["mode"] == "original_retrieval":
+            row["mode"] = "retrieval"
+    rows.extend({k: r[k] for k in fields} for r in scores
+                if r["model"] == CURRENT and r["split"] == "validation" and r["mode"] in MODES[:3])
+    models = {r["model"] for r in rows}
+    if (len(models) != 9 or len(rows) != 27
+            or {(r["model"], r["mode"]) for r in rows} != {(m, k) for m in models for k in MODES[:3]}):
+        raise ValueError("Expected three validation modes for each of the nine models")
+    return rows
+
+
 def compare(work, out):
     archives = {PREVIOUS: (work / "dec07/predictions.zip", DEC07 / "responses.zip"),
                 CURRENT: (work / "predictions.zip", work / "responses.zip")}
@@ -67,7 +84,7 @@ def compare(work, out):
                         contrasts.append(study.contrast(rid, mode, f"{split}/{PREVIOUS}", mode))
                 contrasts.append(study.contrast(rid, "site_fusion", rid, "site_profile"))
     out.mkdir(parents=True, exist_ok=True)
-    for name, rows in (("scores", scores), ("comparisons", contrasts)):
+    for name, rows in (("scores", scores), ("comparisons", contrasts), ("gpt-validation", validation_group(scores))):
         with (out / f"{name}.csv").open("w", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=rows[0], lineterminator="\n")
             writer.writeheader()

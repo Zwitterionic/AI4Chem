@@ -6,7 +6,9 @@
 
 芳胺专项记录了 35 个新 API 请求、原训练池的底物剔除、53 个新核验配对、采用判据及逐对最佳实测产率。[最终核验与复算](amide-aryl-validation/README.md)
 
-小组阶段总报告汇总了 Skill 的实现、四代 Sol 的三模式测试、八模型对照和保留的 Astra 版本。[酰胺偶联 Skill 与模型测试阶段总结](amide-progress/README.md)
+GPT-6.3 Astra 在正式测试中从直接推理的 54.01 分提高至完整融合的 64.29 分，与 6.2 同方法的配对分差为 +0.46 分。[两代 Astra 的五种方法、逐项推荐与复算](astra-63/README.md)
+
+小组阶段总报告汇总了 Skill 的实现、四代 Sol 的三模式测试、九个 GPT 型号的对照和保留的 Astra 版本。[酰胺偶联 Skill 与模型测试阶段总结](amide-progress/README.md)
 
 GPT-6.2 Astra 新版酰胺偶联 Skill 的验证集与独立测试集结果、消融对照和逐条预测已归档。[Astra 酰胺偶联 Skill 评测](astra-amide-v2/README.md)
 
