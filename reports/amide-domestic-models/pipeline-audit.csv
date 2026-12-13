@@ -1,0 +1,17 @@
+run,prompt_batch_count,template_output_token_cap,calibrated_max_abs_diff_pp,fusion_from_submitted_parts_max_abs_diff_pp,local_profile_max_abs_diff_pp,local_fusion_max_abs_diff_pp,local_profile_score,local_fusion_score,profile_changed_top3_sets,fusion_changed_top3_sets
+validation/deepseek-flash/core,18,18000,0.0,,,,,,,
+validation/deepseek-flash/site,27,32000,0.0,0.0,0.1121172,0.0840879,55.9532,57.2484,1,0
+validation/deepseek-pro/core,18,18000,0.0,,,,,,,
+validation/doubao-seed-2.1-pro/core,18,18000,0.0,,,,,,,
+validation/doubao-seed-2.1-pro/site,27,32000,0.0,0.0,0.11670665,0.08752999,58.5489,60.3059,0,0
+validation/glm-5.4/core,18,18000,0.0,,,,,,,
+validation/glm-5.4/site,27,32000,0.0,0.0,0.09939529,0.07454647,56.6873,55.1848,0,0
+validation/kimi-k3.1-pro/core,18,18000,0.0,,,,,,,
+validation/kimi-k3/core,18,18000,0.0,,,,,,,
+validation/qwen4-max/core,18,18000,0.0,,,,,,,
+test/deepseek-flash/core,40,32000,0.0,,,,,,,
+test/deepseek-flash/site,51,32000,0.0,0.0,0.67409493,0.5055712,63.9264,63.9562,0,0
+test/doubao-seed-2.1-pro/core,40,32000,0.0,,,,,,,
+test/doubao-seed-2.1-pro/site,51,32000,0.0,0.0,0.61693952,0.46270464,61.9592,61.9366,0,0
+test/glm-5.4/core,40,32000,0.0,,,,,,,
+test/glm-5.4/site,51,32000,0.0,0.0,0.9000418,0.67503135,65.3317,64.5421,0,0

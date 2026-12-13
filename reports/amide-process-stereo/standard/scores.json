@@ -1,0 +1,175 @@
+{
+  "predictions_sha256": "30141816f9bdda04ef1f0734f57e8827d56cad35c3f7c4d294f9a42a8a442a24",
+  "official": {
+    "validation": {
+      "direct": {
+        "score": 46.5276,
+        "substrate_pairs": 17,
+        "yield_prediction": {
+          "points": 23.3752,
+          "max_points": 60,
+          "mae_pp": 29.07187,
+          "baseline_mae_pp": 23.813272
+        },
+        "condition_ranking": {
+          "points": 23.1524,
+          "max_points": 40,
+          "top3_regret_pp": 9.222809,
+          "baseline_top3_regret_pp": 10.948506
+        },
+        "coverage": {
+          "cases": 1278,
+          "valid": 1278,
+          "missing": 0,
+          "invalid": 0,
+          "percent": 100.0
+        }
+      },
+      "frozen": {
+        "score": 61.5788,
+        "substrate_pairs": 17,
+        "yield_prediction": {
+          "points": 37.5527,
+          "max_points": 60,
+          "mae_pp": 17.818146,
+          "baseline_mae_pp": 23.813272
+        },
+        "condition_ranking": {
+          "points": 24.0261,
+          "max_points": 40,
+          "top3_regret_pp": 8.744515,
+          "baseline_top3_regret_pp": 10.948506
+        },
+        "coverage": {
+          "cases": 1278,
+          "valid": 1278,
+          "missing": 0,
+          "invalid": 0,
+          "percent": 100.0
+        }
+      },
+      "role": {
+        "score": 61.5788,
+        "substrate_pairs": 17,
+        "yield_prediction": {
+          "points": 37.5527,
+          "max_points": 60,
+          "mae_pp": 17.818146,
+          "baseline_mae_pp": 23.813272
+        },
+        "condition_ranking": {
+          "points": 24.0261,
+          "max_points": 40,
+          "top3_regret_pp": 8.744515,
+          "baseline_top3_regret_pp": 10.948506
+        },
+        "coverage": {
+          "cases": 1278,
+          "valid": 1278,
+          "missing": 0,
+          "invalid": 0,
+          "percent": 100.0
+        }
+      },
+      "identical_role_vs_frozen": true
+    },
+    "test": {
+      "direct": {
+        "score": 52.1269,
+        "substrate_pairs": 39,
+        "yield_prediction": {
+          "points": 29.2589,
+          "max_points": 60,
+          "mae_pp": 27.547,
+          "baseline_mae_pp": 26.882891
+        },
+        "condition_ranking": {
+          "points": 22.868,
+          "max_points": 40,
+          "top3_regret_pp": 14.464795,
+          "baseline_top3_regret_pp": 16.886304
+        },
+        "coverage": {
+          "cases": 3033,
+          "valid": 3033,
+          "missing": 0,
+          "invalid": 0,
+          "percent": 100.0
+        }
+      },
+      "frozen": {
+        "score": 63.8245,
+        "substrate_pairs": 39,
+        "yield_prediction": {
+          "points": 41.1134,
+          "max_points": 60,
+          "mae_pp": 16.92422,
+          "baseline_mae_pp": 26.882891
+        },
+        "condition_ranking": {
+          "points": 22.7111,
+          "max_points": 40,
+          "top3_regret_pp": 14.597311,
+          "baseline_top3_regret_pp": 16.886304
+        },
+        "coverage": {
+          "cases": 3033,
+          "valid": 3033,
+          "missing": 0,
+          "invalid": 0,
+          "percent": 100.0
+        }
+      },
+      "role": {
+        "score": 63.8245,
+        "substrate_pairs": 39,
+        "yield_prediction": {
+          "points": 41.1134,
+          "max_points": 60,
+          "mae_pp": 16.92422,
+          "baseline_mae_pp": 26.882891
+        },
+        "condition_ranking": {
+          "points": 22.7111,
+          "max_points": 40,
+          "top3_regret_pp": 14.597311,
+          "baseline_top3_regret_pp": 16.886304
+        },
+        "coverage": {
+          "cases": 3033,
+          "valid": 3033,
+          "missing": 0,
+          "invalid": 0,
+          "percent": 100.0
+        }
+      },
+      "identical_role_vs_frozen": true
+    }
+  },
+  "support": {
+    "test": {
+      "known_recipe": 3033
+    },
+    "validation": {
+      "known_recipe": 1278
+    }
+  },
+  "api": {
+    "attempts_per_success": {
+      "1": 71
+    },
+    "endpoint": "https://api.openai.com/v1/responses",
+    "last_response_utc": "2026-12-07T09:12:23.641479+00:00",
+    "model": "gpt-6.2-astra",
+    "panel_batch_uses": 78,
+    "reasoning": "medium",
+    "response_archive_sha256": "990962584524778df2c718f22555757d29091272f5086f657a979b203b7ac4ae",
+    "started_utc": "2026-12-07T09:08:26.926586+00:00",
+    "token_usage": {
+      "input_tokens": 593064,
+      "output_tokens": 86305
+    },
+    "tools": [],
+    "unique_requests": 71
+  }
+}

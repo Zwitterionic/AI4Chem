@@ -1,0 +1,21 @@
+{
+  "study": "amide-static-three-v1",
+  "base_commit": "5b186a15d3e1cae297adb48924251ae4adad2304",
+  "question": "Can three formulations chosen together, before any outcome is seen, deliver a higher best measured analytical yield than sorting the same frozen yield predictions?",
+  "budget": 3,
+  "first_choice": "Highest predicted yield, then ascending condition ID. Count a canonical formulation only once.",
+  "candidate": "Preserve within-historical-pair condition response patterns. On substrate-disjoint training rows, subtract each formulation mean, each pair's mean remaining error, and each column's remaining mean, in that order. Fill missing deviations with zero. Each historical pair supplies one equally weighted joint scenario. Add scaled deviations to frozen predictions and clip to [0,100]. Greedily choose slots 2 and 3 by the mean increase in the best simulated yield. Resolve ties by predicted yield then condition ID.",
+  "coverage": "Use the ranked choices for the whole panel if any candidate formulation has fewer than 8 eligible training pairs. Match formulations by canonical fragments and exclude any training pair sharing an acid or amine identity with the query.",
+  "minimum_history": 8,
+  "scale_grid": [0.5, 1.0, 1.5],
+  "calibration": "Use the 57 published substrate-blocked training OOF panels (4,280 predictions). For each panel construct scenarios only from the other training pairs sharing neither substrate. Select the nonzero scale with the highest pair-average measured best-of-three; break ties toward the smaller scale. Always report the selected challenger, including when the ranked baseline wins.",
+  "comparators": {
+    "ranked": "Top three frozen predicted yields.",
+    "family": "Keep the highest forecast. At each further slot prefer the highest forecast with a recognized, as-yet-unselected activation family within 10 pp of the best remaining forecast. Otherwise take the best remaining forecast."
+  },
+  "primary": "GPT-6.2 Astra, December 7 site-fusion archive, 39 amide-v1 test pairs. Primary endpoint is the paired change in best measured yield at three. This equals the reduction in top-three regret in percentage points.",
+  "secondary": "17 validation pairs; three domestic site-fusion submissions (GLM-5.4, DeepSeek V4.1 Flash, Doubao Seed 2.1 Pro) on the same validation/test panels; 52 supplementary crossed substrate pairs using their available frozen Astra starter forecasts. Report each separately. For the independent BMS inputs audit supported panels and whether recommendations change, without translating chromatographic response into yield.",
+  "uncertainty": {"method": "paired amine-by-acid cluster bootstrap within each cohort", "draws": 10000, "seed": 42},
+  "promotion": "Adopt complementary selection for routine static-three recommendations only if the selected scale beats ranked on training OOF and Astra validation, the primary Astra test gain has paired 95% lower bound above zero, and supplementary mean gain is nonnegative. Domestic and activation-family comparisons are descriptive.",
+  "record": "Lock all candidate selections, model submission hashes, input hashes and the selected scale before reading evaluation outcomes. These historical panels have been examined by earlier project work; this is a retrospective decision-policy comparison. No new API samples or experimental yields are collected. The official yield-based score is reported under its original definition."
+}

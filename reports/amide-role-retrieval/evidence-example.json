@@ -1,0 +1,153 @@
+{
+  "p1315747d9e32-x00ad0b85b41d": {
+    "status": "role_analogue",
+    "query": {
+      "activation_family": "phosphorus",
+      "activators": [
+        "O=P(Cl)(c1ccccc1)c1ccccc1"
+      ],
+      "transfer_motifs": [
+        "electrophilic halide"
+      ],
+      "free_additives": {},
+      "bases": {
+        "CN1C(C)(C)CCCC1(C)C": "hindered tertiary amine"
+      },
+      "solvents": {
+        "C1CCOC1": "ether"
+      },
+      "unassigned": []
+    },
+    "profile_weight_from_precedents": 0.48311491935483875,
+    "precedent_count": 3,
+    "precedents": [
+      {
+        "case_id": "p0485-c002",
+        "pair_id": "p0485",
+        "condition_id": "c002",
+        "amine_smiles": "NC1CCc2ccccc21",
+        "acid_smiles": "O=C(O)c1ccccc1Cc1ccccc1",
+        "source_indices": "36000",
+        "yield_pct": 1.3376206,
+        "condition_smiles": "C1=CC=C(C=C1)P(=O)(C2=CC=CC=C2)Cl.CCN(C(C)C)C(C)C.CN(C)C=O",
+        "recipe": {
+          "activation_family": "phosphorus",
+          "activators": [
+            "O=P(Cl)(c1ccccc1)c1ccccc1"
+          ],
+          "transfer_motifs": [
+            "electrophilic halide"
+          ],
+          "free_additives": {},
+          "bases": {
+            "CCN(C(C)C)C(C)C": "hindered tertiary amine"
+          },
+          "solvents": {
+            "CN(C)C=O": "polar amide"
+          },
+          "unassigned": []
+        },
+        "shared_transfer_motifs": [
+          "electrophilic halide"
+        ],
+        "same_activation_family": true,
+        "base_match": 0.5,
+        "solvent_match": 0.0,
+        "recipe_similarity": 0.75,
+        "site_absolute_differences": {
+          "amine_nucleophilicity": 1,
+          "amine_steric_shielding": 10,
+          "acid_acyl_electrophilicity": 5,
+          "acid_steric_shielding": 9
+        },
+        "substrate_similarity": 0.6441532258064516,
+        "joint_similarity": 0.48311491935483875
+      },
+      {
+        "case_id": "p0313-c002",
+        "pair_id": "p0313",
+        "condition_id": "c002",
+        "amine_smiles": "C[C@H](N)c1cccc2ccccc12",
+        "acid_smiles": "COc1ncc(Br)cc1C(=O)O",
+        "source_indices": "14730",
+        "yield_pct": 14.16555,
+        "condition_smiles": "C1=CC=C(C=C1)P(=O)(C2=CC=CC=C2)Cl.CCN(C(C)C)C(C)C.CN(C)C=O",
+        "recipe": {
+          "activation_family": "phosphorus",
+          "activators": [
+            "O=P(Cl)(c1ccccc1)c1ccccc1"
+          ],
+          "transfer_motifs": [
+            "electrophilic halide"
+          ],
+          "free_additives": {},
+          "bases": {
+            "CCN(C(C)C)C(C)C": "hindered tertiary amine"
+          },
+          "solvents": {
+            "CN(C)C=O": "polar amide"
+          },
+          "unassigned": []
+        },
+        "shared_transfer_motifs": [
+          "electrophilic halide"
+        ],
+        "same_activation_family": true,
+        "base_match": 0.5,
+        "solvent_match": 0.0,
+        "recipe_similarity": 0.75,
+        "site_absolute_differences": {
+          "amine_nucleophilicity": 1,
+          "amine_steric_shielding": 25,
+          "acid_acyl_electrophilicity": 29,
+          "acid_steric_shielding": 12
+        },
+        "substrate_similarity": 0.6075361136999068,
+        "joint_similarity": 0.45565208527493006
+      },
+      {
+        "case_id": "p0200-c002",
+        "pair_id": "p0200",
+        "condition_id": "c002",
+        "amine_smiles": "COc1ccc(CN)cc1",
+        "acid_smiles": "COc1cc(C(=O)O)cc(OC)c1OC",
+        "source_indices": "7146",
+        "yield_pct": 23.82669,
+        "condition_smiles": "C1=CC=C(C=C1)P(=O)(C2=CC=CC=C2)Cl.CCN(C(C)C)C(C)C.CN(C)C=O",
+        "recipe": {
+          "activation_family": "phosphorus",
+          "activators": [
+            "O=P(Cl)(c1ccccc1)c1ccccc1"
+          ],
+          "transfer_motifs": [
+            "electrophilic halide"
+          ],
+          "free_additives": {},
+          "bases": {
+            "CCN(C(C)C)C(C)C": "hindered tertiary amine"
+          },
+          "solvents": {
+            "CN(C)C=O": "polar amide"
+          },
+          "unassigned": []
+        },
+        "shared_transfer_motifs": [
+          "electrophilic halide"
+        ],
+        "same_activation_family": true,
+        "base_match": 0.5,
+        "solvent_match": 0.0,
+        "recipe_similarity": 0.75,
+        "site_absolute_differences": {
+          "amine_nucleophilicity": 6,
+          "amine_steric_shielding": 15,
+          "acid_acyl_electrophilicity": 8,
+          "acid_steric_shielding": 34
+        },
+        "substrate_similarity": 0.607169540229885,
+        "joint_similarity": 0.45537715517241373
+      }
+    ],
+    "same_condition_source_indices": {}
+  }
+}

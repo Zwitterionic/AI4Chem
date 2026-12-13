@@ -1,0 +1,39 @@
+{
+  "p34d77c7e": {
+    "acid_smiles": "CC(C)(C)OC(=O)C[C@@H](C(=O)O)NC(=O)OCC1C2=CC=CC=C2C3=CC=CC=C13",
+    "amine_smiles": "Nc1cc(C(F)(F)F)cc(C(F)(F)F)c1",
+    "candidates": {
+      "x3bf4cb2e": "TCFH and N-methylimidazole",
+      "x3d1bbc6f": "HATU and N-methylmorpholine in dichloromethane",
+      "x5eb85c83": "triphenylphosphine oxide, oxalyl chloride and N-methylmorpholine in 1,2-dichloroethane",
+      "x7e8a486b": "EDC hydrochloride and HOBt"
+    },
+    "common_conditions": "Compare the amount of isolated target amide after chromatography, independently of enantiomer ratio. Each candidate lists its coupling system."
+  },
+  "p661b68aa": {
+    "acid_smiles": "O=C(O)CCCCCBr",
+    "amine_smiles": "Cc1ncsc1-c1ccc([C@H](C)NC(=O)[C@@H]2C[C@@H](O)CN2C(=O)[C@@H]([NH3+])C(C)(C)C)cc1.[Cl-]",
+    "candidates": {
+      "x031a8e2b": "ultrasound, acid 1.5 eq, amine 2.0 M, room temperature rising to 40 C, 60 min",
+      "x7673629a": "stirring, acid 1.5 eq, amine 1.6 M, room temperature, 30 min",
+      "x9e1ece8d": "ultrasound, acid 2.0 eq, amine 1.6 M, room temperature rising to 40 C, 60 min",
+      "xc60df6d7": "ultrasound, acid 1.5 eq, amine 1.6 M, room temperature rising to 40 C, 60 min",
+      "xce17a34a": "stirring, acid 1.5 eq, amine 1.6 M, room temperature rising to 40 C, 60 min",
+      "xe276122f": "ultrasound, acid 1.5 eq, amine 2.0 M, room temperature rising to 40 C, 120 min"
+    },
+    "common_conditions": "Solvent: Cyrene. HATU 2.0 equivalents, DIPEA 3.0 equivalents. Cold water quench and extractive workup."
+  },
+  "p7a0997d9": {
+    "acid_smiles": "O=C(O)CCCCCBr",
+    "amine_smiles": "C1CC(=O)NC(=O)C1N2CC3=C(C2=O)C=CC=C3N",
+    "candidates": {
+      "x4eb827c3": "acid 2.0 eq, amine 2.0 M, room temperature rising to 50 C, 150 min",
+      "x5e178642": "acid 2.0 eq, amine 2.0 M, room temperature rising to 50 C, 120 min",
+      "xae8e7651": "acid 1.5 eq, amine 0.5 M, room temperature rising to 40 C, 60 min",
+      "xba39666d": "acid 2.0 eq, amine 2.0 M, room temperature rising to 40 C, 60 min",
+      "xc70b699a": "acid 2.0 eq, amine 0.5 M, room temperature rising to 40 C, 60 min",
+      "xce830aad": "acid 2.0 eq, amine 2.0 M, room temperature maintained, 150 min"
+    },
+    "common_conditions": "Solvent: Cyrene. EDCI 1.5 equivalents, HOBt 1.5 equivalents, DMAP 5 mol%. Ultrasound. Acid quench, filtration, water and ether wash."
+  }
+}

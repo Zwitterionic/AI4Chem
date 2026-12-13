@@ -1,0 +1,17 @@
+pair_id,condition_id,doi,table,entry,isolated_yield_pct
+p7a0997d9,xae8e7651,10.3762/bjoc.22.118,2,1,35
+p7a0997d9,xc70b699a,10.3762/bjoc.22.118,2,2,37
+p7a0997d9,xba39666d,10.3762/bjoc.22.118,2,3,47
+p7a0997d9,x5e178642,10.3762/bjoc.22.118,2,4,63
+p7a0997d9,x4eb827c3,10.3762/bjoc.22.118,2,5,66
+p7a0997d9,xce830aad,10.3762/bjoc.22.118,2,6,50
+p661b68aa,xc60df6d7,10.3762/bjoc.22.118,4,1,39
+p661b68aa,x9e1ece8d,10.3762/bjoc.22.118,4,2,35
+p661b68aa,x031a8e2b,10.3762/bjoc.22.118,4,3,37
+p661b68aa,xe276122f,10.3762/bjoc.22.118,4,4,38
+p661b68aa,xce17a34a,10.3762/bjoc.22.118,4,5,59
+p661b68aa,x7673629a,10.3762/bjoc.22.118,4,6,78
+p34d77c7e,x7e8a486b,10.1021/acsomega.6c13244,"1, substrate 1a",B,47
+p34d77c7e,x3d1bbc6f,10.1021/acsomega.6c13244,"1, substrate 1a",C,67
+p34d77c7e,x3bf4cb2e,10.1021/acsomega.6c13244,"1, substrate 1a",E,80
+p34d77c7e,x5eb85c83,10.1021/acsomega.6c13244,"1, substrate 1a",F,65

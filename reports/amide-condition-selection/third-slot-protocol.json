@@ -1,0 +1,8 @@
+{
+  "parent": "amide-static-three-v1",
+  "timing": "The predeclared scenario challenger returned mean best 75.63% against ranked 75.89% on the training OOF panels. This second hypothesis was added after that observation and before any new validation, test or supplementary policy outcomes were computed. Stop after these two challengers.",
+  "method": "paired_third",
+  "fixed": {"max_forecast_gap_pp": 10, "max_neighbors": 24, "min_complete_pairs": 8, "forecast_gap_penalty": 0.25},
+  "rule": "Keep the first two ranked formulations. Compare each alternative no more than 10 forecast pp below the third to the original third. Within historical pairs sharing neither substrate, require measurements of both anchors, the original third and the alternative together. Take up to 24 complete pairs most similar in mean amine and acid Morgan Tanimoto (ties by substrate identities), requiring at least 8. Compute the paired observed gain in best-of-three by making just that replacement. Subtract one quarter of the forecast deficit, choose the highest strictly positive result, and resolve ties in original forecast order. Otherwise keep the third. The original minimum individual formulation support of 8 also applies to the panel.",
+  "verification": "Fix the numeric rule before scoring it on any training, validation or test panel. Evaluate it on the same locked model forecasts and cohorts as the first challenger, with no model-specific fitting. Show the same deltas and 95% intervals for estimation. A routine change for this second hypothesis requires positive mean gain on training OOF and Astra validation, nonnegative supplementary gain, and a test lower bound above zero using a two-sided 97.5% interval to account for two challengers."
+}

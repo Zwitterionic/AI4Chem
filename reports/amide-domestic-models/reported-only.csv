@@ -1,0 +1,16 @@
+split,model,method,reported_score,reported_mae_pp,reported_top3_regret_pp,evidence
+validation,DeepSeek-V4-Pro-0813,direct,26.6026,40.0034,12.5913,high configuration in participant report
+validation,DeepSeek-V4-Pro-0813,retrieval,45.2171,22.2716,14.63,high configuration in participant report
+validation,DeepSeek-V4-Pro-0813,calibrated,45.8114,21.7998,14.63,high configuration in participant report
+validation,GLM-5.3-Flash,direct,17.3876,33.8247,22.0384,no per-case submission for this model
+validation,GLM-5.3-Flash,retrieval,43.2849,25.5265,13.443,no per-case submission for this model
+validation,GLM-5.3-Flash,calibrated,44.6712,24.4261,13.443,no per-case submission for this model
+validation,GLM-5.4,direct,10.4317,39.3461,23.2634,separate high-effort core results
+validation,GLM-5.4,retrieval,47.3646,23.7977,12.4019,separate high-effort core results
+validation,GLM-5.4,calibrated,48.3296,23.0317,12.4019,separate high-effort core results
+validation,Kimi-K3.1-Pro,direct,12.7981,46.8974,15.3938,"reported three runs, one run supplied"
+validation,Kimi-K3.1-Pro,retrieval,43.8824,24.5617,13.7813,"reported three runs, one run supplied"
+validation,Kimi-K3.1-Pro,calibrated,43.8315,23.6837,14.4147,"reported three runs, one run supplied"
+validation,Kimi-K3,direct,0.5407,47.1974,22.1092,"reported three runs, one run supplied"
+validation,Kimi-K3,retrieval,46.689,25.9877,11.2614,"reported three runs, one run supplied"
+validation,Kimi-K3,calibrated,48.3124,24.6991,11.2614,"reported three runs, one run supplied"

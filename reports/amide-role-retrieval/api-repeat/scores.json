@@ -1,0 +1,302 @@
+{
+  "predictions_sha256": "7cd601d42dfc04c686083e17b1fbb4c72c91ed024624e2c7699ff58a47031a5e",
+  "official": {
+    "validation": {
+      "direct": {
+        "score": 47.5234,
+        "substrate_pairs": 17,
+        "yield_prediction": {
+          "points": 23.327,
+          "max_points": 60,
+          "mae_pp": 29.110107,
+          "baseline_mae_pp": 23.813272
+        },
+        "condition_ranking": {
+          "points": 24.1963,
+          "max_points": 40,
+          "top3_regret_pp": 8.651327,
+          "baseline_top3_regret_pp": 10.948506
+        },
+        "coverage": {
+          "cases": 1278,
+          "valid": 1278,
+          "missing": 0,
+          "invalid": 0,
+          "percent": 100.0
+        }
+      },
+      "frozen": {
+        "score": 59.0825,
+        "substrate_pairs": 17,
+        "yield_prediction": {
+          "points": 36.9815,
+          "max_points": 60,
+          "mae_pp": 18.271526,
+          "baseline_mae_pp": 23.813272
+        },
+        "condition_ranking": {
+          "points": 22.101,
+          "max_points": 40,
+          "top3_regret_pp": 9.798382,
+          "baseline_top3_regret_pp": 10.948506
+        },
+        "coverage": {
+          "cases": 1278,
+          "valid": 1278,
+          "missing": 0,
+          "invalid": 0,
+          "percent": 100.0
+        }
+      },
+      "role": {
+        "score": 59.0825,
+        "substrate_pairs": 17,
+        "yield_prediction": {
+          "points": 36.9815,
+          "max_points": 60,
+          "mae_pp": 18.271526,
+          "baseline_mae_pp": 23.813272
+        },
+        "condition_ranking": {
+          "points": 22.101,
+          "max_points": 40,
+          "top3_regret_pp": 9.798382,
+          "baseline_top3_regret_pp": 10.948506
+        },
+        "coverage": {
+          "cases": 1278,
+          "valid": 1278,
+          "missing": 0,
+          "invalid": 0,
+          "percent": 100.0
+        }
+      },
+      "identical_role_vs_frozen": true
+    },
+    "test": {
+      "direct": {
+        "score": 51.274,
+        "substrate_pairs": 39,
+        "yield_prediction": {
+          "points": 29.6856,
+          "max_points": 60,
+          "mae_pp": 27.16465,
+          "baseline_mae_pp": 26.882891
+        },
+        "condition_ranking": {
+          "points": 21.5884,
+          "max_points": 40,
+          "top3_regret_pp": 15.545187,
+          "baseline_top3_regret_pp": 16.886304
+        },
+        "coverage": {
+          "cases": 3033,
+          "valid": 3033,
+          "missing": 0,
+          "invalid": 0,
+          "percent": 100.0
+        }
+      },
+      "frozen": {
+        "score": 64.5502,
+        "substrate_pairs": 39,
+        "yield_prediction": {
+          "points": 41.3784,
+          "max_points": 60,
+          "mae_pp": 16.686746,
+          "baseline_mae_pp": 26.882891
+        },
+        "condition_ranking": {
+          "points": 23.1718,
+          "max_points": 40,
+          "top3_regret_pp": 14.208324,
+          "baseline_top3_regret_pp": 16.886304
+        },
+        "coverage": {
+          "cases": 3033,
+          "valid": 3033,
+          "missing": 0,
+          "invalid": 0,
+          "percent": 100.0
+        }
+      },
+      "role": {
+        "score": 64.5502,
+        "substrate_pairs": 39,
+        "yield_prediction": {
+          "points": 41.3784,
+          "max_points": 60,
+          "mae_pp": 16.686746,
+          "baseline_mae_pp": 26.882891
+        },
+        "condition_ranking": {
+          "points": 23.1718,
+          "max_points": 40,
+          "top3_regret_pp": 14.208324,
+          "baseline_top3_regret_pp": 16.886304
+        },
+        "coverage": {
+          "cases": 3033,
+          "valid": 3033,
+          "missing": 0,
+          "invalid": 0,
+          "percent": 100.0
+        }
+      },
+      "identical_role_vs_frozen": true
+    }
+  },
+  "double_holdout": {
+    "pairs": 39,
+    "panels": 116,
+    "cases": 2816,
+    "methods": {
+      "frozen": {
+        "score": 66.24091157988275,
+        "yield_points": 36.64748972473484,
+        "ranking_points": 29.59342185514791,
+        "mae_pp": 21.07627120764045,
+        "top3_regret_pp": 14.371578380769233
+      },
+      "role": {
+        "score": 69.41303307722126,
+        "yield_points": 37.36598387005297,
+        "ranking_points": 32.04704920716828,
+        "mae_pp": 20.427810837028115,
+        "top3_regret_pp": 10.983096853418802
+      },
+      "ingredients": {
+        "score": 55.848786117092914,
+        "yield_points": 30.306473612022334,
+        "ranking_points": 25.542312505070583,
+        "mae_pp": 26.799209501991726,
+        "top3_regret_pp": 19.966196971367527
+      },
+      "median": {
+        "score": 50.0,
+        "yield_points": 30.0,
+        "ranking_points": 20.0,
+        "mae_pp": 27.075810213813682,
+        "top3_regret_pp": 27.62018058333333
+      }
+    },
+    "role_vs_frozen": {
+      "delta_score": 3.172121497338509,
+      "score_interval95": [
+        0.7143623362118964,
+        5.767541840584628
+      ],
+      "top3_gap_reduction_pp": 3.3884815273504283,
+      "top3_reduction_interval95": [
+        1.2104641271017362,
+        6.24828854269294
+      ],
+      "better_pairs": 28,
+      "worse_pairs": 2,
+      "tied_pairs": 9
+    },
+    "families": {
+      "amidinium": {
+        "panels": 39,
+        "candidates": 879,
+        "fold_training_median": 44.17875,
+        "frozen": {
+          "mae_pp": 23.099131585206926,
+          "top3_regret_pp": 14.24743390128205
+        },
+        "role": {
+          "mae_pp": 22.00131221736723,
+          "top3_regret_pp": 7.787804762820511
+        },
+        "ingredients": {
+          "mae_pp": 30.318322909266723,
+          "top3_regret_pp": 22.40715210897436
+        },
+        "median": {
+          "mae_pp": 28.79313980274308,
+          "top3_regret_pp": 34.033329685897435
+        }
+      },
+      "carbodiimide": {
+        "panels": 38,
+        "candidates": 1358,
+        "fold_training_median": 38.233785,
+        "frozen": {
+          "mae_pp": 15.78296837752443,
+          "top3_regret_pp": 14.62041893157895
+        },
+        "role": {
+          "mae_pp": 16.494872810795464,
+          "top3_regret_pp": 12.438455318421054
+        },
+        "ingredients": {
+          "mae_pp": 18.942515570997287,
+          "top3_regret_pp": 14.17926840526316
+        },
+        "median": {
+          "mae_pp": 24.58000289533614,
+          "top3_regret_pp": 26.241112571052632
+        }
+      },
+      "phosphorus": {
+        "panels": 39,
+        "candidates": 579,
+        "fold_training_median": 43.83717,
+        "frozen": {
+          "mae_pp": 24.03688908175546,
+          "top3_regret_pp": 14.407999846153848
+        },
+        "role": {
+          "mae_pp": 22.609256009602994,
+          "top3_regret_pp": 12.921379846153847
+        },
+        "ingredients": {
+          "mae_pp": 30.81794681781079,
+          "top3_regret_pp": 23.178783435897437
+        },
+        "median": {
+          "mae_pp": 27.792199584908897,
+          "top3_regret_pp": 21.990974943589745
+        }
+      }
+    }
+  },
+  "support": {
+    "amidinium": {
+      "no_eligible_precedent": 75,
+      "role_analogue": 804
+    },
+    "carbodiimide": {
+      "no_eligible_precedent": 124,
+      "role_analogue": 1234
+    },
+    "phosphorus": {
+      "no_eligible_precedent": 62,
+      "role_analogue": 517
+    },
+    "test": {
+      "known_recipe": 3033
+    },
+    "validation": {
+      "known_recipe": 1278
+    }
+  },
+  "api": {
+    "attempts_per_success": {
+      "1": 130
+    },
+    "endpoint": "https://api.openai.com/v1/responses",
+    "last_response_utc": "2026-12-07T08:34:50.444657+00:00",
+    "model": "gpt-6.2-astra",
+    "panel_batch_uses": 170,
+    "reasoning": "medium",
+    "response_archive_sha256": "f7d2daba064e9661c6d0aa2093a5245f3d0b4ac6dbd2975d9da84192f5eaf4ee",
+    "started_utc": "2026-12-07T08:29:36Z",
+    "token_usage": {
+      "input_tokens": 754719,
+      "output_tokens": 116937
+    },
+    "tools": [],
+    "unique_requests": 130
+  }
+}

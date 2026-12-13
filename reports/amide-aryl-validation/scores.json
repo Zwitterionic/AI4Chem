@@ -1,0 +1,2851 @@
+{
+  "choices_sha256": "ed9da16b0c2e523ca193dd8f7e4b89f802f946f46ab1e37c014f613803631d84",
+  "adopt": false,
+  "criteria": {
+    "fresh_gain_at_least_1pp": false,
+    "fresh_lower_bound_positive": false,
+    "fresh_at_least_gate_only": false,
+    "validation_nonnegative": false
+  },
+  "results": {
+    "fresh/astra": {
+      "all": {
+        "pairs": 53,
+        "amines": 12,
+        "acids": 17,
+        "covered_aryl_pairs": 27,
+        "methods": {
+          "ranked": {
+            "best_pct": 65.54294150943396,
+            "regret_pp": 10.676785094339621,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              53,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 65.51847258867924,
+            "regret_pp": 10.701254015094339,
+            "gain_pp": -0.02446892075471661,
+            "ci95_pp": [
+              -1.3511956799318356,
+              1.064072228970588
+            ],
+            "wins_ties_losses": [
+              9,
+              35,
+              9
+            ]
+          },
+          "gate_only": {
+            "best_pct": 65.45156037735849,
+            "regret_pp": 10.768166226415094,
+            "gain_pp": -0.09138113207547131,
+            "ci95_pp": [
+              -1.2511349264822134,
+              0.8830710652631573
+            ],
+            "wins_ties_losses": [
+              3,
+              45,
+              5
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 65.15730320754717,
+            "regret_pp": 11.062423396226416,
+            "gain_pp": -0.3856383018867923,
+            "ci95_pp": [
+              -1.5246538243243246,
+              0.22832307692307663
+            ],
+            "wins_ties_losses": [
+              2,
+              44,
+              7
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": -0.294257169811321,
+          "ci95_pp": [
+            -1.3532293150000003,
+            0.5450140125272321
+          ],
+          "wins_ties_losses": [
+            1,
+            47,
+            5
+          ]
+        }
+      },
+      "aryl": {
+        "pairs": 27,
+        "amines": 6,
+        "acids": 14,
+        "covered_aryl_pairs": 27,
+        "methods": {
+          "ranked": {
+            "best_pct": 59.022072962962966,
+            "regret_pp": 12.610752592592592,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              27,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 58.842695185185185,
+            "regret_pp": 12.790130370370369,
+            "gain_pp": -0.17937777777777703,
+            "ci95_pp": [
+              -2.6176971100543467,
+              1.682679868181816
+            ],
+            "wins_ties_losses": [
+              3,
+              19,
+              5
+            ]
+          },
+          "gate_only": {
+            "best_pct": 58.842695185185185,
+            "regret_pp": 12.790130370370369,
+            "gain_pp": -0.17937777777777703,
+            "ci95_pp": [
+              -2.6176971100543467,
+              1.682679868181816
+            ],
+            "wins_ties_losses": [
+              3,
+              19,
+              5
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 58.26507925925926,
+            "regret_pp": 13.367746296296296,
+            "gain_pp": -0.7569937037037034,
+            "ci95_pp": [
+              -2.8434063095238096,
+              0.44855939583333243
+            ],
+            "wins_ties_losses": [
+              2,
+              18,
+              7
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": -0.5776159259259264,
+          "ci95_pp": [
+            -2.2926858681184665,
+            1.1957895932112041
+          ],
+          "wins_ties_losses": [
+            1,
+            21,
+            5
+          ]
+        }
+      },
+      "control": {
+        "pairs": 26,
+        "amines": 6,
+        "acids": 14,
+        "covered_aryl_pairs": 0,
+        "methods": {
+          "ranked": {
+            "best_pct": 72.31461269230769,
+            "regret_pp": 8.668434230769233,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              26,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 72.45101066153846,
+            "regret_pp": 8.532036261538462,
+            "gain_pp": 0.13639796923076922,
+            "ci95_pp": [
+              -1.2771914395384572,
+              1.1515242122610412
+            ],
+            "wins_ties_losses": [
+              6,
+              16,
+              4
+            ]
+          },
+          "gate_only": {
+            "best_pct": 72.31461269230769,
+            "regret_pp": 8.668434230769233,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              26,
+              0
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 72.31461269230769,
+            "regret_pp": 8.668434230769233,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              26,
+              0
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins_ties_losses": [
+            0,
+            26,
+            0
+          ]
+        }
+      }
+    },
+    "train-oof/astra": {
+      "all": {
+        "pairs": 57,
+        "amines": 27,
+        "acids": 29,
+        "covered_aryl_pairs": 28,
+        "methods": {
+          "ranked": {
+            "best_pct": 75.8881001508772,
+            "regret_pp": 8.736396763157893,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              57,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 75.63141205263157,
+            "regret_pp": 8.99308486140351,
+            "gain_pp": -0.25668809824561445,
+            "ci95_pp": [
+              -2.906395757678572,
+              2.521156137230769
+            ],
+            "wins_ties_losses": [
+              8,
+              37,
+              12
+            ]
+          },
+          "gate_only": {
+            "best_pct": 75.83001716842107,
+            "regret_pp": 8.794479745614035,
+            "gain_pp": -0.058082982456140464,
+            "ci95_pp": [
+              -1.0754843508403367,
+              0.7601813952922073
+            ],
+            "wins_ties_losses": [
+              3,
+              51,
+              3
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 75.8393747122807,
+            "regret_pp": 8.785122201754385,
+            "gain_pp": -0.048725438596491324,
+            "ci95_pp": [
+              -1.1117477759827274,
+              0.7736619781161754
+            ],
+            "wins_ties_losses": [
+              5,
+              49,
+              3
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": 0.009357543859649141,
+          "ci95_pp": [
+            -0.14777837837837793,
+            0.16625293146853087
+          ],
+          "wins_ties_losses": [
+            2,
+            54,
+            1
+          ]
+        }
+      },
+      "aryl": {
+        "pairs": 28,
+        "amines": 14,
+        "acids": 22,
+        "covered_aryl_pairs": 28,
+        "methods": {
+          "ranked": {
+            "best_pct": 72.99375263214286,
+            "regret_pp": 9.111757157142856,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              28,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 72.87551227499999,
+            "regret_pp": 9.229997514285714,
+            "gain_pp": -0.11824035714285738,
+            "ci95_pp": [
+              -2.2954502424812033,
+              1.4315920459459428
+            ],
+            "wins_ties_losses": [
+              3,
+              22,
+              3
+            ]
+          },
+          "gate_only": {
+            "best_pct": 72.87551227499999,
+            "regret_pp": 9.229997514285714,
+            "gain_pp": -0.11824035714285738,
+            "ci95_pp": [
+              -2.2954502424812033,
+              1.4315920459459428
+            ],
+            "wins_ties_losses": [
+              3,
+              22,
+              3
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 72.89456156071428,
+            "regret_pp": 9.210948228571429,
+            "gain_pp": -0.09919107142857163,
+            "ci95_pp": [
+              -2.351472907738094,
+              1.4664712692307662
+            ],
+            "wins_ties_losses": [
+              5,
+              20,
+              3
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": 0.01904928571428575,
+          "ci95_pp": [
+            -0.316228285326086,
+            0.31534349458127914
+          ],
+          "wins_ties_losses": [
+            2,
+            25,
+            1
+          ]
+        }
+      },
+      "control": {
+        "pairs": 29,
+        "amines": 13,
+        "acids": 16,
+        "covered_aryl_pairs": 0,
+        "methods": {
+          "ranked": {
+            "best_pct": 78.68264258275862,
+            "regret_pp": 8.373979831034484,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              29,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 78.29228080344828,
+            "regret_pp": 8.764341610344829,
+            "gain_pp": -0.39036177931034544,
+            "ci95_pp": [
+              -5.579936533695651,
+              4.8401905142391275
+            ],
+            "wins_ties_losses": [
+              5,
+              15,
+              9
+            ]
+          },
+          "gate_only": {
+            "best_pct": 78.68264258275862,
+            "regret_pp": 8.373979831034484,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              29,
+              0
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 78.68264258275862,
+            "regret_pp": 8.373979831034484,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              29,
+              0
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins_ties_losses": [
+            0,
+            29,
+            0
+          ]
+        }
+      }
+    },
+    "validation/astra": {
+      "all": {
+        "pairs": 17,
+        "amines": 9,
+        "acids": 7,
+        "covered_aryl_pairs": 14,
+        "methods": {
+          "ranked": {
+            "best_pct": 62.66270192352942,
+            "regret_pp": 8.744514547058824,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              17,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 61.661388982352946,
+            "regret_pp": 9.745827488235292,
+            "gain_pp": -1.0013129411764705,
+            "ci95_pp": [
+              -3.125219714285713,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              13,
+              4
+            ]
+          },
+          "gate_only": {
+            "best_pct": 61.69357545294118,
+            "regret_pp": 9.713641017647058,
+            "gain_pp": -0.9691264705882352,
+            "ci95_pp": [
+              -3.11583,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              14,
+              3
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 61.68739192352941,
+            "regret_pp": 9.719824547058822,
+            "gain_pp": -0.9753099999999999,
+            "ci95_pp": [
+              -3.1289550769230767,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              14,
+              3
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": -0.006183529411764673,
+          "ci95_pp": [
+            -0.03822545454545434,
+            0.0
+          ],
+          "wins_ties_losses": [
+            0,
+            16,
+            1
+          ]
+        }
+      },
+      "aryl": {
+        "pairs": 14,
+        "amines": 8,
+        "acids": 6,
+        "covered_aryl_pairs": 14,
+        "methods": {
+          "ranked": {
+            "best_pct": 66.990165,
+            "regret_pp": 4.0754907142857135,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              14,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 65.81336857142857,
+            "regret_pp": 5.252287142857142,
+            "gain_pp": -1.1767964285714285,
+            "ci95_pp": [
+              -3.8936287499999995,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              11,
+              3
+            ]
+          },
+          "gate_only": {
+            "best_pct": 65.81336857142857,
+            "regret_pp": 5.252287142857142,
+            "gain_pp": -1.1767964285714285,
+            "ci95_pp": [
+              -3.8936287499999995,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              11,
+              3
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 65.80586000000001,
+            "regret_pp": 5.259795714285714,
+            "gain_pp": -1.184305,
+            "ci95_pp": [
+              -3.906274764945652,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              11,
+              3
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": -0.007508571428571388,
+          "ci95_pp": [
+            -0.045051428571428326,
+            0.0
+          ],
+          "wins_ties_losses": [
+            0,
+            13,
+            1
+          ]
+        }
+      },
+      "control": {
+        "pairs": 3,
+        "amines": 1,
+        "acids": 3,
+        "covered_aryl_pairs": 0,
+        "methods": {
+          "ranked": {
+            "best_pct": 42.46787423333333,
+            "regret_pp": 30.533292433333333,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              3,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 42.285484233333335,
+            "regret_pp": 30.71568243333333,
+            "gain_pp": -0.18238999999999925,
+            "ci95_pp": [
+              -0.5471699999999977,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              2,
+              1
+            ]
+          },
+          "gate_only": {
+            "best_pct": 42.46787423333333,
+            "regret_pp": 30.533292433333333,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              3,
+              0
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 42.46787423333333,
+            "regret_pp": 30.533292433333333,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              3,
+              0
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins_ties_losses": [
+            0,
+            3,
+            0
+          ]
+        }
+      }
+    },
+    "validation/glm-5.4": {
+      "all": {
+        "pairs": 17,
+        "amines": 9,
+        "acids": 7,
+        "covered_aryl_pairs": 14,
+        "methods": {
+          "ranked": {
+            "best_pct": 60.34628486470588,
+            "regret_pp": 11.060931605882352,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              17,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 63.80832764705882,
+            "regret_pp": 7.598888823529413,
+            "gain_pp": 3.462042782352939,
+            "ci95_pp": [
+              -2.8055385668449198,
+              16.366948676384613
+            ],
+            "wins_ties_losses": [
+              3,
+              11,
+              3
+            ]
+          },
+          "gate_only": {
+            "best_pct": 60.729736041176466,
+            "regret_pp": 10.677480429411766,
+            "gain_pp": 0.3834511764705871,
+            "ci95_pp": [
+              -2.8919385000000037,
+              5.998842857142855
+            ],
+            "wins_ties_losses": [
+              2,
+              13,
+              2
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 58.49178015882353,
+            "regret_pp": 12.915436311764708,
+            "gain_pp": -1.854504705882354,
+            "ci95_pp": [
+              -5.697866666666668,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              12,
+              5
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": -2.2379558823529413,
+          "ci95_pp": [
+            -7.8734812499999975,
+            0.0
+          ],
+          "wins_ties_losses": [
+            1,
+            12,
+            4
+          ]
+        }
+      },
+      "aryl": {
+        "pairs": 14,
+        "amines": 8,
+        "acids": 6,
+        "covered_aryl_pairs": 14,
+        "methods": {
+          "ranked": {
+            "best_pct": 63.82096357142858,
+            "regret_pp": 7.244692142857143,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              14,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 64.28658285714286,
+            "regret_pp": 6.779072857142858,
+            "gain_pp": 0.46561928571428435,
+            "ci95_pp": [
+              -3.4876675882352957,
+              7.554256249999995
+            ],
+            "wins_ties_losses": [
+              2,
+              10,
+              2
+            ]
+          },
+          "gate_only": {
+            "best_pct": 64.28658285714286,
+            "regret_pp": 6.779072857142858,
+            "gain_pp": 0.46561928571428435,
+            "ci95_pp": [
+              -3.4876675882352957,
+              7.554256249999995
+            ],
+            "wins_ties_losses": [
+              2,
+              10,
+              2
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 61.569065,
+            "regret_pp": 9.496590714285716,
+            "gain_pp": -2.251898571428573,
+            "ci95_pp": [
+              -6.461350722222226,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              9,
+              5
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": -2.7175178571428575,
+          "ci95_pp": [
+            -9.531739791666665,
+            0.0
+          ],
+          "wins_ties_losses": [
+            1,
+            9,
+            4
+          ]
+        }
+      },
+      "control": {
+        "pairs": 3,
+        "amines": 1,
+        "acids": 3,
+        "covered_aryl_pairs": 0,
+        "methods": {
+          "ranked": {
+            "best_pct": 44.13111756666667,
+            "regret_pp": 28.8700491,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              3,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 61.57647,
+            "regret_pp": 11.424696666666671,
+            "gain_pp": 17.44535243333333,
+            "ci95_pp": [
+              -1.7314200000000142,
+              54.0674773
+            ],
+            "wins_ties_losses": [
+              1,
+              1,
+              1
+            ]
+          },
+          "gate_only": {
+            "best_pct": 44.13111756666667,
+            "regret_pp": 28.8700491,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              3,
+              0
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 44.13111756666667,
+            "regret_pp": 28.8700491,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              3,
+              0
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins_ties_losses": [
+            0,
+            3,
+            0
+          ]
+        }
+      }
+    },
+    "validation/deepseek-flash": {
+      "all": {
+        "pairs": 17,
+        "amines": 9,
+        "acids": 7,
+        "covered_aryl_pairs": 14,
+        "methods": {
+          "ranked": {
+            "best_pct": 61.2422642764706,
+            "regret_pp": 10.164952194117646,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              17,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 63.39217941176471,
+            "regret_pp": 8.01503705882353,
+            "gain_pp": 2.149915135294116,
+            "ci95_pp": [
+              -4.5633546374269,
+              15.273394272591094
+            ],
+            "wins_ties_losses": [
+              3,
+              6,
+              8
+            ]
+          },
+          "gate_only": {
+            "best_pct": 60.535573688235296,
+            "regret_pp": 10.871642782352941,
+            "gain_pp": -0.7066905882352955,
+            "ci95_pp": [
+              -4.563305298245614,
+              5.308478947368417
+            ],
+            "wins_ties_losses": [
+              1,
+              9,
+              7
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 60.780784864705886,
+            "regret_pp": 10.626431605882354,
+            "gain_pp": -0.46147941176470675,
+            "ci95_pp": [
+              -4.245117222222221,
+              5.852114243478261
+            ],
+            "wins_ties_losses": [
+              1,
+              10,
+              6
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": 0.24521117647058877,
+          "ci95_pp": [
+            -0.4521540000000016,
+            1.928808000000005
+          ],
+          "wins_ties_losses": [
+            1,
+            15,
+            1
+          ]
+        }
+      },
+      "aryl": {
+        "pairs": 14,
+        "amines": 8,
+        "acids": 6,
+        "covered_aryl_pairs": 14,
+        "methods": {
+          "ranked": {
+            "best_pct": 65.00353214285715,
+            "regret_pp": 6.062123571428571,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              14,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 64.14540785714286,
+            "regret_pp": 6.920247857142859,
+            "gain_pp": -0.8581242857142876,
+            "ci95_pp": [
+              -5.279980002525252,
+              6.722919999999995
+            ],
+            "wins_ties_losses": [
+              1,
+              6,
+              7
+            ]
+          },
+          "gate_only": {
+            "best_pct": 64.14540785714286,
+            "regret_pp": 6.920247857142859,
+            "gain_pp": -0.8581242857142876,
+            "ci95_pp": [
+              -5.279980002525252,
+              6.722919999999995
+            ],
+            "wins_ties_losses": [
+              1,
+              6,
+              7
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 64.44316428571429,
+            "regret_pp": 6.622491428571429,
+            "gain_pp": -0.5603678571428583,
+            "ci95_pp": [
+              -4.975569999999998,
+              7.23602640624999
+            ],
+            "wins_ties_losses": [
+              1,
+              7,
+              6
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": 0.2977564285714292,
+          "ci95_pp": [
+            -0.565192500000002,
+            2.3219059090909147
+          ],
+          "wins_ties_losses": [
+            1,
+            12,
+            1
+          ]
+        }
+      },
+      "control": {
+        "pairs": 3,
+        "amines": 1,
+        "acids": 3,
+        "covered_aryl_pairs": 0,
+        "methods": {
+          "ranked": {
+            "best_pct": 43.689680900000006,
+            "regret_pp": 29.311485766666664,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              3,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 59.877113333333334,
+            "regret_pp": 13.124053333333336,
+            "gain_pp": 16.18743243333333,
+            "ci95_pp": [
+              -6.829490000000007,
+              54.0674773
+            ],
+            "wins_ties_losses": [
+              2,
+              0,
+              1
+            ]
+          },
+          "gate_only": {
+            "best_pct": 43.689680900000006,
+            "regret_pp": 29.311485766666664,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              3,
+              0
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 43.689680900000006,
+            "regret_pp": 29.311485766666664,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              3,
+              0
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins_ties_losses": [
+            0,
+            3,
+            0
+          ]
+        }
+      }
+    },
+    "validation/doubao-seed-2.1-pro": {
+      "all": {
+        "pairs": 17,
+        "amines": 9,
+        "acids": 7,
+        "covered_aryl_pairs": 14,
+        "methods": {
+          "ranked": {
+            "best_pct": 62.66271957058824,
+            "regret_pp": 8.7444969,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              17,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 61.514435452941186,
+            "regret_pp": 9.89278101764706,
+            "gain_pp": -1.14828411764706,
+            "ci95_pp": [
+              -5.791333333333336,
+              1.8402999999999992
+            ],
+            "wins_ties_losses": [
+              1,
+              13,
+              3
+            ]
+          },
+          "gate_only": {
+            "best_pct": 61.514435452941186,
+            "regret_pp": 9.89278101764706,
+            "gain_pp": -1.14828411764706,
+            "ci95_pp": [
+              -5.791333333333336,
+              1.8402999999999992
+            ],
+            "wins_ties_losses": [
+              1,
+              13,
+              3
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 61.0814236882353,
+            "regret_pp": 10.325792782352941,
+            "gain_pp": -1.581295882352942,
+            "ci95_pp": [
+              -5.941464771428574,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              14,
+              3
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": -0.43301176470588215,
+          "ci95_pp": [
+            -2.103199999999999,
+            0.0
+          ],
+          "wins_ties_losses": [
+            0,
+            16,
+            1
+          ]
+        }
+      },
+      "aryl": {
+        "pairs": 14,
+        "amines": 8,
+        "acids": 6,
+        "covered_aryl_pairs": 14,
+        "methods": {
+          "ranked": {
+            "best_pct": 66.30411571428571,
+            "regret_pp": 4.761539999999999,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              14,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 64.90977071428571,
+            "regret_pp": 6.1558850000000005,
+            "gain_pp": -1.3943450000000013,
+            "ci95_pp": [
+              -6.962388181818186,
+              1.9323827276785674
+            ],
+            "wins_ties_losses": [
+              1,
+              10,
+              3
+            ]
+          },
+          "gate_only": {
+            "best_pct": 64.90977071428571,
+            "regret_pp": 6.1558850000000005,
+            "gain_pp": -1.3943450000000013,
+            "ci95_pp": [
+              -6.962388181818186,
+              1.9323827276785674
+            ],
+            "wins_ties_losses": [
+              1,
+              10,
+              3
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 64.38397071428571,
+            "regret_pp": 6.681685000000001,
+            "gain_pp": -1.920145000000001,
+            "ci95_pp": [
+              -6.989791428571431,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              11,
+              3
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": -0.5257999999999997,
+          "ci95_pp": [
+            -2.453733333333332,
+            0.0
+          ],
+          "wins_ties_losses": [
+            0,
+            13,
+            1
+          ]
+        }
+      },
+      "control": {
+        "pairs": 3,
+        "amines": 1,
+        "acids": 3,
+        "covered_aryl_pairs": 0,
+        "methods": {
+          "ranked": {
+            "best_pct": 45.66953756666667,
+            "regret_pp": 27.331629099999997,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              3,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 45.66953756666667,
+            "regret_pp": 27.331629099999997,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              3,
+              0
+            ]
+          },
+          "gate_only": {
+            "best_pct": 45.66953756666667,
+            "regret_pp": 27.331629099999997,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              3,
+              0
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 45.66953756666667,
+            "regret_pp": 27.331629099999997,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              3,
+              0
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins_ties_losses": [
+            0,
+            3,
+            0
+          ]
+        }
+      }
+    },
+    "test/astra": {
+      "all": {
+        "pairs": 39,
+        "amines": 13,
+        "acids": 13,
+        "covered_aryl_pairs": 21,
+        "methods": {
+          "ranked": {
+            "best_pct": 50.33753184871795,
+            "regret_pp": 14.597310947435899,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              39,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 52.702975951282056,
+            "regret_pp": 12.231866844871796,
+            "gain_pp": 2.365444102564102,
+            "ci95_pp": [
+              -0.8984301500000005,
+              7.880859056451603
+            ],
+            "wins_ties_losses": [
+              10,
+              25,
+              4
+            ]
+          },
+          "gate_only": {
+            "best_pct": 52.254506976923075,
+            "regret_pp": 12.680335819230772,
+            "gain_pp": 1.9169751282051284,
+            "ci95_pp": [
+              -0.46944964622093016,
+              7.2436615932108
+            ],
+            "wins_ties_losses": [
+              6,
+              32,
+              1
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 51.10164159230769,
+            "regret_pp": 13.833201203846155,
+            "gain_pp": 0.7641097435897443,
+            "ci95_pp": [
+              -0.4494268152173901,
+              2.7950670518867935
+            ],
+            "wins_ties_losses": [
+              6,
+              32,
+              1
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": -1.1528653846153842,
+          "ci95_pp": [
+            -6.0903191277056274,
+            1.2633835037481254
+          ],
+          "wins_ties_losses": [
+            4,
+            31,
+            4
+          ]
+        }
+      },
+      "aryl": {
+        "pairs": 21,
+        "amines": 6,
+        "acids": 9,
+        "covered_aryl_pairs": 21,
+        "methods": {
+          "ranked": {
+            "best_pct": 48.69362523809524,
+            "regret_pp": 15.638678571428573,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              21,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 52.2537219047619,
+            "regret_pp": 12.078581904761908,
+            "gain_pp": 3.5600966666666674,
+            "ci95_pp": [
+              -1.10454,
+              12.623444240000003
+            ],
+            "wins_ties_losses": [
+              6,
+              14,
+              1
+            ]
+          },
+          "gate_only": {
+            "best_pct": 52.2537219047619,
+            "regret_pp": 12.078581904761908,
+            "gain_pp": 3.5600966666666674,
+            "ci95_pp": [
+              -1.10454,
+              12.623444240000003
+            ],
+            "wins_ties_losses": [
+              6,
+              14,
+              1
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 50.1126861904762,
+            "regret_pp": 14.219617619047622,
+            "gain_pp": 1.4190609523809536,
+            "ci95_pp": [
+              -0.7140379365079352,
+              4.269346418269234
+            ],
+            "wins_ties_losses": [
+              6,
+              14,
+              1
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": -2.1410357142857133,
+          "ci95_pp": [
+            -11.166545500000002,
+            2.4086393125000045
+          ],
+          "wins_ties_losses": [
+            4,
+            13,
+            4
+          ]
+        }
+      },
+      "control": {
+        "pairs": 18,
+        "amines": 7,
+        "acids": 11,
+        "covered_aryl_pairs": 0,
+        "methods": {
+          "ranked": {
+            "best_pct": 52.25542289444444,
+            "regret_pp": 13.382382052777778,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              18,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 53.22710567222222,
+            "regret_pp": 12.410699275000002,
+            "gain_pp": 0.9716827777777771,
+            "ci95_pp": [
+              -1.7502255411764707,
+              7.895684999999997
+            ],
+            "wins_ties_losses": [
+              4,
+              11,
+              3
+            ]
+          },
+          "gate_only": {
+            "best_pct": 52.25542289444444,
+            "regret_pp": 13.382382052777778,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              18,
+              0
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 52.25542289444444,
+            "regret_pp": 13.382382052777778,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              18,
+              0
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins_ties_losses": [
+            0,
+            18,
+            0
+          ]
+        }
+      },
+      "aryl_without_discovery": {
+        "pairs": 18,
+        "amines": 5,
+        "acids": 9,
+        "covered_aryl_pairs": 18,
+        "methods": {
+          "ranked": {
+            "best_pct": 54.400845,
+            "regret_pp": 12.350026111111113,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              18,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 55.365405555555554,
+            "regret_pp": 11.385465555555557,
+            "gain_pp": 0.9645605555555556,
+            "ci95_pp": [
+              -2.2304717647058827,
+              4.35025
+            ],
+            "wins_ties_losses": [
+              4,
+              13,
+              1
+            ]
+          },
+          "gate_only": {
+            "best_pct": 55.365405555555554,
+            "regret_pp": 11.385465555555557,
+            "gain_pp": 0.9645605555555556,
+            "ci95_pp": [
+              -2.2304717647058827,
+              4.35025
+            ],
+            "wins_ties_losses": [
+              4,
+              13,
+              1
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 55.83613833333333,
+            "regret_pp": 10.914732777777779,
+            "gain_pp": 1.4352933333333349,
+            "ci95_pp": [
+              -0.8400693316666648,
+              4.708536603703687
+            ],
+            "wins_ties_losses": [
+              5,
+              12,
+              1
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": 0.4707327777777791,
+          "ci95_pp": [
+            -2.0232778265720057,
+            3.5284457142857137
+          ],
+          "wins_ties_losses": [
+            4,
+            12,
+            2
+          ]
+        }
+      }
+    },
+    "test/glm-5.4": {
+      "all": {
+        "pairs": 39,
+        "amines": 13,
+        "acids": 13,
+        "covered_aryl_pairs": 21,
+        "methods": {
+          "ranked": {
+            "best_pct": 50.59151543846154,
+            "regret_pp": 14.34332735769231,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              39,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 51.08934851538462,
+            "regret_pp": 13.84549428076923,
+            "gain_pp": 0.49783307692307704,
+            "ci95_pp": [
+              -1.8007630945505846,
+              3.202275464523279
+            ],
+            "wins_ties_losses": [
+              7,
+              27,
+              5
+            ]
+          },
+          "gate_only": {
+            "best_pct": 51.48718031025641,
+            "regret_pp": 13.447662485897435,
+            "gain_pp": 0.8956648717948719,
+            "ci95_pp": [
+              -0.02753543579545453,
+              3.27347334152334
+            ],
+            "wins_ties_losses": [
+              4,
+              34,
+              1
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 50.938239541025645,
+            "regret_pp": 13.996603255128207,
+            "gain_pp": 0.3467241025641029,
+            "ci95_pp": [
+              -0.11007499999999999,
+              1.999169226666663
+            ],
+            "wins_ties_losses": [
+              3,
+              35,
+              1
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": -0.5489407692307691,
+          "ci95_pp": [
+            -2.3295363227040826,
+            0.10066560000000095
+          ],
+          "wins_ties_losses": [
+            1,
+            36,
+            2
+          ]
+        }
+      },
+      "aryl": {
+        "pairs": 21,
+        "amines": 6,
+        "acids": 9,
+        "covered_aryl_pairs": 21,
+        "methods": {
+          "ranked": {
+            "best_pct": 49.04381761904762,
+            "regret_pp": 15.288486190476192,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              21,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 50.707195238095245,
+            "regret_pp": 13.625108571428573,
+            "gain_pp": 1.6633776190476193,
+            "ci95_pp": [
+              -0.019194760869565116,
+              5.387006863636366
+            ],
+            "wins_ties_losses": [
+              4,
+              16,
+              1
+            ]
+          },
+          "gate_only": {
+            "best_pct": 50.707195238095245,
+            "regret_pp": 13.625108571428573,
+            "gain_pp": 1.6633776190476193,
+            "ci95_pp": [
+              -0.019194760869565116,
+              5.387006863636366
+            ],
+            "wins_ties_losses": [
+              4,
+              16,
+              1
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 49.68773380952381,
+            "regret_pp": 14.644570000000002,
+            "gain_pp": 0.6439161904761911,
+            "ci95_pp": [
+              -0.24935599999999916,
+              4.054924605263159
+            ],
+            "wins_ties_losses": [
+              3,
+              17,
+              1
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": -1.0194614285714283,
+          "ci95_pp": [
+            -3.556398461538463,
+            0.17158909090909252
+          ],
+          "wins_ties_losses": [
+            1,
+            18,
+            2
+          ]
+        }
+      },
+      "control": {
+        "pairs": 18,
+        "amines": 7,
+        "acids": 11,
+        "covered_aryl_pairs": 0,
+        "methods": {
+          "ranked": {
+            "best_pct": 52.39716289444445,
+            "regret_pp": 13.240642052777778,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              18,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 51.53519400555555,
+            "regret_pp": 14.102610941666667,
+            "gain_pp": -0.8619688888888888,
+            "ci95_pp": [
+              -3.65869557142857,
+              1.1186999999999998
+            ],
+            "wins_ties_losses": [
+              3,
+              11,
+              4
+            ]
+          },
+          "gate_only": {
+            "best_pct": 52.39716289444445,
+            "regret_pp": 13.240642052777778,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              18,
+              0
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 52.39716289444445,
+            "regret_pp": 13.240642052777778,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              18,
+              0
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins_ties_losses": [
+            0,
+            18,
+            0
+          ]
+        }
+      },
+      "aryl_without_discovery": {
+        "pairs": 18,
+        "amines": 5,
+        "acids": 9,
+        "covered_aryl_pairs": 18,
+        "methods": {
+          "ranked": {
+            "best_pct": 55.00814555555556,
+            "regret_pp": 11.742725555555557,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              18,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 55.92495777777778,
+            "regret_pp": 10.825913333333334,
+            "gain_pp": 0.9168122222222226,
+            "ci95_pp": [
+              0.0,
+              3.6986544000000015
+            ],
+            "wins_ties_losses": [
+              2,
+              16,
+              0
+            ]
+          },
+          "gate_only": {
+            "best_pct": 55.92495777777778,
+            "regret_pp": 10.825913333333334,
+            "gain_pp": 0.9168122222222226,
+            "ci95_pp": [
+              0.0,
+              3.6986544000000015
+            ],
+            "wins_ties_losses": [
+              2,
+              16,
+              0
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 55.13869444444444,
+            "regret_pp": 11.612176666666667,
+            "gain_pp": 0.1305488888888896,
+            "ci95_pp": [
+              0.0,
+              0.37434769230769516
+            ],
+            "wins_ties_losses": [
+              2,
+              16,
+              0
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": -0.786263333333333,
+          "ci95_pp": [
+            -3.556398461538463,
+            0.20646083783783567
+          ],
+          "wins_ties_losses": [
+            1,
+            16,
+            1
+          ]
+        }
+      }
+    },
+    "test/deepseek-flash": {
+      "all": {
+        "pairs": 39,
+        "amines": 13,
+        "acids": 13,
+        "covered_aryl_pairs": 21,
+        "methods": {
+          "ranked": {
+            "best_pct": 51.22591851538461,
+            "regret_pp": 13.70892428076923,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              39,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 51.24974133589744,
+            "regret_pp": 13.68510146025641,
+            "gain_pp": 0.023822820512820683,
+            "ci95_pp": [
+              -0.9159178666666665,
+              1.073684336697723
+            ],
+            "wins_ties_losses": [
+              3,
+              33,
+              3
+            ]
+          },
+          "gate_only": {
+            "best_pct": 51.35801748974359,
+            "regret_pp": 13.576825306410257,
+            "gain_pp": 0.13209897435897444,
+            "ci95_pp": [
+              -0.03690148148148134,
+              0.68376
+            ],
+            "wins_ties_losses": [
+              2,
+              36,
+              1
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 51.41692518205129,
+            "regret_pp": 13.517917614102563,
+            "gain_pp": 0.1910066666666666,
+            "ci95_pp": [
+              -0.03578947368421051,
+              0.8979414550597101
+            ],
+            "wins_ties_losses": [
+              3,
+              35,
+              1
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": 0.05890769230769216,
+          "ci95_pp": [
+            0.0,
+            0.22841162790697597
+          ],
+          "wins_ties_losses": [
+            2,
+            37,
+            0
+          ]
+        }
+      },
+      "aryl": {
+        "pairs": 21,
+        "amines": 6,
+        "acids": 9,
+        "covered_aryl_pairs": 21,
+        "methods": {
+          "ranked": {
+            "best_pct": 49.60201095238095,
+            "regret_pp": 14.730292857142858,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              21,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 49.84733761904762,
+            "regret_pp": 14.484966190476191,
+            "gain_pp": 0.24532666666666683,
+            "ci95_pp": [
+              -0.07846153846153843,
+              1.527338000000001
+            ],
+            "wins_ties_losses": [
+              2,
+              18,
+              1
+            ]
+          },
+          "gate_only": {
+            "best_pct": 49.84733761904762,
+            "regret_pp": 14.484966190476191,
+            "gain_pp": 0.24532666666666683,
+            "ci95_pp": [
+              -0.07846153846153843,
+              1.527338000000001
+            ],
+            "wins_ties_losses": [
+              2,
+              18,
+              1
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 49.95673761904762,
+            "regret_pp": 14.37556619047619,
+            "gain_pp": 0.3547266666666666,
+            "ci95_pp": [
+              -0.07157894736842102,
+              1.9566564000000097
+            ],
+            "wins_ties_losses": [
+              3,
+              17,
+              1
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": 0.10939999999999973,
+          "ci95_pp": [
+            0.0,
+            0.44029999999999997
+          ],
+          "wins_ties_losses": [
+            2,
+            19,
+            0
+          ]
+        }
+      },
+      "control": {
+        "pairs": 18,
+        "amines": 7,
+        "acids": 11,
+        "covered_aryl_pairs": 0,
+        "methods": {
+          "ranked": {
+            "best_pct": 53.12047733888889,
+            "regret_pp": 12.517327608333336,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              18,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 52.88587900555555,
+            "regret_pp": 12.751925941666668,
+            "gain_pp": -0.23459833333333316,
+            "ci95_pp": [
+              -1.7025025,
+              1.696890000000001
+            ],
+            "wins_ties_losses": [
+              1,
+              15,
+              2
+            ]
+          },
+          "gate_only": {
+            "best_pct": 53.12047733888889,
+            "regret_pp": 12.517327608333336,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              18,
+              0
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 53.12047733888889,
+            "regret_pp": 12.517327608333336,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              18,
+              0
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins_ties_losses": [
+            0,
+            18,
+            0
+          ]
+        }
+      },
+      "aryl_without_discovery": {
+        "pairs": 18,
+        "amines": 5,
+        "acids": 9,
+        "covered_aryl_pairs": 18,
+        "methods": {
+          "ranked": {
+            "best_pct": 55.83482388888889,
+            "regret_pp": 10.916047222222224,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              18,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 55.83613833333333,
+            "regret_pp": 10.914732777777779,
+            "gain_pp": 0.001314444444444618,
+            "ci95_pp": [
+              -0.1187171818181815,
+              0.09486782608695729
+            ],
+            "wins_ties_losses": [
+              1,
+              16,
+              1
+            ]
+          },
+          "gate_only": {
+            "best_pct": 55.83613833333333,
+            "regret_pp": 10.914732777777779,
+            "gain_pp": 0.001314444444444618,
+            "ci95_pp": [
+              -0.1187171818181815,
+              0.09486782608695729
+            ],
+            "wins_ties_losses": [
+              1,
+              16,
+              1
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 55.890388333333334,
+            "regret_pp": 10.86048277777778,
+            "gain_pp": 0.055564444444444305,
+            "ci95_pp": [
+              -0.11333333333333329,
+              0.21819600000000178
+            ],
+            "wins_ties_losses": [
+              2,
+              15,
+              1
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": 0.05424999999999969,
+          "ci95_pp": [
+            0.0,
+            0.20924999999999877
+          ],
+          "wins_ties_losses": [
+            1,
+            17,
+            0
+          ]
+        }
+      }
+    },
+    "test/doubao-seed-2.1-pro": {
+      "all": {
+        "pairs": 39,
+        "amines": 13,
+        "acids": 13,
+        "covered_aryl_pairs": 21,
+        "methods": {
+          "ranked": {
+            "best_pct": 50.32562928461538,
+            "regret_pp": 14.609213511538464,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              39,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 50.383423387179484,
+            "regret_pp": 14.551419408974361,
+            "gain_pp": 0.057794102564102445,
+            "ci95_pp": [
+              -1.7267230704878047,
+              2.3481806554347817
+            ],
+            "wins_ties_losses": [
+              4,
+              30,
+              5
+            ]
+          },
+          "gate_only": {
+            "best_pct": 50.59235723333333,
+            "regret_pp": 14.342485562820515,
+            "gain_pp": 0.26672794871794875,
+            "ci95_pp": [
+              -0.14337575757575782,
+              1.7775692835249008
+            ],
+            "wins_ties_losses": [
+              2,
+              36,
+              1
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 51.04159364358974,
+            "regret_pp": 13.893249152564103,
+            "gain_pp": 0.715964358974359,
+            "ci95_pp": [
+              -0.17966714285714255,
+              3.4407908651162753
+            ],
+            "wins_ties_losses": [
+              3,
+              35,
+              1
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": 0.4492364102564102,
+          "ci95_pp": [
+            -1.7847514285714283,
+            3.357351178571424
+          ],
+          "wins_ties_losses": [
+            3,
+            35,
+            1
+          ]
+        }
+      },
+      "aryl": {
+        "pairs": 21,
+        "amines": 6,
+        "acids": 9,
+        "covered_aryl_pairs": 21,
+        "methods": {
+          "ranked": {
+            "best_pct": 48.67890428571428,
+            "regret_pp": 15.653399523809526,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              21,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 49.17425619047619,
+            "regret_pp": 15.15804761904762,
+            "gain_pp": 0.49535190476190477,
+            "ci95_pp": [
+              -0.2557674162162167,
+              3.6466258333333337
+            ],
+            "wins_ties_losses": [
+              2,
+              18,
+              1
+            ]
+          },
+          "gate_only": {
+            "best_pct": 49.17425619047619,
+            "regret_pp": 15.15804761904762,
+            "gain_pp": 0.49535190476190477,
+            "ci95_pp": [
+              -0.2557674162162167,
+              3.6466258333333337
+            ],
+            "wins_ties_losses": [
+              2,
+              18,
+              1
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 50.00855238095238,
+            "regret_pp": 14.32375142857143,
+            "gain_pp": 1.3296480952380951,
+            "ci95_pp": [
+              -0.37819294117647007,
+              6.221316555555558
+            ],
+            "wins_ties_losses": [
+              3,
+              17,
+              1
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": 0.8342961904761904,
+          "ci95_pp": [
+            -3.638175173913043,
+            6.0560633333333325
+          ],
+          "wins_ties_losses": [
+            3,
+            17,
+            1
+          ]
+        }
+      },
+      "control": {
+        "pairs": 18,
+        "amines": 7,
+        "acids": 11,
+        "covered_aryl_pairs": 0,
+        "methods": {
+          "ranked": {
+            "best_pct": 52.246808449999996,
+            "regret_pp": 13.390996497222224,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              18,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 51.79411845,
+            "regret_pp": 13.843686497222222,
+            "gain_pp": -0.45269000000000026,
+            "ci95_pp": [
+              -3.409654047413793,
+              4.167232667182644
+            ],
+            "wins_ties_losses": [
+              2,
+              12,
+              4
+            ]
+          },
+          "gate_only": {
+            "best_pct": 52.246808449999996,
+            "regret_pp": 13.390996497222224,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              18,
+              0
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 52.246808449999996,
+            "regret_pp": 13.390996497222224,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              18,
+              0
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins_ties_losses": [
+            0,
+            18,
+            0
+          ]
+        }
+      },
+      "aryl_without_discovery": {
+        "pairs": 18,
+        "amines": 5,
+        "acids": 9,
+        "covered_aryl_pairs": 18,
+        "methods": {
+          "ranked": {
+            "best_pct": 54.668570555555554,
+            "regret_pp": 12.082300555555557,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              18,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 54.60285666666667,
+            "regret_pp": 12.148014444444447,
+            "gain_pp": -0.065713888888889,
+            "ci95_pp": [
+              -0.394283333333334,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              17,
+              1
+            ]
+          },
+          "gate_only": {
+            "best_pct": 54.60285666666667,
+            "regret_pp": 12.148014444444447,
+            "gain_pp": -0.065713888888889,
+            "ci95_pp": [
+              -0.394283333333334,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              17,
+              1
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 56.270272222222225,
+            "regret_pp": 10.48059888888889,
+            "gain_pp": 1.6017016666666664,
+            "ci95_pp": [
+              0.0,
+              8.294066666666664
+            ],
+            "wins_ties_losses": [
+              2,
+              16,
+              0
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": 1.6674155555555554,
+          "ci95_pp": [
+            0.0,
+            8.406301428571428
+          ],
+          "wins_ties_losses": [
+            3,
+            15,
+            0
+          ]
+        }
+      }
+    },
+    "cross/astra-start": {
+      "all": {
+        "pairs": 52,
+        "amines": 17,
+        "acids": 21,
+        "covered_aryl_pairs": 40,
+        "methods": {
+          "ranked": {
+            "best_pct": 64.5585399673077,
+            "regret_pp": 9.220352725,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              52,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 64.33386785192307,
+            "regret_pp": 9.445024840384615,
+            "gain_pp": -0.224672115384615,
+            "ci95_pp": [
+              -1.6571762354611537,
+              1.0197443750946973
+            ],
+            "wins_ties_losses": [
+              5,
+              38,
+              9
+            ]
+          },
+          "gate_only": {
+            "best_pct": 64.50175073653847,
+            "regret_pp": 9.277141955769231,
+            "gain_pp": -0.05678923076923032,
+            "ci95_pp": [
+              -1.3539086644021734,
+              1.1039667474025985
+            ],
+            "wins_ties_losses": [
+              5,
+              39,
+              8
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 64.59018169807692,
+            "regret_pp": 9.18871099423077,
+            "gain_pp": 0.03164173076923097,
+            "ci95_pp": [
+              -1.395562779056387,
+              1.9432672580645158
+            ],
+            "wins_ties_losses": [
+              5,
+              40,
+              7
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": 0.08843096153846129,
+          "ci95_pp": [
+            -1.0779903222506395,
+            1.9125166816307821
+          ],
+          "wins_ties_losses": [
+            4,
+            45,
+            3
+          ]
+        }
+      },
+      "aryl": {
+        "pairs": 40,
+        "amines": 14,
+        "acids": 17,
+        "covered_aryl_pairs": 40,
+        "methods": {
+          "ranked": {
+            "best_pct": 63.439311875,
+            "regret_pp": 8.9993125,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              40,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 63.365485875000005,
+            "regret_pp": 9.0731385,
+            "gain_pp": -0.07382599999999942,
+            "ci95_pp": [
+              -1.7255996904761899,
+              1.5344368281250018
+            ],
+            "wins_ties_losses": [
+              5,
+              27,
+              8
+            ]
+          },
+          "gate_only": {
+            "best_pct": 63.365485875000005,
+            "regret_pp": 9.0731385,
+            "gain_pp": -0.07382599999999942,
+            "ci95_pp": [
+              -1.7255996904761899,
+              1.5344368281250018
+            ],
+            "wins_ties_losses": [
+              5,
+              27,
+              8
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 63.480446125,
+            "regret_pp": 8.95817825,
+            "gain_pp": 0.04113425000000026,
+            "ci95_pp": [
+              -1.7648029843750006,
+              2.7398119001925556
+            ],
+            "wins_ties_losses": [
+              5,
+              28,
+              7
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": 0.11496024999999968,
+          "ci95_pp": [
+            -1.3806382499999994,
+            2.655981600174214
+          ],
+          "wins_ties_losses": [
+            4,
+            33,
+            3
+          ]
+        }
+      },
+      "control": {
+        "pairs": 12,
+        "amines": 3,
+        "acids": 11,
+        "covered_aryl_pairs": 0,
+        "methods": {
+          "ranked": {
+            "best_pct": 68.289300275,
+            "regret_pp": 9.957153475,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              12,
+              0
+            ]
+          },
+          "complementary": {
+            "best_pct": 67.56180777499999,
+            "regret_pp": 10.684645975,
+            "gain_pp": -0.7274925000000003,
+            "ci95_pp": [
+              -3.1745127272727287,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              11,
+              1
+            ]
+          },
+          "gate_only": {
+            "best_pct": 68.289300275,
+            "regret_pp": 9.957153475,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              12,
+              0
+            ]
+          },
+          "aryl_history": {
+            "best_pct": 68.289300275,
+            "regret_pp": 9.957153475,
+            "gain_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "wins_ties_losses": [
+              0,
+              12,
+              0
+            ]
+          }
+        },
+        "aryl_vs_gate_only": {
+          "gain_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins_ties_losses": [
+            0,
+            12,
+            0
+          ]
+        }
+      }
+    },
+    "bms/astra-start": {
+      "screened": 34,
+      "aryl_pairs": 0,
+      "changed_candidate_sets": 0
+    }
+  }
+}
