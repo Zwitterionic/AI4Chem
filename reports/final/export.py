@@ -72,6 +72,9 @@ def font(style, east_asian, points, bold=False):
 
 def journal_styles(doc):
     styles = doc.styles
+    # Word shows a black square next to paragraphs with these pagination options.
+    for flag in styles.element.xpath('.//w:pPr/w:keepNext | .//w:pPr/w:keepLines'):
+        flag.getparent().remove(flag)
     by_id = {style.style_id: style for style in styles}
     normal = styles['Normal']
     font(normal, SERIF, BODY_PT)
@@ -83,7 +86,7 @@ def journal_styles(doc):
     normal.paragraph_format.widow_control = True
 
     def paragraph_style(name, east_asian, size, *, bold=False, before=0, after=0,
-                        align=WD_ALIGN_PARAGRAPH.LEFT, keep=False, spacing=None):
+                        align=WD_ALIGN_PARAGRAPH.LEFT, spacing=None):
         style = by_id.get(name) or styles.add_style(name, WD_STYLE_TYPE.PARAGRAPH)
         style.base_style = normal
         font(style, east_asian, size, bold)
@@ -92,20 +95,18 @@ def journal_styles(doc):
         p.line_spacing = Pt(spacing if spacing else size + 4)
         p.first_line_indent = Pt(0)
         p.space_before, p.space_after = Pt(before), Pt(after)
-        p.keep_with_next = keep
-        p.keep_together = True
         return style
 
     center = WD_ALIGN_PARAGRAPH.CENTER
-    paragraph_style('Paper Title', SANS, 18, bold=True, after=6, keep=True)
-    paragraph_style('Paper Author', SANS, 12, after=12, keep=True)
+    paragraph_style('Paper Title', SANS, 18, bold=True, after=6)
+    paragraph_style('Paper Author', SANS, 12, after=12)
     paragraph_style('Paper Abstract', SERIF, 9, after=3, align=WD_ALIGN_PARAGRAPH.LEFT, spacing=14)
     paragraph_style('Paper Keywords', SERIF, 9, after=12)
-    paragraph_style('Heading1', SANS, 12, bold=True, before=10, after=3, keep=True)
-    paragraph_style('Heading2', SANS, 10.5, bold=True, before=6, after=2, keep=True)
-    paragraph_style('Table Caption CN', SANS, 9, bold=True, before=6, after=3, align=center, keep=True)
+    paragraph_style('Heading1', SANS, 12, bold=True, before=10, after=3)
+    paragraph_style('Heading2', SANS, 10.5, bold=True, before=6, after=2)
+    paragraph_style('Table Caption CN', SANS, 9, bold=True, before=6, after=3, align=center)
     paragraph_style('Figure Caption CN', SANS, 9, bold=True, after=6, align=center)
-    figure_style = paragraph_style('Paper Figure', SERIF, 9, before=6, after=2, align=center, keep=True)
+    figure_style = paragraph_style('Paper Figure', SERIF, 9, before=6, after=2, align=center)
     figure_style.paragraph_format.line_spacing = 1.0
     paragraph_style('Paper Table Text', SERIF, 9, spacing=13)
     paragraph_style('Paper Table Note', SERIF, 8, before=2, after=3)
@@ -148,9 +149,6 @@ def format_paragraphs(doc):
             p.style = 'Paper Figure'
         elif text.startswith('注：'):
             p.style = 'Paper Table Note'
-            previous = paragraphs[index - 1]
-            if previous.style.name == 'Figure Caption CN':
-                previous.paragraph_format.keep_with_next = True
         elif text.startswith('数据与代码'):
             p.style = 'Paper Resources'
         elif re.match(r'^\[\d+\]', text):
@@ -181,7 +179,6 @@ def format_table(table, fractions, width, text_columns):
             cell.width = col.width
     for index, row in enumerate(table.rows):
         row_props = row._tr.get_or_add_trPr()
-        row_props.append(word_element('cantSplit'))
         if index == 0 and row_props.find(qn('w:tblHeader')) is None:
             row_props.append(word_element('tblHeader', val='true'))
         for j, cell in enumerate(row.cells):
@@ -193,7 +190,6 @@ def format_table(table, fractions, width, text_columns):
             for p in cell.paragraphs:
                 p.style = 'Paper Table Text'
                 p.alignment = WD_ALIGN_PARAGRAPH.LEFT if j in text_columns else WD_ALIGN_PARAGRAPH.CENTER
-                p.paragraph_format.keep_with_next = index < len(table.rows) - 1
                 for run in p.runs:
                     run.bold = index == 0
 
@@ -249,8 +245,7 @@ def embed_fonts(doc):
 def main():
     source = (HERE / 'README.md').read_text(encoding='utf-8')
     source = re.sub(r'(?<!!)\[([^\]]+)\]\(([^)]+)\)', repo_link, source)
-    # A nonprinting word joiner keeps the citation with its preceding text after reflow.
-    source = re.sub(r'<sup>(\[[0-9,–-]+\])</sup>', '\u2060' + r'^\1^', source)
+    source = re.sub(r'<sup>(\[[0-9,–-]+\])</sup>', r'^\1^', source)
     raw = subprocess.run(['pandoc', '--from=markdown-implicit_figures', '--to=docx',
                           '-M', 'lang=zh-Hans', '--resource-path=' + str(HERE)],
                          input=source.encode(), stdout=subprocess.PIPE, cwd=HERE, check=True).stdout
@@ -260,7 +255,7 @@ def main():
     doc.core_properties.subject = doc.core_properties.title
     section = doc.sections[0]
     section.page_width, section.page_height = Cm(21), Cm(29.7)
-    section.top_margin, section.bottom_margin = Cm(2.54), Cm(2.54)
+    section.top_margin, section.bottom_margin = Cm(2.54), Pt(80)
     section.left_margin = section.right_margin = Cm((21 - WIDTH_CM) / 2)
     section.footer_distance = Cm(1.25)
     width = section.page_width - section.left_margin - section.right_margin
