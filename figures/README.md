@@ -1,8 +1,10 @@
 # 图表制作
 
+结题报告的两幅图共用[正文的字体和字号](../reports/final/typography.py)。重绘前安装 `matplotlib>=3.8` 和 `fonttools>=4.50`，首次使用会下载并校验字体。两幅图按正文栏宽 16.3 cm、分辨率 480 dpi 输出。将图片替换进 Word 时保持原栏宽，或[重新导出报告](../reports/README.md)。
+
 结题报告图1按底物对比较五个模型接入技能前后的产率误差和前三推荐差距。下载固定数据后，在仓库根目录运行 `python3 figures/paired_outcomes.py`，脚本会读取两代 Astra 及三种国产模型的归档预测并调用基准评分器。黑框标出正文示例 p0039。[逐对比较图](amide-paired-outcomes.png) · [两代 Astra 对照](../reports/astra-63/README.md) · [国产模型预测](../reports/amide-domestic-models/README.md)
 
-结题用图列出芳胺专用规则在新核验组与各历史组的配对产率变化和 95% 区间。[核验图](amide-aryl-validation.png) · [数据与复算](../reports/amide-aryl-validation/README.md)
+结题报告图2列出芳胺专用规则在新核验组与各历史组的配对产率变化和 95% 区间。在仓库根目录运行 `python3 figures/aryl_validation.py` 即可重绘。[核验图](amide-aryl-validation.png) · [数据与复算](../reports/amide-aryl-validation/README.md)
 
 GPT-6.2 Astra 的迭代曲线标出了每轮候选的验证分、保留版本和替换门槛。[验证曲线](astra-mechanism-trajectory.png) · [对应实验报告](../reports/astra-mechanism-series/README.md)
 

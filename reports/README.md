@@ -2,7 +2,16 @@
 
 结题报告《科学智能体在化学中的应用探索》从材料筛选和合成路线规划讲起，再以本组的酰胺偶联研究说明怎样构建预测技能、比较模型表现并评价条件推荐。[在线阅读](final/README.md) · [可编辑 Word](final/AI4Chem-final.docx) · [PDF](final/AI4Chem-final.pdf)
 
-结题报告采用《大学化学》中文稿式，正文保存在 `final/README.md`。安装 Pandoc、python-docx 和 LibreOffice Writer，使 `pandoc`、`soffice` 可在命令行调用。在仓库根目录运行 `python3 reports/final/export.py` 即可生成 Word 并由同一份 Word 导出 PDF。Linux 环境可安装 Noto CJK 宋体和黑体字族供排版使用。
+结题报告采用《大学化学》中文稿式，正文保存在 `final/README.md`。Word 中的中西文间距由原稿空格控制。正文和两幅图的中文均用 10.5 磅 Noto Serif SC，西文用 Tinos，标题中文用 Noto Sans SC。Word 内嵌文中用到的字形。若阅读器不支持嵌入字体，或需要在不同设备上保持相同分页，可直接打开 PDF。
+
+重新排版需安装 Pandoc 和 LibreOffice Writer，使 `pandoc`、`soffice` 可在命令行调用。在仓库根目录运行以下命令可用已有图表导出 Word 和 PDF。
+
+```bash
+python3 -m pip install "python-docx>=1.1" "fonttools>=4.50"
+python3 reports/final/export.py
+```
+
+首次生成时，[排版脚本](final/typography.py) 从 Google Fonts 下载并校验固定版本的 [Noto Serif SC](https://fonts.google.com/noto/specimen/Noto+Serif+SC)、[Noto Sans SC](https://fonts.google.com/noto/specimen/Noto+Sans+SC) 和 [Tinos](https://fonts.google.com/specimen/Tinos)，均按 SIL Open Font License 1.1 授权。字体缓存在 `$XDG_CACHE_HOME/ai4chem/fonts`，默认目录为 `~/.cache/ai4chem/fonts`。若修改图中文字，先按[图表制作说明](../figures/README.md)重绘对应图片，再导出报告。
 
 芳胺专项记录了 35 个新 API 请求、原训练池的底物剔除、53 个新核验配对、采用判据及逐对最佳实测产率。[最终核验与复算](amide-aryl-validation/README.md)
 

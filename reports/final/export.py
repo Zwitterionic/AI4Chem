@@ -1,28 +1,37 @@
 """Build the Chinese journal manuscript from README.md with Pandoc, python-docx and LibreOffice."""
 
 import io
+import json
 import re
 import subprocess
+import uuid
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import quote
 
 from docx import Document
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
+from docx.opc.part import Part
+from docx.opc.packuri import PackURI
 from docx.enum.style import WD_STYLE_TYPE
 from docx.enum.table import WD_TABLE_ALIGNMENT, WD_CELL_VERTICAL_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.oxml import OxmlElement
+from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
+from lxml import etree
+
+
+if __package__:
+    from .typography import BODY_PT, SANS, SERIF, WESTERN, WIDTH_CM, print_font
+else:
+    from typography import BODY_PT, SANS, SERIF, WESTERN, WIDTH_CM, print_font
 
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 BASENAME = 'AI4Chem-final'
 REMOTE = 'https://github.com/Zwitterionic/AI4Chem/blob/study/amide-closed-loop/'
-WESTERN = 'Times New Roman'
-SERIF = 'SimSun'
-SANS = 'SimHei'
 
 
 def repo_link(match):
@@ -34,8 +43,8 @@ def repo_link(match):
     return f'[{label}]({REMOTE}{quote(relative)}' + ('#' + anchor if anchor else '') + ')'
 
 
-def word_element(name, **attributes):
-    element = OxmlElement('w:' + name)
+def word_element(tag, **attributes):
+    element = OxmlElement('w:' + tag)
     for key, value in attributes.items():
         element.set(qn('w:' + key), str(value))
     return element
@@ -65,8 +74,8 @@ def journal_styles(doc):
     styles = doc.styles
     by_id = {style.style_id: style for style in styles}
     normal = styles['Normal']
-    font(normal, SERIF, 10.5)
-    normal.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    font(normal, SERIF, BODY_PT)
+    normal.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
     normal.paragraph_format.first_line_indent = Pt(21)
     normal.paragraph_format.space_before = Pt(0)
     normal.paragraph_format.space_after = Pt(0)
@@ -90,7 +99,7 @@ def journal_styles(doc):
     center = WD_ALIGN_PARAGRAPH.CENTER
     paragraph_style('Paper Title', SANS, 18, bold=True, after=6, keep=True)
     paragraph_style('Paper Author', SANS, 12, after=12, keep=True)
-    paragraph_style('Paper Abstract', SERIF, 9, after=3, align=WD_ALIGN_PARAGRAPH.JUSTIFY, spacing=14)
+    paragraph_style('Paper Abstract', SERIF, 9, after=3, align=WD_ALIGN_PARAGRAPH.LEFT, spacing=14)
     paragraph_style('Paper Keywords', SERIF, 9, after=12)
     paragraph_style('Heading1', SANS, 12, bold=True, before=10, after=3, keep=True)
     paragraph_style('Heading2', SANS, 10.5, bold=True, before=6, after=2, keep=True)
@@ -189,10 +198,59 @@ def format_table(table, fractions, width, text_columns):
                     run.bold = index == 0
 
 
+def mixed_script_spacing(doc):
+    """Keep authored spaces only, including in readers that disregard inherited flags."""
+    normal = doc.styles['Normal'].element.get_or_add_pPr()
+    paragraphs = doc.element.body.xpath('.//w:p')
+    for props in [normal, *(p.get_or_add_pPr() for p in paragraphs)]:
+        for name in ('autoSpaceDE', 'autoSpaceDN', 'adjustRightInd', 'snapToGrid'):
+            props.insert_element_before(word_element(name, val=0), 'w:spacing', 'w:ind', 'w:jc',
+                                        'w:outlineLvl', 'w:rPr', 'w:sectPr')
+    # Pandoc sets theme fonts in docDefaults. Give importers explicit defaults as well.
+    defaults = doc.styles.element.xpath('./w:docDefaults/w:rPrDefault/w:rPr')[0]
+    defaults.rFonts.attrib.clear()
+    for key, face in [('ascii', WESTERN), ('hAnsi', WESTERN), ('eastAsia', SERIF)]:
+        defaults.rFonts.set(qn('w:' + key), face)
+    defaults.sz.val = Pt(BODY_PT)
+    defaults.find(qn('w:szCs')).set(qn('w:val'), str(int(2 * BODY_PT)))
+    defaults.find(qn('w:lang')).set(qn('w:eastAsia'), 'zh-CN')
+
+
+def embed_fonts(doc):
+    """Embed document subsets as OOXML obfuscated TrueType parts (ECMA-376)."""
+    text = ''.join(doc.element.body.xpath('.//w:t/text()'))
+    table = doc.part.part_related_by(RT.FONT_TABLE)
+    fonts = parse_xml(table.blob)
+    settings = doc.settings.element
+    settings.insert_element_before(word_element('embedTrueTypeFonts'), 'w:embedSystemFonts')
+    settings.insert_element_before(word_element('saveSubsetFonts'), 'w:proofState')
+    settings.insert_element_before(word_element('doNotAutoCompressPictures'), 'w:decimalSymbol')
+    for family, fallback, faces in [(SERIF, 'SimSun', ('Regular', 'Bold')),
+                                    (SANS, 'SimHei', ('Bold',)),
+                                    (WESTERN, 'Times New Roman', ('Regular', 'Bold', 'Italic'))]:
+        font_entry = word_element('font', name=family)
+        fonts.append(font_entry)
+        font_entry.append(word_element('altName', val=fallback))
+        font_entry.append(word_element('family', val='swiss' if family == SANS else 'roman'))
+        for face in faces:
+            data = bytearray(print_font(family, face, text))
+            key = uuid.uuid4()
+            for index, byte in enumerate(key.bytes[::-1] * 2):
+                data[index] ^= byte
+            path = PackURI('/word/fonts/' + family.replace(' ', '') + '-' + face + '.odttf')
+            part = Part(path, 'application/vnd.openxmlformats-officedocument.obfuscatedFont',
+                        bytes(data), doc.part.package)
+            embed = word_element('embed' + face, fontKey='{' + str(key).upper() + '}', subsetted='true')
+            embed.set(qn('r:id'), table.relate_to(part, RT.FONT))
+            font_entry.append(embed)
+    table._blob = etree.tostring(fonts, encoding='UTF-8', xml_declaration=True, standalone=True)
+
+
 def main():
     source = (HERE / 'README.md').read_text(encoding='utf-8')
     source = re.sub(r'(?<!!)\[([^\]]+)\]\(([^)]+)\)', repo_link, source)
-    source = re.sub(r'<sup>(\[[0-9,–-]+\])</sup>', r'^\1^', source)
+    # A nonprinting word joiner keeps the citation with its preceding text after reflow.
+    source = re.sub(r'<sup>(\[[0-9,–-]+\])</sup>', '\u2060' + r'^\1^', source)
     raw = subprocess.run(['pandoc', '--from=markdown-implicit_figures', '--to=docx',
                           '-M', 'lang=zh-Hans', '--resource-path=' + str(HERE)],
                          input=source.encode(), stdout=subprocess.PIPE, cwd=HERE, check=True).stdout
@@ -203,7 +261,7 @@ def main():
     section = doc.sections[0]
     section.page_width, section.page_height = Cm(21), Cm(29.7)
     section.top_margin, section.bottom_margin = Cm(2.54), Cm(2.54)
-    section.left_margin = section.right_margin = Cm(2.5)
+    section.left_margin = section.right_margin = Cm((21 - WIDTH_CM) / 2)
     section.footer_distance = Cm(1.25)
     width = section.page_width - section.left_margin - section.right_margin
     format_paragraphs(doc)
@@ -218,12 +276,16 @@ def main():
     footer.style = 'Paper Table Note'
     footer.alignment = WD_ALIGN_PARAGRAPH.CENTER
     footer._p.append(word_element('fldSimple', instr='PAGE'))
+    mixed_script_spacing(doc)
+    embed_fonts(doc)
     with TemporaryDirectory() as temp:
         work = Path(temp)
         word = work / f'{BASENAME}.docx'
         doc.save(word)
+        options = {name: {'type': 'boolean', 'value': value} for name, value in
+                   [('UseLosslessCompression', 'true'), ('ReduceImageResolution', 'false')]}
         subprocess.run(['soffice', '-env:UserInstallation=' + (work / 'profile').as_uri(),
-                        '--headless', '--convert-to', 'pdf:writer_pdf_Export', '--outdir',
+                        '--headless', '--convert-to', 'pdf:writer_pdf_Export:' + json.dumps(options), '--outdir',
                         str(work), str(word)], check=True)
         pdf = word.with_suffix('.pdf')
         if not pdf.is_file():

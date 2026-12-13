@@ -2,12 +2,12 @@
 
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib import font_manager
 from matplotlib.patches import Rectangle
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,6 +17,7 @@ if str(ROOT) not in sys.path:
 from benchmark.dataset import load_dataset
 from benchmark.scoring import PAIR_SCORE_FIELDS, evaluate, parse_predictions
 from data.download import DESTINATION
+from reports.final.typography import WIDTH_CM, plot_style
 
 MODELS = {
     "GPT-6.2 Astra": "gpt-6.2-astra",
@@ -67,24 +68,24 @@ def main():
     cases = load_dataset(DESTINATION).splits["test"]
     pairs = sorted({c.pair_id for c in cases})
     results = paired_results(cases)
-    fonts = {f.name for f in font_manager.fontManager.ttflist}
-    families = ("Noto Sans CJK SC", "Noto Sans CJK JP", "Microsoft YaHei", "SimHei")
-    font = next((f for f in families if f in fonts), None)
-    if font is None:
-        raise RuntimeError("绘制中文图例需要 Noto Sans CJK、微软雅黑或黑体。")
-    plt.rcParams.update({"font.family": font, "font.size": 10, "text.color": "#19262f"})
-    fig, axes = plt.subplots(2, 1, figsize=(8.1, 3.43))
-    fig.subplots_adjust(left=.215, right=.998, bottom=.02, top=.99, hspace=.13)
+    with TemporaryDirectory() as folder:
+        plot_style(Path(folder), ''.join([*METRICS.values(), *COLORS, *MODELS]))
+        plot(pairs, results)
+
+
+def plot(pairs, results):
+    fig, axes = plt.subplots(2, 1, figsize=(WIDTH_CM / 2.54, 2.67))
+    fig.subplots_adjust(left=.222, right=.994, bottom=.02, top=.99, hspace=.13)
     for ax, (metric, heading) in zip(axes, METRICS.items(), strict=True):
         ax.set_axis_off()
-        ax.set_xlim(0, len(pairs) + 13)
+        ax.set_xlim(0, len(pairs) + 14.2)
         ax.set_ylim(-.55, len(results) + .85)
         header = len(results) + .23
-        ax.text(-12.7, header, heading, weight="bold", va="center", fontsize=11)
+        ax.text(-14, header, heading, va="center")
         for i, (category, color) in enumerate(COLORS.items()):
-            x = len(pairs) + 2.7 + 4 * i
-            ax.scatter(x - 1.5, header, marker="s", s=36, c=color)
-            ax.text(x + .35, header, category, ha="center", va="center", fontsize=9)
+            x = len(pairs) + 3.05 + 4.65 * i
+            ax.scatter(x - 2.25, header + .08, marker="s", s=20, c=color)
+            ax.text(x, header, category, ha="center", va="center")
         for y, (model, (direct, skill)) in enumerate(reversed(results.items())):
             changes = [change(direct[p][metric], skill[p][metric]) for p in pairs]
             ax.text(-.9, y, model, ha="right", va="center")
@@ -92,12 +93,12 @@ def main():
                 ax.add_patch(Rectangle((x + .05, y - .38), .90, .76,
                                        facecolor=COLORS[category], linewidth=0))
             for i, category in enumerate(COLORS):
-                ax.text(len(pairs) + 2.7 + 4 * i, y, str(changes.count(category)),
+                ax.text(len(pairs) + 3.05 + 4.65 * i, y, str(changes.count(category)),
                         ha="center", va="center")
         # Mark the worked example in both panels without changing the test-set order.
         ax.add_patch(Rectangle((pairs.index("p0039") - .08, -.46), 1.16, len(results) - .08,
                                fill=False, linewidth=1, edgecolor="#162026"))
-    fig.savefig(ROOT / "figures/amide-paired-outcomes.png", dpi=320, facecolor="white")
+    fig.savefig(ROOT / "figures/amide-paired-outcomes.png", dpi=480, facecolor="white")
     plt.close(fig)
 
 
